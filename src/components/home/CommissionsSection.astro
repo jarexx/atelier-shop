@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import grzegorzImg from "@/assets/images/products/dla_grzegorza.webp";
 import glassesImg from "@/assets/images/products/woman-in-glasses.webp";
 import paraImg from "@/assets/images/portraits/para2_1.avif";
@@ -8,31 +7,32 @@ const privateCollectionItems = [
   {
     image: grzegorzImg,
     alt: "Portret dla Grzegorza",
-    classes: "max-w-[350px] lg:self-start self-center lg:ml-16"
+    classes: "max-w-[350px] lg:self-start self-center lg:ml-16",
   },
   {
     image: glassesImg,
     alt: "Portret kobiety w okularach",
-    classes: "max-w-[350px] lg:self-end self-center lg:-mt-8"
+    classes: "max-w-[350px] lg:self-end self-center lg:-mt-8",
   },
   {
     image: paraImg,
     alt: "Portret pary",
-    classes: "max-w-[560px] self-center lg:mt-4"
-  }
+    classes: "max-w-[560px] self-center lg:mt-4",
+  },
 ];
 ---
 
 <section id="commissions" class="commissions-section relative bg-charcoal-texture text-[var(--old-lace)] px-6 py-24 md:py-36 z-10">
-  <div class="mx-auto w-full max-w-screen-xl grid grid-cols-1 lg:grid-cols-12 gap-16 items-start z-10">
-    
-    <!-- Lewa kolumna: Informacje o zamówieniach (przypięte/sticky) -->
-    <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-8 z-10">
+
+  <div class="mx-auto w-full max-w-screen-xl grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+
+    <!-- Lewa kolumna: sticky info -->
+    <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-8 z-30">
       <div class="section-header space-y-4" data-section-header>
         <p class="section-tag text-[10px] md:text-xs uppercase tracking-[0.3em] text-[var(--dim-grey-light)] font-medium">
           Portrety na zamówienie
         </p>
-        <h2 
+        <h2
           class="section-title text-4xl sm:text-5xl lg:text-6xl font-serif text-[var(--old-lace)] leading-tight tracking-tight"
           style="font-weight: 400; font-variation-settings: 'wght' 400;"
         >
@@ -42,14 +42,13 @@ const privateCollectionItems = [
 
       <div class="space-y-6 text-sm text-[var(--dim-grey-light)] leading-relaxed">
         <p>
-          Zamów indywidualny, ręcznie wykonany portret. Każde zlecenie realizowane jest zgodnie z muzealnymi standardami z użyciem najwyższej jakości, bezkwasowych materiałów, dostosowanych do Twoich oczekiwań.
+          Zamów indywidualny, ręcznie wykonany portret. Każde zlecenie realizowane jest zgodnie z muzealnymi standardami z użyciem najwyższej jakości, bezkhasowych materiałów, dostosowanych do Twoich oczekiwań.
         </p>
         <p>
           Pracuję bezpośrednio na podstawie dostarczonych przez Ciebie fotografii wysokiej rozdzielczości. Przed nałożeniem finalnego światłocienia przesyłam roboczy szkic do Twojej weryfikacji i akceptacji.
         </p>
       </div>
 
-      <!-- Szczegóły techniczne/biznesowe -->
       <div class="border-t border-[var(--dim-grey-light)]/25 pt-6 space-y-4 text-xs font-sans text-[var(--dim-grey-light)]">
         <div class="flex justify-between text-balance gap-4">
           <span class="uppercase tracking-[0.1em] shrink-0">Formaty</span>
@@ -76,8 +75,8 @@ const privateCollectionItems = [
       </div>
     </div>
 
-    <!-- Prawa kolumna: Pionowy stos rysunków o asymetrycznym ułożeniu -->
-    <div class="lg:col-span-7 space-y-12 z-10 flex flex-col w-full">
+    <!-- Prawa kolumna: rysunki -->
+    <div class="lg:col-span-7 space-y-12 z-20 flex flex-col w-full">
       <p class="text-[10px] md:text-xs uppercase tracking-[0.3em] text-[var(--dim-grey-light)] font-medium self-start">
         Rysunki
       </p>
@@ -85,18 +84,14 @@ const privateCollectionItems = [
       <div class="flex flex-col gap-16 w-full">
         {
           privateCollectionItems.map((item) => (
-            <div class={`commissions-tile group w-full ${item.classes}`}>
-              <div class="relative overflow-hidden bg-[#221c16] rounded-sm p-3 border border-[var(--dim-grey-light)]/20 shadow-md">
-                <div class="relative w-full overflow-hidden bg-[#2d2822]">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    width={800}
-                    format="webp"
-                    loading="lazy"
-                    class="w-full h-auto object-contain transition-transform duration-[1200ms] group-hover:scale-[1.01]"
-                  />
-                </div>
+            <div class={`commissions-tile w-full ${item.classes}`}>
+              <div class="commissions-plane relative w-full overflow-hidden min-h-[300px]">
+                <img
+                  src={item.image.src}
+                  alt={item.alt}
+                  class="commissions-plane-img w-full h-auto object-contain block transition-opacity duration-500"
+                  data-sampler="planeTexture"
+                />
               </div>
             </div>
           ))
@@ -107,62 +102,206 @@ const privateCollectionItems = [
   </div>
 </section>
 
+<style>
+  :global(#commissions-canvas) {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    pointer-events: none !important;
+    z-index: 20 !important;
+  }
+
+  :global(.curtains-ready) .commissions-plane-img {
+    opacity: 0 !important;
+  }
+</style>
+
 <script>
+  import { Curtains, Plane } from "curtainsjs";
   import { gsap } from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const container = document.querySelector("#commissions .section-header");
-  if (container) {
-    const tag = container.querySelector(".section-tag");
-    const title = container.querySelector(".section-title");
-
+  // ── 1. Animacja font-weight w nagłówku ──────────────────────────────────
+  const header = document.querySelector("#commissions .section-header");
+  if (header) {
+    const title = header.querySelector(".section-title");
     if (title) {
-      const headerTl = gsap.timeline({
+      gsap.set(title, {
+        clearProps: "opacity,visibility,y,transform,autoAlpha",
+        fontWeight: 400,
+        fontVariationSettings: "'wght' 400",
+      });
+      gsap.to(title, {
+        fontWeight: 800,
+        fontVariationSettings: "'wght' 800",
+        ease: "none",
         scrollTrigger: {
-          trigger: container,
+          trigger: header,
           start: "top 90%",
-          end: "top 35%",
+          end: "top 20%",
           scrub: 1,
         },
       });
-
-      if (tag) {
-        headerTl.fromTo(
-          tag,
-          { y: 20, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 1.0, ease: "power2.out" }
-        );
-      }
-
-      headerTl.fromTo(
-        title,
-        {
-          y: 28,
-          autoAlpha: 0,
-          fontWeight: 400,
-          fontVariationSettings: "'wght' 400",
-        },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 1.1,
-          ease: "power2.out",
-        },
-        tag ? "-=0.7" : 0
-      );
-
-      headerTl.to(
-        title,
-        {
-          fontWeight: 900,
-          fontVariationSettings: "'wght' 900",
-          duration: 1.5,
-          ease: "power2.inOut",
-        },
-        "-=0.2"
-      );
     }
   }
+
+  // ── 2. Curtains.js Pełna Zgodność z Safari / WebKit ──────────────────────
+  function setupCurtains() {
+    const planeElements = document.getElementsByClassName("commissions-plane");
+    if (!planeElements.length) return;
+
+    // Tworzymy canvas bezpośrednio w body — bez wpływu nakładania WebKit w Safari
+    let canvasEl = document.getElementById("commissions-canvas");
+    if (!canvasEl) {
+      canvasEl = document.createElement("div");
+      canvasEl.id = "commissions-canvas";
+      document.body.appendChild(canvasEl);
+    }
+
+    const curtains = new Curtains({
+      container: canvasEl,
+      pixelRatio: Math.min(1.5, window.devicePixelRatio),
+      autoRender: false,
+    });
+
+    let planesDeformations = 0;
+    const planes: Plane[] = [];
+
+    const renderLoop = () => {
+      const delta = curtains.getScrollDeltas();
+      let deltaY = -delta.y;
+
+      if (deltaY > 60) deltaY = 60;
+      else if (deltaY < -60) deltaY = -60;
+
+      if (Math.abs(deltaY) > Math.abs(planesDeformations)) {
+        planesDeformations = curtains.lerp(planesDeformations, deltaY, 0.5);
+      }
+
+      planesDeformations = curtains.lerp(planesDeformations, 0, 0.075);
+
+      for (let i = 0; i < planes.length; i++) {
+        if (planes[i]) {
+          planes[i].uniforms.planeDeformation.value = planesDeformations;
+        }
+      }
+
+      curtains.render();
+    };
+
+    gsap.ticker.add(renderLoop);
+
+    curtains.onError(() => {
+      document.body.classList.remove("curtains-ready");
+    });
+
+    const vs = `
+      precision mediump float;
+
+      attribute vec3 aVertexPosition;
+      attribute vec2 aTextureCoord;
+
+      uniform mat4 uMVMatrix;
+      uniform mat4 uPMatrix;
+      uniform mat4 planeTextureMatrix;
+
+      varying vec3 vVertexPosition;
+      varying vec2 vTextureCoord;
+
+      uniform float uPlaneDeformation;
+
+      void main() {
+        vec3 vertexPosition = aVertexPosition;
+
+        vertexPosition.y += sin(((vertexPosition.x + 1.0) / 2.0) * 3.141592) * (sin(uPlaneDeformation / 90.0));
+
+        gl_Position = uPMatrix * uMVMatrix * vec4(vertexPosition, 1.0);
+
+        vVertexPosition = vertexPosition;
+        vTextureCoord = (planeTextureMatrix * vec4(aTextureCoord, 0.0, 1.0)).xy;
+      }
+    `;
+
+    const fs = `
+      precision mediump float;
+
+      varying vec3 vVertexPosition;
+      varying vec2 vTextureCoord;
+
+      uniform sampler2D planeTexture;
+
+      void main() {
+        gl_FragColor = texture2D(planeTexture, vTextureCoord);
+      }
+    `;
+
+    const params = {
+      vertexShader: vs,
+      fragmentShader: fs,
+      widthSegments: 10,
+      heightSegments: 10,
+      fov: 45,
+      drawCheckMargins: {
+        top: 1500,
+        right: 500,
+        bottom: 1500,
+        left: 500,
+      },
+      uniforms: {
+        planeDeformation: {
+          name: "uPlaneDeformation",
+          type: "1f",
+          value: 0,
+        },
+      },
+    };
+
+    for (let i = 0; i < planeElements.length; i++) {
+      const plane = new Plane(curtains, planeElements[i] as HTMLElement, params);
+
+      plane
+        .onReady(() => {
+          document.body.classList.add("curtains-ready");
+          curtains.resize();
+          plane.updatePosition();
+        })
+        .onRender(() => {
+          plane.uniforms.planeDeformation.value = planesDeformations;
+        });
+
+      planes.push(plane);
+    }
+
+    const onResize = () => {
+      curtains.resize();
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+
+    document.addEventListener(
+      "astro:before-preparation",
+      () => {
+        window.removeEventListener("resize", onResize);
+        gsap.ticker.remove(renderLoop);
+        document.body.classList.remove("curtains-ready");
+        planes.forEach((p) => {
+          try { p.remove(); } catch (_) {}
+        });
+        try { curtains.dispose(); } catch (_) {}
+        canvasEl?.remove();
+      },
+      { once: true }
+    );
+  }
+
+  if (document.readyState === "complete") {
+    setupCurtains();
+  } else {
+    window.addEventListener("load", setupCurtains, { once: true });
+  }
+
+  document.addEventListener("astro:page-load", setupCurtains);
 </script>

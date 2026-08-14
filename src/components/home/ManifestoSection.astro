@@ -248,9 +248,8 @@
         scrollTrigger: {
           trigger: sectionEl,
           pin: true,
-          pinType: "transform",
           start: "top top",
-          end: "+=4000",
+          end: "+=3000",
           scrub: 1,
           anticipatePin: 1,
         }
@@ -264,7 +263,8 @@
             autoAlpha: 0,
             y: "25vh",
             letterSpacing: "3.5em",
-            textShadow: "0 0 0px rgba(224, 72, 54, 0)",
+            textShadow: "0 0 0px rgba(142, 74, 56, 0)",
+            filter: "drop-shadow(0 0 0px rgba(142, 74, 56, 0))",
           },
           {
             autoAlpha: 1,
@@ -275,11 +275,12 @@
           }
         );
 
-        // 1b. Gdy zbieganie się liter dobiegnie końca: płynne włączenie jasnego cienia (textShadow glow) oraz przesunięcie w górę
+        // 1b. Gdy zbieganie się liter dobiegnie końca: płynne włączenie cienia (textShadow glow & drop-shadow w kolorze --sanguine) oraz przesunięcie w górę
         tl.to(
           creedTag,
           {
-            textShadow: "0 0 12px #ff5c47, 0 0 28px #e04836, 0 0 55px #e04836, 0 0 90px rgba(224, 72, 54, 0.95)",
+            textShadow: "0 0 12px #8e4a38, 0 0 28px #8e4a38, 0 0 55px #8e4a38, 0 0 90px rgba(142, 74, 56, 0.95)",
+            filter: "drop-shadow(0 0 20px rgba(142, 74, 56, 0.95))",
             y: 0,
             duration: 1.2,
             ease: "power2.inOut",
@@ -333,72 +334,75 @@
       // 4. Postój przed pojawieniem się boxów filarów
       tl.to({}, { duration: 2.0 });
 
-      // 5. Animacja 3 boxów filarów oraz ich nagłówków i paragrafów (efekt Elastic Wave Reveal)
+      // 5. Boxy filarów: każdy box wchodzi od dołu, potem jego tytuł i tekst
       const boxes = sectionEl.querySelectorAll(".creed-box");
-      if (boxes.length > 0) {
+      boxes.forEach((box, idx) => {
+        const title = box.querySelector(".creed-box-title");
+        const desc = box.querySelector(".creed-box-desc");
+
+        // Box wchodzi od dołu
         tl.from(
-          boxes,
+          box,
           {
             y: 40,
             autoAlpha: 0,
             duration: 1.0,
-            stagger: 0.4,
-            ease: "power2.out"
-          }
+            ease: "power2.out",
+          },
+          idx === 0 ? ">" : "-=0.3"
         );
 
-        boxes.forEach((box, idx) => {
-          const title = box.querySelector(".creed-box-title");
-          const desc = box.querySelector(".creed-box-desc");
+        // Tytuł boxu
+        if (title) {
+          tl.from(
+            title,
+            {
+              y: 16,
+              rotation: 3,
+              autoAlpha: 0,
+              transformOrigin: "0% 0%",
+              duration: 0.9,
+              ease: "back.out(1)",
+            },
+            "-=0.7"
+          );
+        }
 
-          if (title) {
-            tl.from(
-              title,
-              {
-                y: 16,
-                rotation: 3,
-                autoAlpha: 0,
-                transformOrigin: "0% 0%",
-                duration: 0.9,
-                ease: "back.out(1)",
-              },
-              idx === 0 ? "-=1.0" : "-=0.7"
-            );
-          }
+        // Tekst/opis boxu (linia po linii)
+        if (desc) {
+          const splitDesc = new SplitText(desc, {
+            type: "lines",
+            linesClass: "line-inner block origin-top-left",
+          });
 
-          if (desc) {
-            const splitDesc = new SplitText(desc, {
-              type: "lines",
-              linesClass: "line-inner block origin-top-left",
-            });
+          tl.from(
+            splitDesc.lines,
+            {
+              y: 20,
+              rotation: 5,
+              autoAlpha: 0,
+              transformOrigin: "0% 0%",
+              duration: 1.1,
+              stagger: 0.12,
+              ease: "back.out(1)",
+            },
+            "-=0.6"
+          );
+        }
+      });
 
-            tl.from(
-              splitDesc.lines,
-              {
-                y: 20,
-                rotation: 5,
-                autoAlpha: 0,
-                transformOrigin: "0% 0%",
-                duration: 1.1,
-                stagger: 0.12,
-                ease: "back.out(1)",
-              },
-              "-=0.6"
-            );
-          }
-        });
-      }
-
+      // Read the story → — pojawia się po ostatnim boxie
       const storyLink = sectionEl.querySelector("a[href='/about']");
       if (storyLink) {
-        tl.from(
+        gsap.set(storyLink, { autoAlpha: 0, y: 20 });
+        tl.to(
           storyLink,
           {
-            y: 20,
-            autoAlpha: 0,
+            y: 0,
+            autoAlpha: 1,
             duration: 0.9,
             ease: "power2.out",
-            clearProps: "transform,opacity"
+            clearProps: "transform,opacity",
           },
           "-=0.2"
         );

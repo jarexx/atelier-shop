@@ -137,17 +137,9 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
   (window as any).gsap = gsap;
   (window as any).ScrollTrigger = ScrollTrigger;
 
-  // Initialize GSAP ScrollSmoother for silky smooth momentum scrolling
+  // Initialize GSAP ScrollSmoother (Wyłączony, aby uniknąć kolizji transformacji z WebGL Curtains.js)
   function initSmoother() {
-    if (window.innerWidth >= 768 && !window.matchMedia("(pointer: coarse)").matches) {
-      ScrollSmoother.create({
-        wrapper: "#smooth-wrapper",
-        content: "#smooth-content",
-        smooth: 1.2,
-        effects: true,
-        smoothTouch: 0.1
-      });
-    }
+    // ScrollSmoother disabled to allow native scrolling for WebGL canvas alignment
   }
 
   // Setup ScrollTrigger reveal animations (Elastic Wave Reveal using SplitText for text paragraphs)
@@ -215,19 +207,27 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
   }
 
   // Execute on document ready
+  const runRefresh = async () => {
+    if (document.fonts) {
+      await document.fonts.ready;
+    }
+    ScrollTrigger.refresh();
+  };
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       initSmoother();
       initTextReveals();
       initStaggerGrids();
+      runRefresh();
     });
   } else {
     initSmoother();
     initTextReveals();
     initStaggerGrids();
+    runRefresh();
   }
 
-  window.addEventListener("load", () => {
-    ScrollTrigger.refresh();
-  });
+  window.addEventListener("load", runRefresh);
+  document.addEventListener("astro:page-load", runRefresh);
 </script>
