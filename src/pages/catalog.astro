@@ -8,45 +8,45 @@ const { categories: allCategories, materials: allMaterials } = getProductFilters
 ---
 
 <BaseLayout
-  title="The Catalogue — Jarek Sikorski art"
-  description="Browse every piece in the Jarek Sikorski art catalogue. Filter by category and material — solid oak, ash, walnut. Hand-built to order."
+  title="Archiwum Dzieł — Jarek Sikorski Atelier"
+  description="Przeglądaj kameralne archiwum unikatowych rysunków oraz portretów. Wyłącznie sygnowane oryginały 1/1 o muzealnej trwałości."
 >
   <main id="main-content">
   <section class="mx-auto max-w-screen-xl px-6 pb-12 pt-20 md:pb-16 md:pt-28">
     <p class="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-faded">
       <span class="inline-block h-px w-8 bg-ink/40"></span>
-      The Catalogue
+      KOLEKCJA ORYGINAŁÓW 1/1
     </p>
     <h1 class="max-w-[18ch] text-balance font-serif text-5xl leading-[1.1] md:text-6xl">
-      Every piece, <span class="italic text-accent">made to order.</span>
+      Archiwum <span class="italic text-accent">Dzieł.</span>
     </h1>
     <p class="mt-6 max-w-[52ch] leading-relaxed text-faded">
-      A small, slow catalogue — six pieces, three materials. Filter to find what fits your room, then we begin by selecting the board.
+      Każda praca w archiwum jest autorskim, sygnowanym oryginałem 1/1. Wykorzystanie bezkwasowych papierów bawełnianych i czystych pigmentów gwarantuje stulecia trwałości.
     </p>
   </section>
 
   <div class="mx-auto max-w-screen-xl px-6 pb-32">
-    <section class="border-t border-line pb-12 pt-8" aria-label="Catalogue filters">
+    <section class="border-t border-line pb-12 pt-8" aria-label="Filtry archiwum">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="space-y-4">
           <h2 class="text-xs uppercase tracking-[0.25em] text-faded">
-            <span data-catalog-count>{products.length}</span> <span data-catalog-count-label>pieces</span>
+            <span data-catalog-count>{products.length}</span> <span data-catalog-count-label>prac</span>
           </h2>
           <div class="flex flex-wrap items-center gap-2" data-filter-group="category">
-            <button class="catalog-chip is-active" type="button" data-filter-value="all" aria-pressed="true">All Pieces</button>
+            <button class="catalog-chip is-active" type="button" data-filter-value="all" aria-pressed="true">Wszystkie kategorie</button>
             {allCategories.map((category) => <button class="catalog-chip" type="button" data-filter-value={category} aria-pressed="false">{category}</button>)}
           </div>
           <div class="flex flex-wrap items-center gap-2" data-filter-group="material">
-            <button class="catalog-chip is-active" type="button" data-filter-value="all" aria-pressed="true">All Materials</button>
+            <button class="catalog-chip is-active" type="button" data-filter-value="all" aria-pressed="true">Wszystkie media</button>
             {allMaterials.map((material) => <button class="catalog-chip" type="button" data-filter-value={material} aria-pressed="false">{material}</button>)}
           </div>
         </div>
         <label class="flex items-center gap-3 text-xs uppercase tracking-widest text-faded">
-          Sort
+          Sortowanie
           <select class="border-b border-line bg-transparent py-1 pr-6 text-ink focus:border-ink focus:outline-none" data-catalog-sort>
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price · Low to High</option>
-            <option value="price-desc">Price · High to Low</option>
+            <option value="featured">Wyróżnione</option>
+            <option value="price-asc">Cena · Od najniższej</option>
+            <option value="price-desc">Cena · Od najwyższej</option>
           </select>
         </label>
       </div>

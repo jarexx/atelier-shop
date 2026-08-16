@@ -133,7 +133,7 @@ function formatDimensions(dimStr: string) {
               if (!formatted) return null;
               return (
                 <p class="select-none">
-                  <span class="text-faded">Dimensions:</span>{" "}
+                  <span class="text-faded">Format:</span>{" "}
                   {formatted.inches ? (
                     <span data-dim-toggle class="cursor-pointer inline-flex items-center gap-1 group/dim">
                       <span data-dim-primary>{formatted.cm}</span>
@@ -145,7 +145,7 @@ function formatDimensions(dimStr: string) {
                 </p>
               );
             })()}
-            <p><span class="text-faded">Status:</span> {product.leadTime}</p>
+            <p><span class="text-faded">Status:</span> {product.leadTime === "Private Collection" ? "W kolekcji prywatnej" : "Dostępny"}</p>
           </div>
         </div>
 
@@ -155,12 +155,12 @@ function formatDimensions(dimStr: string) {
             data-add-to-cart={product.slug}
             class="w-full rounded-full bg-ink py-4 text-sm font-medium text-[var(--color-base)] ring-1 ring-ink transition-all hover:bg-accent hover:ring-accent active:scale-[0.98]"
           >
-            Add to Collection
+            Dodaj do własnej selekcji
           </button>
         )}
 
         <p class="text-[11px] uppercase tracking-widest text-faded">
-          Free white-glove delivery in EU · Worldwide on request
+          Bezpieczna spedycja w sztywnych tubusach lub luksusowych teczkach
         </p>
       </div>
     </section>
@@ -313,7 +313,7 @@ function formatDimensions(dimStr: string) {
           // @ts-ignore
           window.AtelierCart.add((addButton as HTMLElement).dataset.addToCart, 1);
         }
-        addButton.textContent = "Added to your archive →";
+        addButton.textContent = "Dodano do Twojej selekcji →";
         window.clearTimeout(timer);
         timer = window.setTimeout(() => {
           addButton.textContent = originalText;

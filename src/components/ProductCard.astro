@@ -23,7 +23,7 @@ const { product, eager = false } = Astro.props;
       <h2 class="text-sm font-medium">{product.name}</h2>
     </div>
     {product.leadTime === "Private Collection" ? (
-      <span class="text-xs uppercase tracking-widest text-faded">Private Collection</span>
+      <span class="text-xs uppercase tracking-widest text-faded">W kolekcji prywatnej</span>
     ) : (
       <span class="text-sm tabular-nums">{formatPrice(product.price)}</span>
     )}
