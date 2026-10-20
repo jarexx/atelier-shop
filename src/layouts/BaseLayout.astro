@@ -145,11 +145,12 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
   // Setup ScrollTrigger reveal animations (Elastic Wave Reveal using SplitText for text paragraphs)
   function initTextReveals() {
     const targets = document.querySelectorAll(
-      "main p:not(.sr-only):not(.hero-title p):not(.manifesto-section p):not(.education-contact-section footer p):not(nav p):not(.scroll-wrap p)"
+      "main p:not(.sr-only):not(.hero-title):not(.hero-title p):not(.manifesto-section p):not(.archival-section p):not(footer p):not(nav p):not(.scroll-wrap p)"
     );
 
     targets.forEach((target) => {
       const htmlEl = target as HTMLElement;
+      if (htmlEl.offsetParent === null) return;
       
       // Split text into lines (single level)
       const split = new SplitText(htmlEl, {
@@ -169,7 +170,7 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
         scrollTrigger: {
           trigger: htmlEl,
           start: "top 88%",
-          toggleActions: "play none none reverse"
+          toggleActions: "play none play reverse"
         }
       });
     });

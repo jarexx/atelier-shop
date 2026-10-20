@@ -6,19 +6,27 @@ const materialBlocks = [
   {
     number: "01",
     tagline: "PODŁOŻE",
-    title: "100% bezkwasowy papier bawełniany (250–300 g/m²)",
+    titleLines: [
+      "100% bezkwasowy papier bawełniany",
+      "(250–300 g/m²)"
+    ],
     description: "Wolny od wybielaczy optycznych (OBA-free), co gwarantuje, że podłoże nie zżółknie i zachowa swój naturalny, szlachetny walor przez pokolenia."
   },
   {
     number: "02",
     tagline: "MEDIUM",
-    title: "Czysty, naturalny węgiel drzewny, grafit i mineralna sepia",
+    titleLines: [
+      "Czysty, naturalny węgiel drzewny,",
+      "grafit i mineralna sepia"
+    ],
     description: "W przeciwieństwie do tuszy cyfrowych, naturalne pigmenty są absolutnie niewrażliwe na promieniowanie UV — nie blakną pod wpływem światła."
   },
   {
     number: "03",
     tagline: "OCHRONA",
-    title: "Aksamitna fiksatywa archiwalna",
+    titleLines: [
+      "Aksamitna fiksatywa archiwalna"
+    ],
     description: "Każdy rysunek jest zabezpieczany matową, bezżółknącą fiksatywą archiwalną. Chroni ona aksamitną czerń pyłu węglowego przed mikrouszkodzeniami, nie tworząc przy tym niepożądanej, sztucznej powłoki."
   }
 ];
@@ -47,7 +55,7 @@ const year = new Date().getFullYear();
         FIZYCZNOŚĆ DZIEŁA
       </p>
       <h2 
-        class="section-title text-4xl sm:text-5xl lg:text-6xl font-serif text-[var(--old-lace)] leading-tight tracking-tight drop-shadow-md"
+        class="section-title text-4xl sm:text-5xl lg:text-6xl font-serif text-[var(--old-lace)] leading-tight tracking-tight drop-shadow-md whitespace-nowrap"
         style="font-weight: 400; font-variation-settings: 'wght' 400;"
       >
         Standard Muzealny
@@ -65,7 +73,9 @@ const year = new Date().getFullYear();
               </span>
               <div class="space-y-2.5">
                 <h3 class="material-card-title text-md font-serif text-[var(--old-lace)] leading-snug" style="font-weight: 400; font-variation-settings: 'wght' 400;">
-                  {block.title}
+                  {block.titleLines.map((line) => (
+                    <span class="line-inner block whitespace-nowrap origin-top-left">{line}</span>
+                  ))}
                 </h3>
                 <p class="material-card-desc text-xs text-[var(--dim-grey-light)] leading-relaxed font-sans pt-1">
                   {block.description}
@@ -91,10 +101,11 @@ const year = new Date().getFullYear();
         ZAPYTANIA PRYWATNE I ZLECENIA
       </p>
       <h2 
-        class="section-title text-4xl sm:text-5xl lg:text-6xl font-serif text-[var(--charcoal-black)] text-balance max-w-2xl mx-auto leading-tight tracking-tight"
+        class="section-title text-4xl sm:text-5xl lg:text-6xl font-serif text-[var(--charcoal-black)] mx-auto leading-tight tracking-tight md:whitespace-nowrap"
         style="font-weight: 400; font-variation-settings: 'wght' 400;"
       >
-        Omówmy wizję Twojego <span class="italic text-[var(--dim-grey)]">portretu.</span>
+        <span class="inline-block whitespace-nowrap">Omówmy wizję</span>{" "}
+        <span class="inline-block whitespace-nowrap">Twojego <span class="italic text-[var(--dim-grey)]">portretu.</span></span>
       </h2>
       <div class="pt-6">
         <a
@@ -152,17 +163,17 @@ const year = new Date().getFullYear();
   .material-card-title {
     transition: font-weight 0.85s cubic-bezier(0.16, 1, 0.3, 1),
                 font-variation-settings 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                color 0.8s ease,
-                letter-spacing 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+                color 0.8s ease;
   }
 
   .material-card:hover .material-card-title {
     font-weight: 800 !important;
     font-variation-settings: "wght" 800 !important;
     color: var(--old-lace) !important;
-    letter-spacing: 0.025em;
   }
 
+  .material-card-title,
+  :global(.material-card-title .line-inner),
   .material-card-desc,
   :global(.material-card-desc .line-inner) {
     overflow: visible !important;
@@ -178,6 +189,9 @@ const year = new Date().getFullYear();
 
   async function setupEducationContact() {
     if (document.fonts) {
+      try {
+        await document.fonts.load("800 1em Norma_");
+      } catch (_) {}
       await document.fonts.ready;
     }
 
@@ -229,9 +243,15 @@ const year = new Date().getFullYear();
 
       // Sekwencyjne wyłanianie po kolei: Box 1 -> Tytuł 1 -> Opis 1, potem Box 2 -> ... itd.
       cards.forEach((card, idx) => {
-        const tag = card.querySelector(".material-card-tag");
-        const title = card.querySelector(".material-card-title");
-        const desc = card.querySelector(".material-card-desc");
+        const title = card.querySelector(".material-card-title") as HTMLElement | null;
+        const desc = card.querySelector(".material-card-desc") as HTMLElement | null;
+
+        const splitDesc = desc
+          ? new SplitText(desc, {
+              type: "lines",
+              linesClass: "line-inner block origin-top-left",
+            })
+          : null;
 
         // A. Box wchodzi od dołu
         tl.from(
@@ -262,12 +282,7 @@ const year = new Date().getFullYear();
         }
 
         // C. Opis boxu (linia po linii z SplitText)
-        if (desc) {
-          const splitDesc = new SplitText(desc, {
-            type: "lines",
-            linesClass: "line-inner block origin-top-left",
-          });
-
+        if (splitDesc) {
           tl.from(
             splitDesc.lines,
             {

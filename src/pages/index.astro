@@ -35,11 +35,15 @@ import EducationContactSection from "@/components/home/EducationContactSection.a
             <span class="inline-block h-px w-8 bg-ink/40"></span>
             Otwock, Polska · Domowe Atelier
           </p>
-          <p class="text-balance font-serif text-4xl leading-[1.1] hero-title">
-            <span class="hero-line block" data-hero-line>Jarek Sikorski Atelier —</span>
-            <span class="hero-line block italic text-accent" data-hero-line>Klasyczny rysunek i rzemieślnicza precyzja.</span>
+          <p class="font-serif text-4xl leading-[1.1] hero-title">
+            <span class="hero-line block whitespace-nowrap" data-hero-line>Jarek Sikorski Atelier —</span>
+            <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>Klasyczny rysunek</span>
+            <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>i rzemieślnicza precyzja.</span>
           </p>
-          <p class="max-w-[48ch] text-pretty leading-relaxed text-faded">
+          <p
+            class="max-w-[48ch] text-pretty leading-relaxed text-ink"
+            style="color: var(--charcoal-deep); font-weight: 300; font-variation-settings: 'wght' 300;"
+          >
             Powrót do fundamentów sztuki. Kameralne archiwum unikatowych rysunków oraz portretów na zamówienie. Każdy ślad węgla na papierze to wynik 30 lat rzemieślniczej dyscypliny, stworzony, by trwać przez pokolenia.
           </p>
           <div class="flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center">
@@ -92,11 +96,15 @@ import EducationContactSection from "@/components/home/EducationContactSection.a
               <span class="inline-block h-px w-8 bg-ink/40"></span>
               Otwock, Polska · Domowe Atelier
             </p>
-            <p class="text-balance font-serif text-4xl leading-[1.1] lg:text-5xl hero-title">
-              <span class="hero-line block" data-hero-line>Jarek Sikorski Atelier —</span>
-              <span class="hero-line block italic text-accent" data-hero-line>Klasyczny rysunek i rzemieślnicza precyzja.</span>
+            <p class="font-serif text-4xl leading-[1.1] lg:text-5xl hero-title">
+              <span class="hero-line block whitespace-nowrap" data-hero-line>Jarek Sikorski Atelier —</span>
+              <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>Klasyczny rysunek</span>
+              <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>i rzemieślnicza precyzja.</span>
             </p>
-            <p class="max-w-[48ch] text-pretty leading-relaxed text-faded md:text-base">
+            <p
+              class="max-w-[48ch] text-pretty leading-relaxed text-ink md:text-base"
+              style="color: var(--charcoal-deep); font-weight: 300; font-variation-settings: 'wght' 300;"
+            >
               Powrót do fundamentów sztuki. Kameralne archiwum unikatowych rysunków oraz portretów na zamówienie. Każdy ślad węgla na papierze to wynik 30 lat rzemieślniczej dyscypliny, stworzony, by trwać przez pokolenia.
             </p>
             <div class="flex items-center gap-6 pt-2">
@@ -165,8 +173,8 @@ import EducationContactSection from "@/components/home/EducationContactSection.a
   // Run letter bolding animation line by line on load
   const tl = gsap.timeline({ delay: 0.25 });
 
-  const line1Chars = document.querySelectorAll(".hero-title span:first-child .hero-char");
-  const line2Chars = document.querySelectorAll(".hero-title span:last-child .hero-char");
+  const line1Chars = document.querySelectorAll(".hero-title > .hero-line:nth-child(1) .hero-char");
+  const line2And3Chars = document.querySelectorAll(".hero-title > .hero-line:nth-child(n+2) .hero-char");
 
   tl.to(line1Chars, {
     "--char-wght": 720,
@@ -175,7 +183,7 @@ import EducationContactSection from "@/components/home/EducationContactSection.a
     ease: "power2.out"
   });
 
-  tl.to(line2Chars, {
+  tl.to(line2And3Chars, {
     "--char-wght": 720,
     duration: 1.0,
     stagger: 0.035,
