@@ -190,25 +190,9 @@ const cartProducts = products.map(productForJson);
                 <span class="whitespace-nowrap text-sm tabular-nums" data-row-line-price>{formatPrice(product.price)}</span>
               </div>
               <div class="flex items-center justify-between pt-4">
-                <div class="inline-flex items-center overflow-hidden rounded-full border border-line">
-                  <button
-                    type="button"
-                    class="grid size-8 place-items-center text-sm transition-colors hover:bg-paper"
-                    data-cart-action="decrease"
-                    aria-label={`Decrease ${product.name} quantity`}
-                  >
-                    −
-                  </button>
-                  <span class="w-8 text-center text-sm tabular-nums" data-row-quantity>1</span>
-                  <button
-                    type="button"
-                    class="grid size-8 place-items-center text-sm transition-colors hover:bg-paper"
-                    data-cart-action="increase"
-                    aria-label={`Increase ${product.name} quantity`}
-                  >
-                    +
-                  </button>
-                </div>
+                <span class="text-xs uppercase tracking-[0.2em] text-faded">
+                  Oryginał 1/1 · 1 szt.
+                </span>
                 <button
                   type="button"
                   class="text-[11px] uppercase tracking-widest text-faded underline underline-offset-4 hover:text-ink"
@@ -271,12 +255,12 @@ const cartProducts = products.map(productForJson);
     function knownRows() {
       return window.AtelierCart.read()
         .map((item) => ({ item, product: productsBySlug.get(item.slug) }))
-        .filter((row) => row.product);
+        .filter((row) => row.product && row.product.leadTime !== "Private Collection");
     }
 
     function render() {
       const rows = knownRows();
-      const subtotal = rows.reduce((total, row) => total + row.product.price * row.item.quantity, 0);
+      const subtotal = rows.reduce((total, row) => total + row.product.price, 0);
       const shipping = rows.length > 0 ? 120 : 0;
       const total = subtotal + shipping;
 
@@ -300,10 +284,7 @@ const cartProducts = products.map(productForJson);
       rows.forEach(({ item, product }) => {
         const template = document.querySelector(`template[data-product-template="${item.slug}"]`);
         const row = template.content.firstElementChild.cloneNode(true);
-        row.querySelector("[data-row-quantity]").textContent = String(item.quantity);
-        row.querySelector("[data-row-line-price]").textContent = formatPrice(product.price * item.quantity);
-        row.querySelector('[data-cart-action="decrease"]').addEventListener("click", () => window.AtelierCart.setQuantity(item.slug, item.quantity - 1));
-        row.querySelector('[data-cart-action="increase"]').addEventListener("click", () => window.AtelierCart.setQuantity(item.slug, item.quantity + 1));
+        row.querySelector("[data-row-line-price]").textContent = formatPrice(product.price);
         row.querySelector('[data-cart-action="remove"]').addEventListener("click", () => window.AtelierCart.remove(item.slug));
         list.appendChild(row);
       });

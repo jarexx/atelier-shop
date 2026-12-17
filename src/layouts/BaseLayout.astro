@@ -44,21 +44,41 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
       (() => {
         const storageKey = "atelier-ko-cart";
 
+        function normalizeCart(items) {
+          if (!Array.isArray(items)) return [];
+          const seen = new Set();
+          const normalized = [];
+          for (const item of items) {
+            if (!item || typeof item.slug !== "string" || !item.slug) continue;
+            if (Number(item.quantity ?? 1) <= 0) continue;
+            if (seen.has(item.slug)) continue;
+            seen.add(item.slug);
+            normalized.push({ slug: item.slug, quantity: 1 });
+          }
+          return normalized;
+        }
+
         function readCart() {
           try {
-            return JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+            const raw = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+            const normalized = normalizeCart(raw);
+            if (JSON.stringify(raw) !== JSON.stringify(normalized)) {
+              window.localStorage.setItem(storageKey, JSON.stringify(normalized));
+            }
+            return normalized;
           } catch {
             return [];
           }
         }
 
         function writeCart(items) {
-          window.localStorage.setItem(storageKey, JSON.stringify(items));
-          document.dispatchEvent(new CustomEvent("atelier-cart-change", { detail: items }));
+          const normalized = normalizeCart(items);
+          window.localStorage.setItem(storageKey, JSON.stringify(normalized));
+          document.dispatchEvent(new CustomEvent("atelier-cart-change", { detail: normalized }));
         }
 
         function count(items = readCart()) {
-          return items.reduce((total, item) => total + Number(item.quantity || 0), 0);
+          return items.length;
         }
 
         function updateBadges() {
@@ -67,7 +87,7 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
             node.textContent = `(${total})`;
           });
           document.querySelectorAll("[data-cart-label]").forEach((node) => {
-            node.setAttribute("aria-label", `Cart, ${total} ${total === 1 ? "item" : "items"}`);
+            node.setAttribute("aria-label", `Twoja selekcja, ${total} ${total === 1 ? "praca" : "prac"}`);
           });
         }
 
@@ -75,25 +95,31 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
           read: readCart,
           write: writeCart,
           count,
-          add(slug, quantity = 1) {
+          has(slug) {
+            return readCart().some((item) => item.slug === slug);
+          },
+          add(slug) {
             const items = readCart();
-            const existing = items.find((item) => item.slug === slug);
-            if (existing) {
-              existing.quantity += quantity;
-              writeCart(items);
-              return;
+            if (items.some((item) => item.slug === slug)) {
+              return false;
             }
-            writeCart([...items, { slug, quantity }]);
+            writeCart([...items, { slug, quantity: 1 }]);
+            return true;
           },
           remove(slug) {
             writeCart(readCart().filter((item) => item.slug !== slug));
           },
           setQuantity(slug, quantity) {
-            if (quantity <= 0) {
+            if (Number(quantity) <= 0) {
               this.remove(slug);
               return;
             }
-            writeCart(readCart().map((item) => (item.slug === slug ? { ...item, quantity } : item)));
+            const items = readCart();
+            if (items.some((item) => item.slug === slug)) {
+              writeCart(items.map((item) => (item.slug === slug ? { ...item, quantity: 1 } : item)));
+            } else {
+              writeCart([...items, { slug, quantity: 1 }]);
+            }
           },
           updateBadges,
         };

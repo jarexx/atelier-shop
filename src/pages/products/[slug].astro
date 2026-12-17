@@ -150,13 +150,23 @@ function formatDimensions(dimStr: string) {
         </div>
 
         {product.leadTime !== "Private Collection" && (
-          <button
-            type="button"
-            data-add-to-cart={product.slug}
-            class="w-full rounded-full bg-ink py-4 text-sm font-medium text-[var(--color-base)] ring-1 ring-ink transition-all hover:bg-accent hover:ring-accent active:scale-[0.98]"
-          >
-            Dodaj do własnej selekcji
-          </button>
+          <div class="space-y-3">
+            <button
+              type="button"
+              data-add-to-cart={product.slug}
+              class="w-full rounded-full bg-ink py-4 text-sm font-medium text-[var(--color-base)] ring-1 ring-ink transition-all hover:bg-accent hover:ring-accent active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-paper disabled:text-faded disabled:ring-line disabled:hover:bg-paper disabled:hover:ring-line disabled:active:scale-100"
+            >
+              Dodaj do własnej selekcji
+            </button>
+            <div class="hidden text-center" data-view-selection>
+              <a
+                href="/cart"
+                class="inline-block text-xs uppercase tracking-[0.2em] text-accent underline underline-offset-4 transition-colors hover:text-ink"
+              >
+                Przejdź do Twojej selekcji →
+              </a>
+            </div>
+          </div>
         )}
 
         <p class="text-[11px] uppercase tracking-widest text-faded">
@@ -303,22 +313,35 @@ function formatDimensions(dimStr: string) {
       });
     }
 
-    const addButton = document.querySelector("[data-add-to-cart]");
+    const addButton = document.querySelector("[data-add-to-cart]") as HTMLButtonElement | null;
+    const viewSelectionLink = document.querySelector("[data-view-selection]");
     if (addButton) {
-      const originalText = addButton.textContent;
-      let timer: number;
+      const slug = addButton.dataset.addToCart || "";
+      const originalText = "Dodaj do własnej selekcji";
+
+      const syncAddButton = () => {
+        // @ts-ignore
+        const inCart = Boolean(window.AtelierCart && window.AtelierCart.has(slug));
+        addButton.disabled = inCart;
+        addButton.setAttribute("aria-disabled", inCart ? "true" : "false");
+        addButton.textContent = inCart ? "W Twojej selekcji (oryginał 1/1)" : originalText;
+        if (viewSelectionLink) {
+          viewSelectionLink.classList.toggle("hidden", !inCart);
+        }
+      };
+
       addButton.addEventListener("click", () => {
         // @ts-ignore
-        if (window.AtelierCart) {
+        if (window.AtelierCart && !window.AtelierCart.has(slug)) {
           // @ts-ignore
-          window.AtelierCart.add((addButton as HTMLElement).dataset.addToCart, 1);
+          window.AtelierCart.add(slug);
         }
-        addButton.textContent = "Dodano do Twojej selekcji →";
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          addButton.textContent = originalText;
-        }, 1800);
+        syncAddButton();
       });
+
+      document.addEventListener("atelier-cart-change", syncAddButton);
+      window.addEventListener("storage", syncAddButton);
+      syncAddButton();
     }
 
     // Dynamic Dimensions interactive toggle with Scramble Effect & LocalStorage

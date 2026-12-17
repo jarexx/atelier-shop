@@ -10,14 +10,14 @@ const privateCollectionItems = [
     classes: "max-w-[350px] lg:self-start self-center lg:ml-16",
   },
   {
-    image: glassesImg,
-    alt: "Portret kobiety w okularach",
-    classes: "max-w-[350px] lg:self-end self-center lg:-mt-8",
-  },
-  {
     image: paraImg,
     alt: "Portret pary",
-    classes: "max-w-[560px] self-center lg:mt-4",
+    classes: "max-w-[560px] self-center lg:mt-2",
+  },
+  {
+    image: glassesImg,
+    alt: "Portret kobiety w okularach",
+    classes: "max-w-[350px] lg:self-end self-center lg:mt-2",
   },
 ];
 ---
@@ -27,7 +27,7 @@ const privateCollectionItems = [
   <div class="mx-auto w-full max-w-screen-xl grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
 
     <!-- Lewa kolumna: sticky info -->
-    <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-8 z-30">
+    <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-7 z-30">
       <div class="section-header space-y-4" data-section-header>
         <p class="section-tag text-[10px] md:text-xs uppercase tracking-[0.3em] text-[var(--dim-grey-light)] font-medium">
           BESPOKE COMMISSIONS
@@ -50,18 +50,24 @@ const privateCollectionItems = [
         </p>
       </div>
 
-      <div class="border-t border-[var(--dim-grey-light)]/25 pt-6 space-y-4 text-xs font-sans text-[var(--dim-grey-light)]">
-        <div class="flex justify-between text-balance gap-4">
-          <span class="uppercase tracking-[0.1em] shrink-0">Formaty</span>
-          <span class="text-[var(--old-lace)] font-medium text-right">Minimum A4, z rygorystyczną rekomendacją dla pełnowymiarowych formatów A3 i większych, pozwalających na absolutną głębię detalu.</span>
+      <div class="border-t border-[var(--dim-grey-light)]/25 divide-y divide-[var(--dim-grey-light)]/15 font-sans">
+        <div class="py-5 space-y-2">
+          <span class="block text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey-light)]">Formaty</span>
+          <span class="block text-xs leading-relaxed text-[var(--old-lace)]">
+            Minimum A4, z rygorystyczną rekomendacją dla pełnowymiarowych formatów A3 i większych, pozwalających na absolutną głębię detalu.
+          </span>
         </div>
-        <div class="flex justify-between text-balance gap-4">
-          <span class="uppercase tracking-[0.1em] shrink-0">Inicjacja Procesu</span>
-          <span class="text-[var(--old-lace)] font-medium text-right">Opłata rezerwacyjna w wysokości 50% gwarantuje alokację czasu w harmonogramie twórczym atelier.</span>
+        <div class="py-5 space-y-2">
+          <span class="block text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey-light)]">Inicjacja Procesu</span>
+          <span class="block text-xs leading-relaxed text-[var(--old-lace)]">
+            Opłata rezerwacyjna w wysokości 50% gwarantuje alokację czasu w harmonogramie twórczym atelier.
+          </span>
         </div>
-        <div class="flex justify-between text-balance gap-4">
-          <span class="uppercase tracking-[0.1em] shrink-0">Dostawa</span>
-          <span class="text-[var(--old-lace)] font-medium text-right">Bezpieczna spedycja w sztywnych tubusach i luksusowych teczkach z suchym tłoczeniem.</span>
+        <div class="py-5 space-y-2">
+          <span class="block text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey-light)]">Dostawa</span>
+          <span class="block text-xs leading-relaxed text-[var(--old-lace)]">
+            Bezpieczna spedycja w sztywnych tubusach i luksusowych teczkach z suchym tłoczeniem.
+          </span>
         </div>
       </div>
 

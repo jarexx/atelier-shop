@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import abstractBwImg from "@/assets/images/pexels/abstract_bw_3826433.jpg";
+import mooredShipsImg from "@/assets/images/products/moored-sailing-ships.webp";
 
 const materialBlocks = [
   {
@@ -35,22 +36,25 @@ const year = new Date().getFullYear();
 ---
 
 <!-- SEKCJA 1: Archival Quality z przypięciem (pin: true) na top top i boxami umieszczonymi niżej na ekranie -->
-<section class="archival-section relative w-full h-screen min-h-screen flex flex-col justify-between px-6 py-10 overflow-hidden">
+<section
+  class="archival-section relative w-full h-screen min-h-screen flex flex-col justify-between px-6 pt-6 md:pt-8 pb-10 md:pb-16 overflow-hidden"
+  style="background: radial-gradient(ellipse 72% 68% at 50% 42%, #7e4f3e 0%, #543227 48%, #22130f 100%);"
+>
   
-  <!-- Oryginalne zdjęcie z Pexels 100vh bez nakładek czy zmienionych kolorów -->
+  <!-- Oryginalne zdjęcie faktury węgla (zanika do 15% podczas przewijania, odsłaniając ścianę w odcieniu sepii/brązu) -->
   <div class="absolute inset-0 w-full h-full z-0">
     <Image 
       src={abstractBwImg} 
       alt="Abstract Charcoal Texture Background" 
-      class="w-full h-full object-cover"
+      class="archival-bg-img w-full h-full object-cover will-change-[opacity]"
     />
   </div>
 
   <!-- Główny kontener sekcji przypiętej -->
-  <div class="relative z-10 mx-auto w-full max-w-screen-xl h-full flex flex-col justify-between py-4">
+  <div class="relative z-10 mx-auto w-full max-w-screen-xl h-full flex flex-col justify-between">
     
     <!-- Nagłówek u góry -->
-    <div class="section-header space-y-3 pt-4 md:pt-8" data-section-header>
+    <div class="section-header relative z-20 space-y-1.5 pt-2 md:pt-4" data-section-header>
       <p class="section-tag text-[10px] md:text-xs uppercase tracking-[0.3em] text-[var(--old-lace)] font-medium drop-shadow">
         FIZYCZNOŚĆ DZIEŁA
       </p>
@@ -62,8 +66,36 @@ const year = new Date().getFullYear();
       </h2>
     </div>
 
-    <!-- 3 boxy umieszczone NIŻEJ na ekranie (mt-auto pb-10 md:pb-16) -->
-    <div class="mt-auto w-full pb-10 md:pb-16">
+    <!-- Środkowa prezentacja dzieła "Moored sailing ships" w ramce passe-partout (symulacja powieszenia na ścianie) -->
+    <div class="relative z-10 my-auto flex items-center justify-center py-2">
+      <a
+        href="/products/moored-sailing-ships"
+        class="archival-artwork group block w-fit mx-auto will-change-transform"
+        aria-label="Moored sailing ships — zobacz szczegóły dzieła"
+      >
+        <div class="archival-artwork-frame relative overflow-hidden bg-[#cbbdb2] p-3 md:p-4 shadow-[0_28px_65px_rgba(0,0,0,0.78),0_10px_22px_rgba(0,0,0,0.58)] border border-[#8f7a6d]/45 flex justify-center items-center">
+          {/* Większe passe-partout w stylu muzealnym */}
+          <div class="bg-[#faf8f5] pt-7 pb-8 px-7 sm:pt-9 sm:pb-10 sm:px-9 md:pt-10 md:pb-12 md:px-12 shadow-[inset_0_3px_14px_rgba(21,20,19,0.18)] border border-[#d6cdc0]/60 flex justify-center items-center overflow-hidden">
+            {/* Drawing sheet */}
+            <div class="relative overflow-hidden shadow-[0_3px_10px_rgba(21,20,19,0.2)] border border-[var(--charcoal-muted)]/15">
+              <Image
+                src={mooredShipsImg}
+                alt="Moored sailing ships — Jarek Sikorski"
+                width={700}
+                height={493}
+                format="webp"
+                loading="eager"
+                decoding="sync"
+                class="w-auto h-auto max-h-[24vh] sm:max-h-[30vh] md:max-h-[34vh] max-w-full object-contain transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- 3 boxy umieszczone NIŻEJ na ekranie z większą przestrzenią od dolnej krawędzi -->
+    <div class="relative z-20 w-full pb-4 md:pb-8">
       <div class="material-blocks-grid grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
         {
           materialBlocks.map((block) => (
@@ -91,13 +123,13 @@ const year = new Date().getFullYear();
 
 </section>
 
-<!-- SEKCJA 2: Oddzielna sekcja "Omówmy wizję Twojego portretu." + Stopka -->
-<section class="contact-footer-section relative px-6 pt-24 pb-12 border-t border-[var(--line)] bg-paper-texture">
-  <div class="mx-auto w-full max-w-screen-xl space-y-24">
+<!-- SEKCJA 2: Oddzielna sekcja "Omówmy wizję Twojego portretu." -->
+<section class="contact-section relative flex min-h-[70vh] items-center px-6 py-36 md:py-56 border-t border-[var(--line)] bg-paper-texture">
+  <div class="mx-auto w-full max-w-screen-xl">
     
     <!-- Call to Action -->
-    <div class="section-header pt-8 pb-12 text-center space-y-6" data-section-header>
-      <p class="section-tag text-[10px] md:text-xs uppercase tracking-[0.3em] text-[var(--dim-grey)] font-medium">
+    <div class="section-header text-center space-y-8 md:space-y-10" data-section-header>
+      <p class="section-tag text-xs uppercase tracking-[0.3em] text-[var(--dim-grey)] font-medium">
         ZAPYTANIA PRYWATNE I ZLECENIA
       </p>
       <h2 
@@ -107,50 +139,55 @@ const year = new Date().getFullYear();
         <span class="inline-block whitespace-nowrap">Omówmy wizję</span>{" "}
         <span class="inline-block whitespace-nowrap">Twojego <span class="italic text-[var(--dim-grey)]">portretu.</span></span>
       </h2>
-      <div class="pt-6">
+      <div class="pt-8 md:pt-10">
         <a
           href="mailto:studio@jareksikorski.art"
-          class="text-xl sm:text-3xl font-serif text-[var(--charcoal-black)] underline decoration-[var(--dim-grey)]/30 underline-offset-8 transition-colors hover:text-[var(--dim-grey)]"
+          class="group relative inline-flex items-center text-2xl sm:text-4xl font-serif text-[var(--charcoal-black)] hover:text-[var(--sanguine)] transition-colors pb-2"
         >
           studio@jareksikorski.art
+          <span
+            class="absolute bottom-0 left-0 w-full h-[1px] bg-[var(--sanguine)] origin-right scale-x-0 transition-transform duration-300 group-hover:scale-x-100 group-hover:origin-left"
+          ></span>
         </a>
       </div>
     </div>
 
-    <!-- Stopka Strony -->
-    <footer class="border-t border-[var(--line)] pt-16 pb-6">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 text-xs font-sans text-[var(--dim-grey)]">
-        
-        <!-- Logo i Info -->
-        <div class="space-y-2">
-          <div class="font-serif text-lg text-[var(--charcoal-black)] font-semibold tracking-tight">
-            Jarek Sikorski art
-          </div>
-          <p class="text-[10px] text-[var(--dim-grey)]/70 text-left">
-            Oryginalne rysunki i autorskie portrety o muzealnej trwałości, tworzone w zaciszu domowego atelier.
-          </p>
-        </div>
-
-        <!-- Nawigacja -->
-        <nav class="flex flex-wrap gap-x-8 gap-y-4 uppercase tracking-[0.2em] font-semibold text-[10px]">
-          <a href="/catalog" class="hover:text-[var(--charcoal-black)] transition-colors">Archiwum Dzieł</a>
-          <a href="#commissions" class="hover:text-[var(--charcoal-black)] transition-colors">Portrety</a>
-          <a href="/about" class="hover:text-[var(--charcoal-black)] transition-colors">O procesie</a>
-          <a href="/cart" class="hover:text-[var(--charcoal-black)] transition-colors">Twoja Selekcja</a>
-        </nav>
-      </div>
-
-      <div class="mt-12 flex flex-col sm:flex-row justify-between items-center gap-4 text-[9px] uppercase tracking-[0.25em] text-[var(--dim-grey)]/60 border-t border-[var(--line)]/50 pt-6">
-        <span>© {year} Jarek Sikorski art. Wszystkie prawa zastrzeżone.</span>
-        <div class="flex gap-6">
-          <a href="https://www.instagram.com/art_jarex/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--charcoal-black)] transition-colors">Instagram</a>
-          <a href="https://www.facebook.com/profile.php?id=100080381227839" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--charcoal-black)] transition-colors">Facebook</a>
-        </div>
-      </div>
-    </footer>
-
   </div>
 </section>
+
+<!-- SEKCJA 3: Oddzielna Stopka Strony -->
+<footer class="relative z-10 bg-charcoal-texture text-[var(--old-lace)] border-t border-[rgba(244,240,234,0.12)] px-6 pt-16 pb-12">
+  <div class="relative z-10 mx-auto w-full max-w-screen-xl">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 font-sans text-[var(--dim-grey-light)]">
+      
+      <!-- Logo i Info -->
+      <div class="space-y-3 max-w-md">
+        <div class="font-serif text-xl md:text-2xl text-[var(--old-lace)] font-semibold tracking-tight">
+          Jarek Sikorski art
+        </div>
+        <p class="text-sm text-[var(--dim-grey-light)] leading-relaxed text-left">
+          Oryginalne rysunki i autorskie portrety o muzealnej trwałości, tworzone w zaciszu domowego atelier.
+        </p>
+      </div>
+
+      <!-- Nawigacja -->
+      <nav class="flex flex-wrap gap-x-8 gap-y-4 uppercase tracking-[0.18em] font-medium text-xs text-[var(--dim-grey-light)]">
+        <a href="/catalog" class="hover:text-[var(--old-lace)] transition-colors">Archiwum Dzieł</a>
+        <a href="#commissions" class="hover:text-[var(--old-lace)] transition-colors">Portrety</a>
+        <a href="/about" class="hover:text-[var(--old-lace)] transition-colors">O procesie</a>
+        <a href="/cart" class="hover:text-[var(--old-lace)] transition-colors">Twoja Selekcja</a>
+      </nav>
+    </div>
+
+    <div class="mt-14 flex flex-col sm:flex-row justify-between items-center gap-4 text-[13px] uppercase tracking-[0.18em] text-[var(--dim-grey-light)]/80 border-t border-[rgba(244,240,234,0.12)] pt-8">
+      <span>© {year} Jarek Sikorski art. Wszystkie prawa zastrzeżone.</span>
+      <div class="flex gap-8">
+        <a href="https://www.instagram.com/art_jarex/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--old-lace)] transition-colors">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=100080381227839" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--old-lace)] transition-colors">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
 <style>
   .material-card {
@@ -224,6 +261,9 @@ const year = new Date().getFullYear();
 
     // 2. PRZYPIĘCIE PEŁNE "top top" Z DELIKATNĄ PAUZĄ NA POCZĄTKU
     const sectionEl = document.querySelector(".archival-section") as HTMLElement | null;
+    const bgImg = document.querySelector(".archival-bg-img") as HTMLElement | null;
+    const artwork = document.querySelector(".archival-artwork") as HTMLElement | null;
+    const artworkFrame = document.querySelector(".archival-artwork-frame") as HTMLElement | null;
     const cards = document.querySelectorAll(".material-card");
 
     if (sectionEl && cards.length > 0) {
@@ -301,6 +341,79 @@ const year = new Date().getFullYear();
 
       // Postój pod koniec pinu przed odblokowaniem
       tl.to({}, { duration: 1.0 });
+
+      // Równoległa animacja (pozycja 0) — ZERO wpływu na timing 3 boxów!
+      // Symulacja powieszenia obrazu na ścianie: wolny wjazd od dołu (100% opacity, skala 116%, obrót -4°),
+      // osadzenie na ścianie, a następnie spokojne ręczne poziomowanie (obrót prawo -> lewo -> prawo -> 0°)
+      if (artwork) {
+        const hangTl = gsap.timeline();
+
+        hangTl
+          .fromTo(
+            artwork,
+            {
+              y: "92vh",
+              scale: 1.16,
+              rotation: -4,
+              opacity: 1,
+              transformOrigin: "50% 8%",
+            },
+            {
+              y: 0,
+              scale: 1,
+              rotation: 1.6,
+              opacity: 1,
+              duration: 4.2,
+              ease: "power2.out",
+            }
+          )
+          // Lekkie, spokojne poprawianie po powieszeniu (lewo -> prawo -> idealny poziom)
+          .to(artwork, {
+            rotation: -1.2,
+            duration: 0.9,
+            ease: "sine.inOut",
+          })
+          .to(artwork, {
+            rotation: 0.5,
+            duration: 0.8,
+            ease: "sine.inOut",
+          })
+          .to(artwork, {
+            rotation: 0,
+            duration: 0.7,
+            ease: "power2.out",
+          });
+
+        tl.add(hangTl, 0);
+      }
+
+      if (artworkFrame) {
+        tl.fromTo(
+          artworkFrame,
+          {
+            boxShadow: "0 70px 140px rgba(0, 0, 0, 0.92), 0 28px 55px rgba(0, 0, 0, 0.72)",
+          },
+          {
+            boxShadow: "0 28px 65px rgba(0, 0, 0, 0.78), 0 10px 22px rgba(0, 0, 0, 0.58)",
+            duration: 4.2,
+            ease: "power2.out",
+          },
+          0
+        );
+      }
+
+      // Stopniowe, wolne zanikanie faktury węgla do 15% (odsłania ciepłą winietę sepia/brąz)
+      if (bgImg) {
+        tl.to(
+          bgImg,
+          {
+            opacity: 0.15,
+            duration: 5.5,
+            ease: "power1.out",
+          },
+          0
+        );
+      }
     }
 
     ScrollTrigger.refresh();
