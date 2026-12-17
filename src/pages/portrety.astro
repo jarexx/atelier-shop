@@ -1,0 +1,549 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatArtworkAlt, getProducts, isPrivateCollection } from "@/data/products.js";
+import heroPortraitImg from "@/assets/images/portraits/para2_1.avif";
+
+const allProducts = await getProducts();
+const featuredPortraitSlugs = [
+  "babcia-karczew",
+  "dla_grzegorza",
+  "woman-in-glasses",
+  "elderly-woman-with-beads",
+  "smiling-elderly-man",
+  "couple-with-toddler",
+];
+
+const portraitGallery = featuredPortraitSlugs
+  .map((slug) => allProducts.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => p !== undefined && isPrivateCollection(p));
+
+const steps = [
+  {
+    n: "01",
+    title: "Konsultacja i dobór zdjęcia",
+    desc: "Przesyłasz jedną lub kilka fotografii wysokiej rozdzielczości. Wspólnie oceniamy kierunek światła, ostrość detali oraz charakter ujęcia, a następnie dobieramy optymalny format i technikę (węgiel, grafit lub sepia na papierze tonowanym).",
+  },
+  {
+    n: "02",
+    title: "Rezerwacja terminu",
+    desc: "Po ustaleniu szczegółów i terminu realizacji opłacasz bezzwrotny zadatek w wysokości 50% za pośrednictwem bezpiecznej płatności Stripe. Zadatek blokuje czas w kameralnym harmonogramie atelier.",
+  },
+  {
+    n: "03",
+    title: "Akceptacja roboczego szkicu",
+    desc: "Zanim przystąpię do budowania finalnego światłocienia i głębi detalu, otrzymujesz podgląd roboczego szkicu kompozycyjnego. To moment na spokojne potwierdzenie proporcji i wyrazu portretu.",
+  },
+  {
+    n: "04",
+    title: "Utrwalenie i bezpieczna wysyłka",
+    desc: "Gotowy oryginał 1/1 zostaje sygnowany i utrwalony matową, bezżółknącą fiksatywą archiwalną. Po uregulowaniu pozostałej kwoty praca trafia w sztywnym tubusie lub płaskiej teczce z suchym tłoczeniem prosto do Ciebie.",
+  },
+];
+
+const formats = [
+  {
+    title: "A4",
+    cm: "21 × 29,7 cm",
+    inches: "8.3 × 11.7 in",
+    badge: "Absolutne minimum",
+    desc: "Format kameralny, zarezerwowany wyłącznie dla pojedynczego ujęcia twarzy w ciasnym kadrze. Mniejsza powierzchnia ogranicza skalę subtelnych przejść tonalnych.",
+  },
+  {
+    title: "A3",
+    cm: "29,7 × 42 cm",
+    inches: "11.7 × 16.5 in",
+    badge: "Standard rekomendowany",
+    desc: "Optymalny format pracowni dla portretów pojedynczych i podwójnych. Pozwala na pełną dyscyplinę rysunkową, oddech kompozycji i wyrazistą obecność dzieła na ścianie.",
+  },
+  {
+    title: "A2 i większe",
+    cm: "42 × 59,4 cm",
+    inches: "16.5 × 23.4 in",
+    badge: "Format galeryjny",
+    desc: "Dla rozbudowanych portretów dwuosobowych lub studiów postaci wymagających monumentalnej głębi czerni węgla oraz przestrzeni wokół sylwetki.",
+  },
+];
+---
+
+<BaseLayout
+  title="Portrety na zamówienie — Jarek Sikorski Art"
+  description="Autorskie portrety rysowane węglem, grafitem i sepią na zamówienie z fotografii wysokiej rozdzielczości. Formaty od A4, rekomendowany A3 i większe. Domowe atelier w Otwocku."
+  image={heroPortraitImg}
+>
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="mx-auto max-w-screen-xl px-6 pb-16 pt-20 md:pb-24 md:pt-28">
+      <div class="grid items-end gap-12 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-7">
+          <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+            <span class="inline-block h-px w-8 bg-ink/40"></span>
+            ZAMÓWIENIA INDYWIDUALNE
+          </p>
+          <h1 class="max-w-[16ch] text-balance font-serif text-5xl leading-[1.08] tracking-tight md:text-7xl">
+            Portrety na <span class="italic text-accent">zamówienie.</span>
+          </h1>
+          <p class="max-w-[54ch] text-lg leading-relaxed text-[var(--dim-grey)]">
+            Indywidualny proces twórczy prowadzony w zaciszu domowego atelier w Otwocku. Na podstawie fotografii wysokiej rozdzielczości przekładam ulotny kadr na fizyczny, ponadczasowy oryginał 1/1 w węglu, graficie lub sepii.
+          </p>
+          <div class="flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center">
+            <a
+              href="#zapytanie"
+              class="inline-flex items-center gap-3 rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
+            >
+              Wyślij zapytanie o portret →
+            </a>
+            <a
+              href="/faq"
+              class="link-credo text-[11px] uppercase tracking-[0.2em] text-[var(--dim-grey)] transition-colors hover:text-ink"
+            >
+              Pytania i odpowiedzi (FAQ)
+              <span aria-hidden="true" class="link-arrow">→</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-none border border-line bg-paper p-4">
+            <Image
+              src={heroPortraitImg}
+              alt="Przykładowy portret dwuosobowy wykonany na zamówienie przez Jarka Sikorskiego — w kolekcji prywatnej"
+              width={960}
+              format="webp"
+              loading="eager"
+              class="h-auto w-full object-cover"
+            />
+          </div>
+          <p class="mt-3 text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]" data-no-reveal>
+            Realizacja indywidualna · W kolekcji prywatnej
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formaty i standard -->
+    <section class="border-y border-line bg-paper py-20 md:py-28">
+      <div class="mx-auto max-w-screen-xl px-6">
+        <div class="mb-14 max-w-2xl space-y-4">
+          <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+            SKALA I PROPORCJA
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+            Formaty i standard wykonania
+          </h2>
+          <p class="text-sm leading-relaxed text-[var(--dim-grey)]">
+            Rysunek realistyczny wymaga fizycznej przestrzeni na ziarno papieru i modelunek światła. Dlatego absolutnym minimum pracowni jest format A4, przy jednoznacznej rekomendacji dla pełnowymiarowych formatów A3 i większych.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3" data-stagger-grid>
+          {
+            formats.map((f, idx) => (
+              <div
+                class:list={[
+                  "flex flex-col justify-between space-y-6 rounded-none border p-8",
+                  idx === 1
+                    ? "border-ink bg-base"
+                    : "border-line bg-base/70",
+                ]}
+              >
+                <div class="space-y-3">
+                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
+                    {f.badge}
+                  </span>
+                  <h3 class="font-serif text-3xl leading-snug text-ink">{f.title}</h3>
+                  <p class="select-none text-sm" data-no-reveal>
+                    <span class="text-[var(--dim-grey)]">Format:</span>{" "}
+                    <span
+                      data-dim-toggle
+                      data-cm={f.cm}
+                      data-in={f.inches}
+                      role="button"
+                      tabindex="0"
+                      title="Kliknij, aby zamienić cm / in"
+                      class="group/dim inline-flex cursor-pointer items-center gap-1 focus-visible:outline focus-visible:outline-1 focus-visible:outline-ink"
+                    >
+                      <span data-dim-primary class="tabular-nums text-ink">{f.cm}</span>
+                      <span
+                        data-dim-secondary
+                        class="text-xs tabular-nums text-[var(--dim-grey)] transition-colors group-hover/dim:text-ink"
+                      >
+                        ({f.inches})
+                      </span>
+                    </span>
+                  </p>
+                  <p class="pt-1 text-sm leading-relaxed text-[var(--dim-grey)]">{f.desc}</p>
+                </div>
+                <p class="border-t border-line pt-4 text-[11px] uppercase tracking-[0.2em] text-[var(--dim-grey)]" data-no-reveal>
+                  Clairefontaine PaintON / Canson · 250–300 g/m²
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 etapy współpracy -->
+    <section class="mx-auto max-w-screen-xl px-6 py-24 md:py-32">
+      <div class="mb-16 grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="space-y-4 md:col-span-7">
+          <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+            HARMONOGRAM WSPÓŁPRACY
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+            Cztery etapy powstawania portretu
+          </h2>
+        </div>
+        <div class="md:col-span-5 md:text-right">
+          <a
+            href="/standard-muzealny"
+            class="link-credo text-xs uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+          >
+            O materiałach, trwałości i oprawie
+            <span aria-hidden="true" class="link-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 border-t border-line pt-12 md:grid-cols-2" data-stagger-grid>
+        {
+          steps.map((step) => (
+            <div class="space-y-4 border border-line bg-base p-8">
+              <div class="flex items-center justify-between border-b border-line pb-4">
+                <span class="font-mono text-xs uppercase tracking-[0.28em] text-accent">{step.n}</span>
+                <span class="text-[10px] uppercase tracking-[0.25em] text-[var(--dim-grey)]">
+                  Etap {Number(step.n)} z 4
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl leading-snug text-ink">{step.title}</h3>
+              <p class="text-sm leading-relaxed text-[var(--dim-grey)]">{step.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Galeria realizacji -->
+    <section class="bg-charcoal-texture py-24 text-[var(--old-lace)] md:py-32">
+      <div class="relative z-10 mx-auto max-w-screen-xl px-6">
+        <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="space-y-4">
+            <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey-light)]">
+              WYBRANE REALIZACJE
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-[var(--old-lace)]">
+              Portrety w kolekcjach prywatnych
+            </h2>
+          </div>
+          <a
+            href="/kolekcja"
+            class="link-credo text-xs uppercase tracking-[0.2em] text-[var(--dim-grey-light)] transition-colors hover:text-[var(--old-lace)]"
+          >
+            Zobacz całą kolekcję
+            <span aria-hidden="true" class="link-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-stagger-grid>
+          {
+            portraitGallery.map((item) => (
+              <a href={`/products/${item.slug}`} class="group block space-y-4">
+                <div class="aspect-[4/5] overflow-hidden rounded-none border border-[rgba(244,240,234,0.14)] bg-[rgba(244,240,234,0.03)]">
+                  <Image
+                    src={item.images[0]}
+                    alt={formatArtworkAlt(item)}
+                    width={900}
+                    height={1125}
+                    format="webp"
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-serif text-xl text-[var(--old-lace)] transition-colors group-hover:text-[var(--sanguine)]">
+                    {item.name}
+                  </h3>
+                  <span class="shrink-0 text-[10px] uppercase tracking-[0.2em] text-[var(--dim-grey-light)]">
+                    W kolekcji prywatnej
+                  </span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Zapytanie / CTA -->
+    <section id="zapytanie" class="mx-auto max-w-screen-xl px-6 py-24 md:py-32">
+      <div class="grid gap-14 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-5">
+          <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+            ROZPOCZNIJ ROZMOWĘ
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+            Omówmy wizję Twojego portretu.
+          </h2>
+          <p class="text-sm leading-relaxed text-[var(--dim-grey)]">
+            Napisz bezpośrednio na adres pracowni wraz z załączonymi zdjęciami referencyjnymi lub skorzystaj z poniższego formularza wstępnego zapytania. Odpowiadam osobiście z wyceną i najbliższym wolnym terminem.
+          </p>
+          <div class="space-y-3 border-t border-line pt-6">
+            <a
+              href="mailto:studio@jareksikorski.art?subject=Zapytanie%20o%20portret%20na%20zam%C3%B3wienie"
+              class="link-credo font-serif text-2xl text-ink transition-colors hover:text-accent sm:text-3xl !pb-2"
+            >
+              studio@jareksikorski.art
+            </a>
+            <p class="text-xs uppercase tracking-[0.2em] text-[var(--dim-grey)]" data-no-reveal>
+              Otwock, Polska
+            </p>
+          </div>
+          <div class="pt-2">
+            <a
+              href="/faq"
+              class="link-credo text-xs uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+            >
+              Sprawdź, jak przygotować zdjęcie do portretu (FAQ)
+              <span aria-hidden="true" class="link-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:col-start-7">
+          <form
+            id="portrait-inquiry-form"
+            class="space-y-6 rounded-none border border-line bg-paper p-8 md:p-10"
+            data-portrait-form
+          >
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <label class="block space-y-2">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]">Imię i nazwisko</span>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  placeholder="Jan Kowalski"
+                  class="w-full rounded-none border-b border-line bg-transparent py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                />
+              </label>
+              <label class="block space-y-2">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]">Adres e-mail</span>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="jan@domena.pl"
+                  class="w-full rounded-none border-b border-line bg-transparent py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <label class="block space-y-2">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]">Preferowany format</span>
+                <select
+                  name="format"
+                  data-format-select
+                  class="w-full rounded-none border-b border-line bg-transparent py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option
+                    value="A3 (29,7 × 42 cm) — rekomendowany"
+                    data-label-cm="A3 (29,7 × 42 cm) — rekomendowany"
+                    data-label-in="A3 (11.7 × 16.5 in) — rekomendowany"
+                  >
+                    A3 (29,7 × 42 cm) — rekomendowany
+                  </option>
+                  <option
+                    value="A4 (21 × 29,7 cm) — minimum"
+                    data-label-cm="A4 (21 × 29,7 cm) — minimum"
+                    data-label-in="A4 (8.3 × 11.7 in) — minimum"
+                  >
+                    A4 (21 × 29,7 cm) — minimum
+                  </option>
+                  <option
+                    value="A2 (42 × 59,4 cm) i większe"
+                    data-label-cm="A2 (42 × 59,4 cm) i większe"
+                    data-label-in="A2 (16.5 × 23.4 in) i większe"
+                  >
+                    A2 (42 × 59,4 cm) i większe
+                  </option>
+                  <option value="Do uzgodnienia po ocenie zdjęcia">Do uzgodnienia po ocenie zdjęcia</option>
+                </select>
+              </label>
+              <label class="block space-y-2">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]">Technika</span>
+                <select
+                  name="medium"
+                  class="w-full rounded-none border-b border-line bg-transparent py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="Węgiel drzewny i grafit">Węgiel drzewny i grafit</option>
+                  <option value="Ołówek (grafit studyjny)">Ołówek (grafit studyjny)</option>
+                  <option value="Sepia i sangwina na papierze tonowanym">Sepia i sangwina na papierze tonowanym</option>
+                  <option value="Do rekomendacji artysty">Do rekomendacji artysty</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="block space-y-2">
+              <span class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]">
+                Krótki opis portretu i oczekiwanego terminu
+              </span>
+              <textarea
+                name="message"
+                rows="4"
+                required
+                placeholder="Opisz krótko liczbę osób na portrecie oraz czy dysponujesz fotografią wysokiej rozdzielczości..."
+                class="w-full rounded-none border border-line bg-base p-3.5 text-sm text-ink focus:border-ink focus:outline-none"
+              ></textarea>
+            </label>
+
+            <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-3 rounded-none bg-ink px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent cursor-pointer"
+              >
+                Przygotuj wiadomość e-mail →
+              </button>
+              <p class="text-[11px] text-[var(--dim-grey)]" data-no-reveal>
+                Zdjęcia załączysz bezpośrednio w wiadomości.
+              </p>
+            </div>
+
+            <div
+              class="hidden border border-ink/20 bg-base p-4 text-xs leading-relaxed text-ink"
+              role="status"
+              aria-live="polite"
+              data-portrait-status
+            ></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <script is:inline>
+      (() => {
+        const form = document.querySelector("[data-portrait-form]");
+        const status = document.querySelector("[data-portrait-status]");
+        if (!form || !status) return;
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const data = new FormData(form);
+          const name = String(data.get("name") || "").trim();
+          const email = String(data.get("email") || "").trim();
+          const format = String(data.get("format") || "");
+          const medium = String(data.get("medium") || "");
+          const message = String(data.get("message") || "").trim();
+
+          const subject = encodeURIComponent(`Zapytanie o portret na zamówienie — ${name}`);
+          const body = encodeURIComponent(
+            `Imię i nazwisko: ${name}\nE-mail: ${email}\nPreferowany format: ${format}\nTechnika: ${medium}\n\nOpis:\n${message}\n`
+          );
+
+          status.textContent =
+            "Otwieram program pocztowy z przygotowaną treścią zapytania. Jeśli nie otworzył się automatycznie, napisz bezpośrednio na studio@jareksikorski.art.";
+          status.classList.remove("hidden");
+          window.location.href = `mailto:studio@jareksikorski.art?subject=${subject}&body=${body}`;
+        });
+      })();
+
+      // Dynamiczna zamiana jednostek cm / in po kliknięciu (dokładnie jak na karcie produktu w sklepie)
+      (() => {
+        const toggles = Array.from(document.querySelectorAll("[data-dim-toggle]"));
+        const formatSelect = document.querySelector("[data-format-select]");
+        if (!toggles.length) return;
+
+        const scramble = (element, targetText) => {
+          const glyphs = "0123456789×.,in cm";
+          const length = targetText.length;
+          const frames = 12;
+          let frame = 0;
+
+          const interval = setInterval(() => {
+            frame++;
+            let currentText = "";
+            for (let i = 0; i < length; i++) {
+              if (Math.random() < frame / frames) {
+                currentText += targetText[i];
+              } else {
+                currentText += glyphs[Math.floor(Math.random() * glyphs.length)];
+              }
+            }
+            element.textContent = currentText;
+            if (frame >= frames) {
+              clearInterval(interval);
+              element.textContent = targetText;
+            }
+          }, 16);
+        };
+
+        const applyUnit = (unit, animate = true) => {
+          toggles.forEach((toggle) => {
+            const primary = toggle.querySelector("[data-dim-primary]");
+            const secondary = toggle.querySelector("[data-dim-secondary]");
+            const cmText = toggle.dataset.cm || "";
+            const inText = toggle.dataset.in || "";
+            if (!primary || !secondary) return;
+
+            const primTarget = unit === "cm" ? cmText : inText;
+            const secTarget = unit === "cm" ? `(${inText})` : `(${cmText})`;
+
+            if (animate) {
+              scramble(primary, primTarget);
+              scramble(secondary, secTarget);
+            } else {
+              primary.textContent = primTarget;
+              secondary.textContent = secTarget;
+            }
+          });
+
+          if (formatSelect) {
+            Array.from(formatSelect.options).forEach((opt) => {
+              const nextLabel = unit === "cm" ? opt.dataset.labelCm : opt.dataset.labelIn;
+              if (nextLabel) {
+                opt.textContent = nextLabel;
+                opt.value = nextLabel;
+              }
+            });
+          }
+        };
+
+        let savedUnit = localStorage.getItem("user-dimension-unit");
+        if (savedUnit !== "cm" && savedUnit !== "in") {
+          const isUS =
+            navigator.language === "en-US" ||
+            (navigator.languages && navigator.languages.includes("en-US"));
+          savedUnit = isUS ? "in" : "cm";
+          localStorage.setItem("user-dimension-unit", savedUnit);
+        }
+
+        applyUnit(savedUnit, false);
+
+        const flipUnit = () => {
+          const current = localStorage.getItem("user-dimension-unit") || "cm";
+          const next = current === "cm" ? "in" : "cm";
+          localStorage.setItem("user-dimension-unit", next);
+          applyUnit(next, true);
+        };
+
+        toggles.forEach((toggle) => {
+          toggle.addEventListener("click", flipUnit);
+          toggle.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              flipUnit();
+            }
+          });
+        });
+
+        window.addEventListener("storage", (e) => {
+          if (e.key === "user-dimension-unit" && (e.newValue === "cm" || e.newValue === "in")) {
+            applyUnit(e.newValue, false);
+          }
+        });
+      })();
+    </script>
+  </main>
+</BaseLayout>

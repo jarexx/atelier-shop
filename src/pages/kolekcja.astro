@@ -1,0 +1,290 @@
+---
+import ProductCard from "@/components/ProductCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  getProductCollections,
+  getProductFilters,
+  getProducts,
+  isPrivateCollection,
+} from "@/data/products.js";
+
+const products = await getProducts();
+const allCollections = getProductCollections(products);
+const { materials: allMaterials } = getProductFilters(products);
+---
+
+<BaseLayout
+  title="Kolekcja — Jarek Sikorski Art"
+  description="Wszystkie oryginalne rysunki 1/1 Jarka Sikorskiego na jednej stronie. Kolekcje The Silhouette, The Human i The Horizon — sygnowane oryginały o trwałości muzealnej."
+>
+  <main id="main-content">
+    <section class="mx-auto max-w-screen-xl px-6 pb-12 pt-20 md:pb-16 md:pt-28">
+      <p class="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+        <span class="inline-block h-px w-8 bg-ink/40"></span>
+        ORYGINAŁY 1/1
+      </p>
+      <h1 class="max-w-[18ch] text-balance font-serif text-5xl leading-[1.1] tracking-tight md:text-6xl">
+        Kolekcja <span class="italic text-accent">prac.</span>
+      </h1>
+      <p class="mt-6 max-w-[54ch] leading-relaxed text-[var(--dim-grey)]">
+        Każde dzieło prezentowane poniżej istnieje wyłącznie jako jeden, ręcznie sygnowany oryginał 1/1 — na bezkwasowych papierach archiwalnych Clairefontaine PaintON, Canson i Strathmore.
+      </p>
+    </section>
+
+    <div class="mx-auto max-w-screen-xl px-6 pb-32">
+      <section class="border-t border-line pb-12 pt-8" aria-label="Filtry kolekcji">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="space-y-4">
+            <p class="text-xs uppercase tracking-[0.25em] text-[var(--dim-grey)]" data-no-reveal>
+              <span data-catalog-count>{products.length}</span>{" "}
+              <span data-catalog-count-label>prac</span>
+            </p>
+
+            <!-- Filtr: Kolekcje -->
+            <div class="flex flex-wrap items-center gap-2" data-filter-group="collection" role="group" aria-label="Filtruj według kolekcji">
+              <button class="catalog-chip is-active rounded-none" type="button" data-filter-value="all" aria-pressed="true">
+                Wszystkie kolekcje
+              </button>
+              {
+                allCollections.map((collection) => (
+                  <button class="catalog-chip rounded-none" type="button" data-filter-value={collection} aria-pressed="false">
+                    {collection}
+                  </button>
+                ))
+              }
+            </div>
+
+            <!-- Filtr: Media -->
+            <div class="flex flex-wrap items-center gap-2" data-filter-group="material" role="group" aria-label="Filtruj według medium">
+              <button class="catalog-chip is-active rounded-none" type="button" data-filter-value="all" aria-pressed="true">
+                Wszystkie media
+              </button>
+              {
+                allMaterials.map((material) => (
+                  <button class="catalog-chip rounded-none" type="button" data-filter-value={material} aria-pressed="false">
+                    {material}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-4 lg:flex-col lg:items-end lg:gap-y-4">
+            <label class="group inline-flex cursor-pointer select-none items-center gap-3 text-xs uppercase tracking-[0.2em] text-ink">
+              <input
+                type="checkbox"
+                data-only-available
+                class="catalog-checkbox h-4 w-4 cursor-pointer rounded-none border border-ink/50 bg-transparent accent-[var(--sanguine)] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              />
+              <span class="transition-colors group-hover:text-accent">Tylko dostępne</span>
+            </label>
+
+            <label class="flex items-center gap-3 text-xs uppercase tracking-widest text-[var(--dim-grey)]">
+              Sortowanie
+              <select
+                class="rounded-none border-b border-line bg-transparent py-1.5 pr-6 text-ink focus:border-ink focus:outline-none"
+                data-catalog-sort
+              >
+                <option value="featured">Wyróżnione</option>
+                <option value="price-asc">Cena · Od najniższej</option>
+                <option value="price-desc">Cena · Od najwyższej</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <p class="hidden py-24 text-center font-serif text-2xl text-[var(--dim-grey)]" data-catalog-empty data-no-reveal>
+        Brak prac spełniających wybrane kryteria filtrowania.
+      </p>
+
+      <div
+        class="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3"
+        data-catalog-grid
+        data-stagger-grid
+      >
+        {
+          products.map((product, index) => (
+            <article
+              data-catalog-item
+              data-collection={product.collection}
+              data-status={isPrivateCollection(product) ? "private" : "available"}
+              data-material={product.material}
+              data-price={product.price}
+              data-index={index}
+            >
+              <ProductCard product={product} eager={index < 3} />
+            </article>
+          ))
+        }
+      </div>
+
+      <section class="mt-24 border-t border-line pt-14">
+        <div class="grid items-end gap-8 md:grid-cols-12">
+          <div class="space-y-3 md:col-span-7">
+            <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]" data-no-reveal>
+              ZAMÓWIENIA INDYWIDUALNE I STANDARD
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+              Szukasz portretu tworzonego na zamówienie?
+            </h2>
+          </div>
+          <div class="flex flex-col gap-4 sm:flex-row md:col-span-5 md:justify-end">
+            <a
+              href="/portrety"
+              class="inline-flex items-center justify-center gap-3 rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
+            >
+              Poznaj proces zamówienia →
+            </a>
+            <a
+              href="/standard-muzealny"
+              class="inline-flex items-center justify-center gap-3 rounded-none border border-line px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink hover:bg-paper"
+            >
+              Standard Muzealny
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <style>
+      .catalog-chip {
+        border-radius: 0px;
+        padding: 0.45rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1rem;
+        color: var(--color-ink);
+        border: 1px solid var(--color-line);
+        background-color: transparent;
+        cursor: pointer;
+        transition:
+          background-color 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .catalog-chip:hover {
+        background-color: var(--color-paper);
+        border-color: var(--color-ink);
+      }
+
+      .catalog-chip.is-active {
+        background-color: var(--color-ink);
+        color: var(--color-base);
+        border-color: var(--color-ink);
+      }
+    </style>
+
+    <script is:inline>
+      (() => {
+        const grid = document.querySelector("[data-catalog-grid]");
+        const items = Array.from(document.querySelectorAll("[data-catalog-item]"));
+        const countNode = document.querySelector("[data-catalog-count]");
+        const countLabel = document.querySelector("[data-catalog-count-label]");
+        const empty = document.querySelector("[data-catalog-empty]");
+        const sort = document.querySelector("[data-catalog-sort]");
+        const onlyAvailable = document.querySelector("[data-only-available]");
+        if (!grid || !countNode || !countLabel || !empty || !sort || !onlyAvailable) return;
+
+        const filters = { collection: "all", material: "all" };
+
+        function pluralizeWorks(n) {
+          if (n === 1) return "praca";
+          const mod10 = n % 10;
+          const mod100 = n % 100;
+          if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) return "prace";
+          return "prac";
+        }
+
+        function applyFilters() {
+          const showOnlyPriced = sort.value === "price-asc" || sort.value === "price-desc";
+          const requireAvailable = onlyAvailable.checked;
+
+          const visible = items.filter((item) => {
+            const itemCollection = (item.dataset.collection || "").trim();
+            const itemStatus = (item.dataset.status || "").trim();
+            const itemMaterials = item.dataset.material
+              ? item.dataset.material.split(",").map((s) => s.trim())
+              : [];
+            const itemPrice = Number(item.dataset.price || 0);
+
+            const collectionMatch = filters.collection === "all" || itemCollection === filters.collection;
+            const statusMatch = !requireAvailable || itemStatus === "available";
+            const materialMatch = filters.material === "all" || itemMaterials.includes(filters.material);
+            const priceMatch = !showOnlyPriced || (itemStatus === "available" && itemPrice > 0);
+
+            return collectionMatch && statusMatch && materialMatch && priceMatch;
+          });
+
+          visible.sort((a, b) => {
+            if (sort.value === "price-asc") return Number(a.dataset.price) - Number(b.dataset.price);
+            if (sort.value === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
+            return Number(a.dataset.index) - Number(b.dataset.index);
+          });
+
+          items.forEach((item) => {
+            item.hidden = true;
+            item.style.display = "none";
+          });
+
+          visible.forEach((item) => {
+            item.hidden = false;
+            item.style.display = "";
+            grid.appendChild(item);
+            if (window.gsap) {
+              window.gsap.set(item, { opacity: 1, y: 0, clearProps: "transform,opacity" });
+            } else {
+              item.style.opacity = "1";
+              item.style.transform = "none";
+            }
+          });
+
+          if (window.gsap && visible.length > 0) {
+            window.gsap.fromTo(
+              visible,
+              { opacity: 0, y: 20 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.45,
+                stagger: 0.05,
+                ease: "power2.out",
+                clearProps: "transform,opacity",
+              }
+            );
+          }
+
+          countNode.textContent = String(visible.length);
+          countLabel.textContent = pluralizeWorks(visible.length);
+          empty.classList.toggle("hidden", visible.length > 0);
+          grid.classList.toggle("hidden", visible.length === 0);
+
+          if (window.ScrollTrigger) {
+            window.ScrollTrigger.refresh();
+          }
+        }
+
+        document.querySelectorAll("[data-filter-group]").forEach((group) => {
+          group.addEventListener("click", (event) => {
+            const button = event.target.closest("button[data-filter-value]");
+            if (!button) return;
+            const key = group.dataset.filterGroup;
+            filters[key] = button.dataset.filterValue;
+            group.querySelectorAll("button").forEach((chip) => {
+              chip.classList.remove("is-active");
+              chip.setAttribute("aria-pressed", "false");
+            });
+            button.classList.add("is-active");
+            button.setAttribute("aria-pressed", "true");
+            applyFilters();
+          });
+        });
+
+        sort.addEventListener("change", applyFilters);
+        onlyAvailable.addEventListener("change", applyFilters);
+        countLabel.textContent = pluralizeWorks(items.length);
+      })();
+    </script>
+  </main>
+</BaseLayout>

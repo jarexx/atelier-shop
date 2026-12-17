@@ -4,8 +4,8 @@ import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 
 const {
-  title = "Jarek Sikorski art — Hand-made furniture from the northern woods",
-  description = "A small Swedish atelier crafting solid oak, ash and walnut furniture by hand. Made to order in Småland.",
+  title = "Jarek Sikorski Art — Klasyczny rysunek i portrety na zamówienie",
+  description = "Domowe atelier w Otwocku. Oryginalne rysunki 1/1 węglem, grafitem i sepią oraz autorskie portrety na zamówienie o trwałości muzealnej.",
   image,
   noindex = false,
   includeHeader = true,
@@ -17,21 +17,21 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="pl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Jarek Sikorski art" />
-    <meta name="theme-color" content="#f8f7f4" />
+    <meta name="author" content="Jarek Sikorski Art" />
+    <meta name="theme-color" content="#FAF8F5" />
     <link rel="canonical" href={canonicalUrl.href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Jarek Sikorski art" />
+    <meta property="og:site_name" content="Jarek Sikorski Art" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl.href} />
     {ogImage && <meta property="og:image" content={ogImage} />}
@@ -137,9 +137,9 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
   <body class="bg-base text-ink">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--color-base)]"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-none focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--color-base)]"
     >
-      Skip to content
+      Przejdź do treści
     </a>
     {includeHeader && <SiteHeader currentPath={Astro.url.pathname} />}
     <div id="smooth-wrapper">
@@ -171,12 +171,13 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
   // Setup ScrollTrigger reveal animations (Elastic Wave Reveal using SplitText for text paragraphs)
   function initTextReveals() {
     const targets = document.querySelectorAll(
-      "main p:not(.sr-only):not(.hero-title):not(.hero-title p):not(.manifesto-section p):not(.archival-section p):not(footer p):not(nav p):not(.scroll-wrap p)"
+      "main p:not(.sr-only):not(.hero-title):not(.hero-title p):not(.manifesto-section p):not(.archival-section p):not(footer p):not(nav p):not(.scroll-wrap p):not(details p):not(form p):not([data-no-reveal])"
     );
 
     targets.forEach((target) => {
       const htmlEl = target as HTMLElement;
-      if (htmlEl.offsetParent === null) return;
+      if (htmlEl.offsetParent === null || htmlEl.dataset.textRevealed === "true") return;
+      htmlEl.dataset.textRevealed = "true";
       
       // Split text into lines (single level)
       const split = new SplitText(htmlEl, {
@@ -207,10 +208,14 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
     const gridContainers = document.querySelectorAll("[data-stagger-grid]");
 
     gridContainers.forEach((container) => {
+      const htmlContainer = container as HTMLElement;
+      if (htmlContainer.dataset.staggerInitialized === "true") return;
+      htmlContainer.dataset.staggerInitialized = "true";
+
       const items = Array.from(container.children).filter(
         (child) => getComputedStyle(child).display !== "none"
       );
-      const customStart = (container as HTMLElement).dataset.staggerStart || "top 88%";
+      const customStart = htmlContainer.dataset.staggerStart || "top 88%";
 
       if (items.length > 0) {
         gsap.set(items, { y: 32, opacity: 0 });
@@ -233,28 +238,23 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
     });
   }
 
-  // Execute on document ready
-  const runRefresh = async () => {
+  // Execute after fonts are ready so SplitText calculates accurate line breaks
+  const initPageAnimations = async () => {
     if (document.fonts) {
       await document.fonts.ready;
     }
+    initSmoother();
+    initTextReveals();
+    initStaggerGrids();
     ScrollTrigger.refresh();
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-      initSmoother();
-      initTextReveals();
-      initStaggerGrids();
-      runRefresh();
-    });
+    document.addEventListener("DOMContentLoaded", initPageAnimations, { once: true });
   } else {
-    initSmoother();
-    initTextReveals();
-    initStaggerGrids();
-    runRefresh();
+    initPageAnimations();
   }
 
-  window.addEventListener("load", runRefresh);
-  document.addEventListener("astro:page-load", runRefresh);
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+  document.addEventListener("astro:page-load", initPageAnimations);
 </script>

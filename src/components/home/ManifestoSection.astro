@@ -92,7 +92,7 @@
               Standard Muzealny
             </h3>
             <p class="creed-box-desc text-[15px] text-[var(--dim-grey-light)] leading-relaxed">
-              Wykorzystanie wyłącznie bezkwasowych papierów bawełnianych (Canson, Strathmore) i czystych pigmentów, zapewniających stulecia trwałości.
+              Wyłącznie bezkwasowe papiery archiwalne — w tym ulubiony Clairefontaine PaintON (250–300 g/m²), Canson i Strathmore (OBA-free, ISO 9706) — oraz czyste pigmenty na pokolenia.
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@
       <!-- Link with animated underline placed BELOW the 3 boxes grid -->
       <div class="flex justify-end pt-2 md:pt-3 pb-1">
         <a
-          href="/about"
+          href="/o-procesie"
           class="group relative inline-flex items-center gap-1.5 text-[15px] text-[var(--dim-grey-light)] hover:text-[var(--old-lace)] transition-colors pb-1"
         >
           Odkryj proces twórczy
@@ -388,8 +388,8 @@
         }
       });
 
-      // Read the story → — pojawia się po ostatnim boxie
-      const storyLink = sectionEl.querySelector("a[href='/about']");
+      // Odkryj proces twórczy → — pojawia się po ostatnim boxie
+      const storyLink = sectionEl.querySelector("a[href='/o-procesie']");
       if (storyLink) {
         gsap.set(storyLink, { autoAlpha: 0, y: 20 });
         tl.to(

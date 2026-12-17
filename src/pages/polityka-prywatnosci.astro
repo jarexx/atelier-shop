@@ -1,0 +1,78 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Polityka prywatności — Jarek Sikorski Art"
+  description="Polityka prywatności, zasady przetwarzania danych osobowych (RODO), płatności Stripe oraz wykorzystania pamięci lokalnej przeglądarki w serwisie Jarek Sikorski Art."
+>
+  <main id="main-content" class="mx-auto max-w-screen-lg px-6 pb-28 pt-20 md:pt-28">
+    <header class="mb-14 space-y-5 border-b border-line pb-10">
+      <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]" data-no-reveal>
+        DOKUMENTY PRAWNE · RODO
+      </p>
+      <h1 class="font-serif text-4xl leading-tight tracking-tight sm:text-5xl md:text-6xl">
+        Polityka prywatności
+      </h1>
+      <p class="text-xs uppercase tracking-[0.2em] text-[var(--dim-grey)]" data-no-reveal>
+        Szablon do uzupełnienia pełnymi danymi Administratora przed aktywacją produkcyjnej bramki Stripe
+      </p>
+    </header>
+
+    <div class="space-y-12 text-sm leading-relaxed text-[var(--dim-grey)]">
+      <section class="space-y-3">
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-ink">
+          1. Administrator danych
+        </h2>
+        <p data-no-reveal>
+          Administratorem danych osobowych przetwarzanych w związku z funkcjonowaniem serwisu <strong class="font-medium text-ink">Jarek Sikorski Art</strong> jest <em>[Uzupełnij imię i nazwisko / nazwę firmy, adres rejestrowy, NIP]</em>. W sprawach związanych z ochroną danych osobowych można skontaktować się pod adresem e-mail: <a href="mailto:studio@jareksikorski.art" class="link-credo text-ink hover:text-accent transition-colors !pb-0.5">studio@jareksikorski.art</a>.
+        </p>
+      </section>
+
+      <section class="space-y-3 border-t border-line pt-10">
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-ink">
+          2. Zakres i cel przetwarzania danych
+        </h2>
+        <p data-no-reveal>
+          Dane osobowe (imię, nazwisko, adres e-mail, adres dostawy, opcjonalnie numer telefonu oraz przesłane fotografie referencyjne do realizacji portretu) przetwarzane są wyłącznie w celu:
+        </p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>realizacji umów sprzedaży oryginałów 1/1 oraz zamówień indywidualnych (art. 6 ust. 1 lit. b RODO),</li>
+          <li>obsługi zapytań przesyłanych drogą elektroniczną (art. 6 ust. 1 lit. f RODO),</li>
+          <li>wypełnienia obowiązków księgowych i podatkowych (art. 6 ust. 1 lit. c RODO),</li>
+          <li>ewentualnego ustalenia, dochodzenia lub obrony roszczeń (art. 6 ust. 1 lit. f RODO).</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 border-t border-line pt-10">
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-ink">
+          3. Odbiorcy danych i płatności Stripe
+        </h2>
+        <p data-no-reveal>
+          Dane mogą być przekazywane wyłącznie zaufanym podmiotom wspierającym realizację zamówienia: operatorowi płatności elektronicznych <strong class="font-medium text-ink">Stripe Payments Europe, Ltd.</strong> (który przetwarza dane kart płatniczych zgodnie z najwyższym standardem PCI-DSS — pracownia nie przechowuje danych Twojej karty), firmom kurierskim realizującym dostawę dzieła oraz dostawcy infrastruktury hostingowej (Cloudflare).
+        </p>
+        <p data-no-reveal>
+          Fotografie referencyjne przekazywane do wykonania portretu są wykorzystywane wyłącznie na potrzeby jego realizacji i bez wyraźnej zgody Zamawiającego nie są publikowane.
+        </p>
+      </section>
+
+      <section class="space-y-3 border-t border-line pt-10">
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-ink">
+          4. Pamięć przeglądarki (localStorage) i pliki cookies
+        </h2>
+        <p data-no-reveal>
+          Serwis wykorzystuje niezbędną pamięć lokalną przeglądarki (<code class="text-ink">localStorage</code>) wyłącznie w celach funkcjonalnych: do zapamiętania dzieł dodanych do „Twojej Selekcji” oraz preferowanej jednostki wymiarów (cm / in). Nie stosujemy inwazyjnych skryptów reklamowych.
+        </p>
+      </section>
+
+      <section class="space-y-3 border-t border-line pt-10">
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-ink">
+          5. Twoje prawa
+        </h2>
+        <p data-no-reveal>
+          Przysługuje Ci prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych oraz wniesienia sprzeciwu, a także prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (PUODO).
+        </p>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

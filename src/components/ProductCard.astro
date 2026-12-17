@@ -1,15 +1,16 @@
 ---
 import { Image } from "astro:assets";
-import { formatPrice } from "@/data/products.js";
+import { formatArtworkAlt, formatPrice, isPrivateCollection } from "@/data/products.js";
 
 const { product, eager = false } = Astro.props;
+const isPrivate = isPrivateCollection(product);
 ---
 
 <a href={`/products/${product.slug}`} class="group block space-y-4" data-product-card>
-  <div class="aspect-[4/5] overflow-hidden rounded-[min(1vw,12px)] bg-paper">
+  <div class="aspect-[4/5] overflow-hidden rounded-none border border-line bg-paper">
     <Image
       src={product.images[0]}
-      alt={`${product.name} — ${product.shortDescription}`}
+      alt={formatArtworkAlt(product)}
       width={1024}
       height={1280}
       loading={eager ? "eager" : "lazy"}
@@ -19,13 +20,24 @@ const { product, eager = false } = Astro.props;
     />
   </div>
   <div class="flex items-start justify-between gap-4">
-    <div>
-      <h2 class="text-sm font-medium">{product.name}</h2>
+    <div class="space-y-0.5">
+      <h2 class="text-sm font-medium text-ink transition-colors group-hover:text-accent">{product.name}</h2>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-[var(--dim-grey)]" data-no-reveal>
+        {product.collection}
+      </p>
     </div>
-    {product.leadTime === "Private Collection" ? (
-      <span class="text-xs uppercase tracking-widest text-faded">W kolekcji prywatnej</span>
-    ) : (
-      <span class="text-sm tabular-nums">{formatPrice(product.price)}</span>
-    )}
+    {
+      isPrivate ? (
+        <span class="shrink-0 text-[11px] uppercase tracking-[0.16em] text-[var(--dim-grey)]">
+          W kolekcji prywatnej
+        </span>
+      ) : product.price > 0 ? (
+        <span class="shrink-0 text-sm tabular-nums text-ink">{formatPrice(product.price)}</span>
+      ) : (
+        <span class="shrink-0 text-[11px] uppercase tracking-[0.16em] text-[var(--dim-grey)]">
+          Cena na zapytanie
+        </span>
+      )
+    }
   </div>
 </a>

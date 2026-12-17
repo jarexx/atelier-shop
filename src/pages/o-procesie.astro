@@ -1,0 +1,200 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import drawingImg from "@/assets/images/pexels/drawing_art_7885362.jpg";
+import pencilImg from "@/assets/images/pexels/pencil_3777881.jpg";
+
+const pillars = [
+  {
+    n: "01",
+    h: "Wyłącznie oryginały 1/1",
+    p: "Każdy rysunek istnieje tylko w jednym, niepowtarzalnym egzemplarzu. Nie tworzę serii ani powieleń — trafia do Ciebie fizyczne, ręcznie sygnowane dzieło sztuki.",
+  },
+  {
+    n: "02",
+    h: "Warsztat akademicki i dyscyplina poligraficzna",
+    p: "Połączenie wieloletniej praktyki rysunku studyjnego z rygorem poligraficznym przekłada się na absolutną kontrolę nad proporcją, fakturą i subtelnymi przejściami światłocienia.",
+  },
+  {
+    n: "03",
+    h: "Trwałość muzealna",
+    p: "Bezkwasowe podłoża archiwalne, naturalne pigmenty mineralne oraz matowa fiksatywa gwarantują, że dzieło zachowa głębię czerni i szlachetny ton papieru przez pokolenia.",
+  },
+];
+
+const stats = [
+  { n: "30+", l: "Lat warsztatu rysunkowego" },
+  { n: "~20", l: "Lat w poligrafii i DTP" },
+  { n: "1/1", l: "Wyłącznie oryginały" },
+  { n: "A3", l: "Standardowy format prac" },
+];
+---
+
+<BaseLayout
+  title="O procesie — Jarek Sikorski Art"
+  description="Domowe atelier rysunkowe w Otwocku. Ponad 30 lat tradycyjnego warsztatu, niemal 20 lat dyscypliny poligraficznej i wyłącznie ręcznie tworzone oryginały 1/1 o trwałości muzealnej."
+  image={drawingImg}
+>
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="mx-auto max-w-screen-xl px-6 pb-16 pt-20 md:pb-24 md:pt-28">
+      <p class="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+        <span class="inline-block h-px w-8 bg-ink/40"></span>
+        Otwock, Polska
+      </p>
+      <h1 class="max-w-[18ch] text-balance font-serif text-5xl leading-[1.1] tracking-tight md:text-7xl">
+        Cisza pracowni, <span class="italic text-accent">pełna kontrola detalu.</span>
+      </h1>
+      <p class="mt-8 max-w-[58ch] text-lg leading-relaxed text-[var(--dim-grey)]">
+        Jarek Sikorski Art to kameralne, domowe atelier w Otwocku. Zamiast zgiełku komercyjnej galerii wybieram skupienie, naturalne światło i bezpośredni kontakt z papierem — bo tylko tak powstaje rysunek, który broni się z bliska.
+      </p>
+    </section>
+
+    <!-- Kadr z procesu -->
+    <section class="relative w-full">
+      <div class="overflow-hidden border-y border-line bg-paper">
+        <Image
+          src={drawingImg}
+          alt="Dłoń artysty pracująca naturalnym węglem drzewnym nad szkicem na papierze w domowym atelier Jarek Sikorski Art"
+          width={1920}
+          height={1280}
+          format="webp"
+          loading="eager"
+          class="h-[52vh] w-full object-cover object-center md:h-[70vh]"
+        />
+      </div>
+    </section>
+
+    <!-- Historia -->
+    <section class="mx-auto mt-24 grid max-w-screen-xl gap-10 px-6 md:mt-32 md:grid-cols-12 md:gap-16">
+      <div class="md:col-span-5">
+        <p class="mb-6 text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+          Rzemiosło i rodowód
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+          Trzy dekady przy rysownicy.
+        </h2>
+      </div>
+      <div class="space-y-6 leading-relaxed text-[var(--dim-grey)] md:col-span-6 md:col-start-7">
+        <p>
+          Moja praca łączy ponad 30 lat tradycyjnego warsztatu rysunkowego z niemal 20-letnim doświadczeniem w zaawansowanej poligrafii i DTP. Przez lata pracowałem z kolorem, szlachetnymi papierami, wykrojnikami oraz luksusowymi uszlachetnieniami — od HotStampingu po suche tłoczenia.
+        </p>
+        <p>
+          Ta zawodowa dyscyplina ukształtowała sposób, w jaki traktuję każdy arkusz. Zwracam uwagę na gramaturę, kierunek włókien, chłonność podłoża i czystość wykończenia — zarówno w samym rysunku, jak i w sposobie jego zabezpieczenia oraz oprawy introligatorskiej do transportu.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 filary -->
+    <section class="mx-auto mt-24 max-w-screen-xl border-t border-line px-6 pt-12 md:mt-32">
+      <p class="mb-12 text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+        Trzy filary atelier
+      </p>
+      <div class="grid gap-x-10 gap-y-12 md:grid-cols-3" data-stagger-grid>
+        {
+          pillars.map((block) => (
+            <div class="space-y-3 border-t border-line pt-6 md:border-t-0 md:pt-0">
+              <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-accent tabular-nums" data-no-reveal>
+                {block.n}
+              </p>
+              <h3 class="font-serif text-2xl leading-snug text-ink">{block.h}</h3>
+              <p class="text-sm leading-relaxed text-[var(--dim-grey)]">{block.p}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Sekcja materiałów -->
+    <section class="mt-24 md:mt-32">
+      <div class="mx-auto grid max-w-screen-xl items-center gap-10 px-6 md:grid-cols-12 md:gap-16">
+        <div class="md:col-span-5">
+          <div class="aspect-[3/4] overflow-hidden rounded-none border border-line bg-paper">
+            <Image
+              src={pencilImg}
+              alt="Zbliżenie zaostrzonych ołówków grafitowych przygotowanych do precyzyjnego rysunku studyjnego"
+              width={1080}
+              height={1440}
+              format="webp"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+        <div class="space-y-8 md:col-span-6 md:col-start-7">
+          <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+            <span class="inline-block h-px w-8 bg-ink/40"></span>
+            O materiałach
+          </p>
+          <blockquote class="text-balance font-serif text-3xl leading-[1.25] tracking-tight md:text-4xl">
+            „Rysunek zaczyna się na długo przed pierwszym dotknięciem węgla — od wyboru arkusza, którego
+            <span class="italic text-accent">faktura i odcień potrafią unieść światło</span>.”
+          </blockquote>
+          <p class="text-xs uppercase tracking-[0.25em] text-[var(--dim-grey)]" data-no-reveal>
+            — Jarek Sikorski, założyciel atelier
+          </p>
+          <div class="space-y-4 border-t border-line pt-6 text-sm leading-relaxed text-[var(--dim-grey)]">
+            <p>
+              Na co dzień pracuję na bezkwasowych papierach o gramaturze 250–300 g/m² — moim ulubionym podłożem jest <strong class="font-medium text-ink">Clairefontaine PaintON</strong>, uzupełniany przez wyselekcjonowane arkusze <strong class="font-medium text-ink">Canson</strong> oraz <strong class="font-medium text-ink">Strathmore</strong> (OBA-free, norma trwałości ISO 9706).
+            </p>
+            <p>
+              Sięgam wyłącznie po naturalne media: węgiel drzewny, grafit, mineralną sepię i sangwinę, często łączone z rozjaśnieniami bielą na tonowanym papierze. Gotową pracę utrwalam matową, bezżółknącą fiksatywą archiwalną.
+            </p>
+            <div class="pt-2">
+              <a
+                href="/standard-muzealny"
+                class="link-credo text-xs uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+              >
+                Przeczytaj przewodnik: Standard Muzealny
+                <span aria-hidden="true" class="link-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 statystyki -->
+    <section class="mx-auto mt-24 max-w-screen-xl border-y border-line px-6 py-12 md:mt-32">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4" data-stagger-grid>
+        {
+          stats.map((stat) => (
+            <div class="space-y-2">
+              <p class="font-serif text-4xl tabular-nums text-ink md:text-5xl" data-no-reveal>
+                {stat.n}
+              </p>
+              <p class="text-[11px] uppercase tracking-[0.25em] text-[var(--dim-grey)]" data-no-reveal>
+                {stat.l}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Dolne CTA -->
+    <section class="mx-auto mb-16 mt-16 max-w-screen-xl px-6 md:mt-24">
+      <div class="grid items-end gap-10 md:grid-cols-12">
+        <div class="md:col-span-7">
+          <h2 class="max-w-[20ch] font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+            Zobacz gotowe oryginały lub zamów indywidualny portret.
+          </h2>
+        </div>
+        <div class="flex flex-col gap-4 sm:flex-row md:col-span-5 md:justify-end">
+          <a
+            href="/kolekcja"
+            class="inline-flex items-center justify-center gap-3 rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
+          >
+            Zobacz kolekcję →
+          </a>
+          <a
+            href="/portrety"
+            class="inline-flex items-center justify-center gap-3 rounded-none border border-line px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink hover:bg-paper"
+          >
+            Portrety na zamówienie
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -9,129 +9,81 @@ import EducationContactSection from "@/components/home/EducationContactSection.a
 ---
 
 <BaseLayout
-  title="Jarek Sikorski Atelier — Klasyczny rysunek i rzemieślnicza precyzja."
-  description="Powrót do fundamentów sztuki. Kameralne archiwum unikatowych rysunków oraz portretów na zamówienie. Każdy ślad węgla na papierze to wynik 30 lat rzemieślniczej dyscypliny, stworzony, by trwać przez pokolenia."
+  title="Jarek Sikorski Art — Klasyczny rysunek i rzemieślnicza precyzja"
+  description="Powrót do fundamentów sztuki. Kameralna kolekcja unikatowych rysunków 1/1 oraz portretów na zamówienie. Każdy ślad węgla na papierze to wynik 30 lat rzemieślniczej dyscypliny."
   image={heroImg}
   includeFooter={false}
 >
   <main id="main-content">
-    <h1 class="sr-only">Jarek Sikorski Atelier — Klasyczny rysunek i rzemieślnicza precyzja.</h1>
-    <section class="relative overflow-hidden">
-      <div class="md:hidden">
-        <div class="aspect-[4/3] w-full">
-          <Image
-            src={heroImg}
-            alt="Ręcznie wykonany rysunek węglem i grafit w domowym atelier"
-            width={1536}
-            height={1295}
-            format="webp"
-            loading="eager"
-            decoding="sync"
-            class="h-full w-full object-cover object-right"
-          />
-        </div>
-        <div class="space-y-6 px-6 py-12">
-          <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-faded">
-            <span class="inline-block h-px w-8 bg-ink/40"></span>
-            Otwock, Polska · Domowe Atelier
-          </p>
-          <p class="font-serif text-4xl leading-[1.1] hero-title">
-            <span class="hero-line block whitespace-nowrap" data-hero-line>Jarek Sikorski Atelier —</span>
-            <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>Klasyczny rysunek</span>
-            <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>i rzemieślnicza precyzja.</span>
-          </p>
-          <p
-            class="max-w-[48ch] text-pretty leading-relaxed text-ink"
-            style="color: var(--charcoal-deep); font-weight: 300; font-variation-settings: 'wght' 300;"
-          >
-            Powrót do fundamentów sztuki. Kameralne archiwum unikatowych rysunków oraz portretów na zamówienie. Każdy ślad węgla na papierze to wynik 30 lat rzemieślniczej dyscypliny, stworzony, by trwać przez pokolenia.
-          </p>
-          <div class="flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center">
-            <a
-              href="/catalog"
-              class="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
-            >
-              Eksploruj archiwum prac
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1"
-                >→</span
-              >
-            </a>
-            <a
-              href="/about"
-              class="text-[11px] uppercase tracking-[0.2em] text-faded transition-colors hover:text-ink"
-            >
-              Odkryj proces twórczy →
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="relative hidden h-[calc(100vh-4rem)] min-h-[600px] md:h-[calc(100vh-4rem)] md:min-h-[750px] w-full md:block">
+    <section class="relative w-full overflow-hidden md:h-[calc(100vh-4rem)] md:min-h-[750px]">
+      <!-- Jedna semantyczna warstwa obrazu: na mobile u góry (4:3), na desktopie pełne tło -->
+      <div class="relative aspect-[4/3] w-full md:absolute md:inset-0 md:aspect-auto md:h-full">
         <Image
           src={heroImg}
-          alt="Ręcznie wykonany rysunek węglem i grafit w domowym atelier"
+          alt="Ręcznie wykonany portret węglem i grafitem w domowym atelier Jarek Sikorski Art"
           width={1536}
           height={1295}
           format="webp"
           loading="eager"
           decoding="sync"
-          class="absolute inset-0 h-full w-full object-cover"
-          style="object-position: 100% 65%"
+          class="h-full w-full object-cover object-right md:object-[100%_65%]"
         />
         <div
           aria-hidden="true"
-          class="absolute inset-0"
+          class="absolute inset-0 hidden md:block"
           style="background: linear-gradient(90deg, var(--color-base) 0%, var(--color-base) 30%, color-mix(in oklab, var(--color-base) 55%, transparent) 45%, color-mix(in oklab, var(--color-base) 5%, transparent) 65%, transparent 80%)"
         >
         </div>
         <div
           aria-hidden="true"
-          class="absolute inset-x-0 bottom-0 h-40"
+          class="absolute inset-x-0 bottom-0 hidden h-40 md:block"
           style="background: linear-gradient(180deg, transparent, var(--color-base))"
         >
         </div>
-        <div class="relative mx-auto flex h-full max-w-screen-xl items-center px-6">
-          <div class="max-w-[540px] space-y-8">
-            <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-faded">
-              <span class="inline-block h-px w-8 bg-ink/40"></span>
-              Otwock, Polska · Domowe Atelier
-            </p>
-            <p class="font-serif text-4xl leading-[1.1] lg:text-5xl hero-title">
-              <span class="hero-line block whitespace-nowrap" data-hero-line>Jarek Sikorski Atelier —</span>
-              <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>Klasyczny rysunek</span>
-              <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>i rzemieślnicza precyzja.</span>
-            </p>
-            <p
-              class="max-w-[48ch] text-pretty leading-relaxed text-ink md:text-base"
-              style="color: var(--charcoal-deep); font-weight: 300; font-variation-settings: 'wght' 300;"
+      </div>
+
+      <!-- Jedna semantyczna sekcja treści Hero dla mobile i desktopu -->
+      <div class="relative mx-auto flex h-full max-w-screen-xl items-center px-6 py-12 md:py-0">
+        <div class="max-w-[540px] space-y-6 md:space-y-8">
+          <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+            <span class="inline-block h-px w-8 bg-ink/40"></span>
+            Otwock, Polska
+          </p>
+          <h1 class="hero-title font-serif text-[28px] leading-[1.1] sm:text-4xl lg:text-5xl">
+            <span class="hero-line block whitespace-nowrap" data-hero-line>Jarek Sikorski Art —</span>
+            <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>Klasyczny rysunek</span>
+            <span class="hero-line block italic text-accent whitespace-nowrap" data-hero-line>i rzemieślnicza precyzja.</span>
+          </h1>
+          <p
+            class="max-w-[48ch] text-pretty leading-relaxed text-ink md:text-base"
+            style="color: var(--charcoal-deep); font-weight: 300; font-variation-settings: 'wght' 300;"
+          >
+            Powrót do fundamentów sztuki. Kameralna kolekcja unikatowych rysunków oraz portretów na zamówienie. Każdy ślad węgla na papierze to wynik 30 lat rzemieślniczej dyscypliny, stworzony, by trwać przez pokolenia.
+          </p>
+          <div class="flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center sm:gap-6">
+            <a
+              href="/kolekcja"
+              class="group inline-flex items-center gap-3 rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
             >
-              Powrót do fundamentów sztuki. Kameralne archiwum unikatowych rysunków oraz portretów na zamówienie. Każdy ślad węgla na papierze to wynik 30 lat rzemieślniczej dyscypliny, stworzony, by trwać przez pokolenia.
-            </p>
-            <div class="flex items-center gap-6 pt-2">
-              <a
-                href="/catalog"
-                class="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
-              >
-                Eksploruj archiwum prac
-                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1"
-                  >→</span
-                >
-              </a>
-              <a
-                href="/about"
-                class="text-[11px] uppercase tracking-[0.2em] text-faded transition-colors hover:text-ink"
-              >
-                Odkryj proces twórczy →
-              </a>
-            </div>
+              Zobacz kolekcję
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            <a
+              href="/o-procesie"
+              class="link-credo text-[11px] uppercase tracking-[0.2em] text-[var(--dim-grey)] transition-colors hover:text-ink"
+            >
+              Odkryj proces twórczy
+              <span aria-hidden="true" class="link-arrow">→</span>
+            </a>
           </div>
         </div>
-        <div
-          class="absolute bottom-10 right-10 hidden flex-col items-end gap-1 text-[10px] uppercase tracking-[0.3em] text-ink/70 md:flex"
-        >
-          <span>No. 01 — Portret Babci</span>
-          <span class="text-faded">Grafit i węgiel · 2025</span>
-        </div>
+      </div>
+
+      <div
+        class="absolute bottom-10 right-10 hidden flex-col items-end gap-1 text-[10px] uppercase tracking-[0.3em] text-ink/70 md:flex"
+      >
+        <span>No. 01 — Portret Babci</span>
+        <span class="text-[var(--dim-grey)]">Grafit i węgiel · 2025</span>
       </div>
     </section>
 
@@ -155,38 +107,56 @@ import EducationContactSection from "@/components/home/EducationContactSection.a
 <script>
   import { gsap } from "gsap";
 
-  // Find all elements marked as data-hero-line
-  const lines = document.querySelectorAll("[data-hero-line]");
-
-  lines.forEach((line) => {
-    const text = (line.textContent || "").trim();
-    line.innerHTML = "";
-    
-    for (let char of text) {
-      const span = document.createElement("span");
-      span.textContent = char;
-      span.className = "hero-char";
-      line.appendChild(span);
+  async function initHeroTitle() {
+    if (document.fonts) {
+      await document.fonts.ready;
     }
-  });
 
-  // Run letter bolding animation line by line on load
-  const tl = gsap.timeline({ delay: 0.25 });
+    const lines = document.querySelectorAll("[data-hero-line]");
+    if (!lines.length) return;
 
-  const line1Chars = document.querySelectorAll(".hero-title > .hero-line:nth-child(1) .hero-char");
-  const line2And3Chars = document.querySelectorAll(".hero-title > .hero-line:nth-child(n+2) .hero-char");
+    lines.forEach((line) => {
+      if ((line as HTMLElement).dataset.heroSplit === "true") return;
+      (line as HTMLElement).dataset.heroSplit = "true";
+      const text = (line.textContent || "").trim();
+      line.innerHTML = "";
 
-  tl.to(line1Chars, {
-    "--char-wght": 720,
-    duration: 1.0,
-    stagger: 0.035,
-    ease: "power2.out"
-  });
+      for (const char of text) {
+        const span = document.createElement("span");
+        span.textContent = char;
+        span.className = "hero-char";
+        line.appendChild(span);
+      }
+    });
 
-  tl.to(line2And3Chars, {
-    "--char-wght": 720,
-    duration: 1.0,
-    stagger: 0.035,
-    ease: "power2.out"
-  }, "-=0.7");
+    const tl = gsap.timeline({ delay: 0.25 });
+
+    const line1Chars = document.querySelectorAll(".hero-title > .hero-line:nth-child(1) .hero-char");
+    const line2And3Chars = document.querySelectorAll(".hero-title > .hero-line:nth-child(n+2) .hero-char");
+
+    tl.to(line1Chars, {
+      "--char-wght": 720,
+      duration: 1.0,
+      stagger: 0.035,
+      ease: "power2.out",
+    });
+
+    tl.to(
+      line2And3Chars,
+      {
+        "--char-wght": 720,
+        duration: 1.0,
+        stagger: 0.035,
+        ease: "power2.out",
+      },
+      "-=0.7"
+    );
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHeroTitle, { once: true });
+  } else {
+    initHeroTitle();
+  }
+  document.addEventListener("astro:page-load", initHeroTitle);
 </script>

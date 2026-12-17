@@ -64,12 +64,37 @@ export function getProductFilters(products: Product[]): {
   };
 }
 
+export const SHOP_LOCALE = "pl-PL";
+export const SHOP_CURRENCY = "PLN";
+
 export function formatPrice(value: number): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat(SHOP_LOCALE, {
     style: "currency",
-    currency: "USD",
+    currency: SHOP_CURRENCY,
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+export function isPrivateCollection(product: Pick<Product, "leadTime">): boolean {
+  return product.leadTime === "Private Collection";
+}
+
+export function formatArtworkAlt(product: Pick<Product, "name" | "material">): string {
+  const details = product.material ? ` — rysunek (${product.material})` : " — oryginalny rysunek 1/1";
+  return `${product.name}${details}, Jarek Sikorski Art`;
+}
+
+export function getProductCollections(products: Product[]): string[] {
+  const preferredOrder = ["The Silhouette", "The Human", "The Horizon"];
+  const unique = [...new Set(products.map((product) => product.collection).filter(Boolean))];
+  return unique.sort((a, b) => {
+    const ai = preferredOrder.indexOf(a);
+    const bi = preferredOrder.indexOf(b);
+    if (ai !== -1 && bi !== -1) return ai - bi;
+    if (ai !== -1) return -1;
+    if (bi !== -1) return 1;
+    return a.localeCompare(b);
+  });
 }
 
 export function productForJson(product: Product) {

@@ -11,7 +11,7 @@ const materialBlocks = [
       "100% bezkwasowy papier bawełniany",
       "(250–300 g/m²)"
     ],
-    description: "Wolny od wybielaczy optycznych (OBA-free), co gwarantuje, że podłoże nie zżółknie i zachowa swój naturalny, szlachetny walor przez pokolenia."
+    description: "Ulubiony Clairefontaine PaintON (250–300 g/m²) obok papierów Canson i Strathmore. Bezkwasowe, OBA-free i zgodne z normą ISO 9706 — zachowują szlachetny walor przez pokolenia."
   },
   {
     number: "02",
@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
 
 <!-- SEKCJA 1: Archival Quality z przypięciem (pin: true) na top top i boxami umieszczonymi niżej na ekranie -->
 <section
-  class="archival-section relative w-full h-screen min-h-screen flex flex-col justify-between px-6 pt-6 md:pt-8 pb-10 md:pb-16 overflow-hidden"
+  class="archival-section relative w-full h-screen min-h-screen flex flex-col justify-between px-6 pt-6 md:pt-8 pb-6 md:pb-10 overflow-hidden"
   style="background: radial-gradient(ellipse 72% 68% at 50% 42%, #7e4f3e 0%, #543227 48%, #22130f 100%);"
 >
   
@@ -45,7 +45,7 @@ const year = new Date().getFullYear();
   <div class="absolute inset-0 w-full h-full z-0">
     <Image 
       src={abstractBwImg} 
-      alt="Abstract Charcoal Texture Background" 
+      alt="Faktura naturalnego węgla drzewnego na papierze archiwalnym" 
       class="archival-bg-img w-full h-full object-cover will-change-[opacity]"
     />
   </div>
@@ -59,7 +59,7 @@ const year = new Date().getFullYear();
         FIZYCZNOŚĆ DZIEŁA
       </p>
       <h2 
-        class="section-title text-4xl sm:text-5xl lg:text-6xl font-serif text-[var(--old-lace)] leading-tight tracking-tight drop-shadow-md whitespace-nowrap"
+        class="section-title font-serif text-3xl sm:text-5xl lg:text-6xl text-[var(--old-lace)] leading-tight tracking-tight drop-shadow-md whitespace-nowrap"
         style="font-weight: 400; font-variation-settings: 'wght' 400;"
       >
         Standard Muzealny
@@ -80,13 +80,13 @@ const year = new Date().getFullYear();
             <div class="relative overflow-hidden shadow-[0_3px_10px_rgba(21,20,19,0.2)] border border-[var(--charcoal-muted)]/15">
               <Image
                 src={mooredShipsImg}
-                alt="Moored sailing ships — Jarek Sikorski"
+                alt="Moored sailing ships — rysunek, Jarek Sikorski Art"
                 width={700}
                 height={493}
                 format="webp"
                 loading="eager"
                 decoding="sync"
-                class="w-auto h-auto max-h-[24vh] sm:max-h-[30vh] md:max-h-[34vh] max-w-full object-contain transition-transform duration-700 ease-out group-hover:scale-105"
+                class="w-auto h-auto max-h-[20vh] sm:max-h-[25vh] md:max-h-[29vh] max-w-full object-contain transition-transform duration-700 ease-out group-hover:scale-105"
               />
             </div>
           </div>
@@ -94,16 +94,16 @@ const year = new Date().getFullYear();
       </a>
     </div>
 
-    <!-- 3 boxy umieszczone NIŻEJ na ekranie z większą przestrzenią od dolnej krawędzi -->
-    <div class="relative z-20 w-full pb-4 md:pb-8">
-      <div class="material-blocks-grid grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+    <!-- 3 boxy i link poniżej (układ i odstępy spójne z sekcją Credo) -->
+    <div class="relative z-20 mt-auto w-full pt-4">
+      <div class="material-blocks-grid grid grid-cols-1 md:grid-cols-3 gap-6 text-left mb-7 md:mb-10">
         {
           materialBlocks.map((block) => (
-            <div class="material-card bg-[rgba(20,19,18,0.78)] p-6 md:p-8 backdrop-blur-md rounded-sm border border-[rgba(244,240,234,0.15)] text-[var(--old-lace)] shadow-xl transition-all duration-500 hover:border-[var(--sanguine)]">
-              <span class="material-card-tag text-[10px] uppercase tracking-[0.2em] text-[var(--sanguine)] font-mono block mb-3.5">
+            <div class="material-card rounded-none bg-[rgba(20,19,18,0.78)] p-5 md:p-7 backdrop-blur-md border border-[rgba(244,240,234,0.15)] text-[var(--old-lace)] shadow-xl transition-all duration-500 hover:border-[var(--sanguine)]">
+              <span class="material-card-tag text-[10px] uppercase tracking-[0.2em] text-[var(--sanguine)] font-mono block mb-3">
                 {block.number} / {block.tagline}
               </span>
-              <div class="space-y-2.5">
+              <div class="space-y-2">
                 <h3 class="material-card-title text-md font-serif text-[var(--old-lace)] leading-snug" style="font-weight: 400; font-variation-settings: 'wght' 400;">
                   {block.titleLines.map((line) => (
                     <span class="line-inner block whitespace-nowrap origin-top-left">{line}</span>
@@ -116,6 +116,17 @@ const year = new Date().getFullYear();
             </div>
           ))
         }
+      </div>
+
+      <!-- Link z animowanym podkreśleniem dokładnie jak w sekcji Credo -->
+      <div class="flex justify-end pt-2 md:pt-3 pb-1">
+        <a
+          href="/standard-muzealny"
+          class="archival-guide-link link-credo text-[15px] text-[var(--dim-grey-light)] hover:text-[var(--old-lace)] transition-colors"
+        >
+          Czytaj więcej o technikach, materiałach i oprawie
+          <span aria-hidden="true" class="link-arrow">→</span>
+        </a>
       </div>
     </div>
 
@@ -133,7 +144,7 @@ const year = new Date().getFullYear();
         ZAPYTANIA PRYWATNE I ZLECENIA
       </p>
       <h2 
-        class="section-title text-4xl sm:text-5xl lg:text-6xl font-serif text-[var(--charcoal-black)] mx-auto leading-tight tracking-tight md:whitespace-nowrap"
+        class="section-title font-serif text-3xl sm:text-5xl lg:text-6xl text-[var(--charcoal-black)] mx-auto leading-tight tracking-tight md:whitespace-nowrap"
         style="font-weight: 400; font-variation-settings: 'wght' 400;"
       >
         <span class="inline-block whitespace-nowrap">Omówmy wizję</span>{" "}
@@ -142,12 +153,9 @@ const year = new Date().getFullYear();
       <div class="pt-8 md:pt-10">
         <a
           href="mailto:studio@jareksikorski.art"
-          class="group relative inline-flex items-center text-2xl sm:text-4xl font-serif text-[var(--charcoal-black)] hover:text-[var(--sanguine)] transition-colors pb-2"
+          class="link-credo text-2xl sm:text-4xl font-serif text-[var(--charcoal-black)] hover:text-[var(--sanguine)] transition-colors !pb-2"
         >
           studio@jareksikorski.art
-          <span
-            class="absolute bottom-0 left-0 w-full h-[1px] bg-[var(--sanguine)] origin-right scale-x-0 transition-transform duration-300 group-hover:scale-x-100 group-hover:origin-left"
-          ></span>
         </a>
       </div>
     </div>
@@ -158,32 +166,47 @@ const year = new Date().getFullYear();
 <!-- SEKCJA 3: Oddzielna Stopka Strony -->
 <footer class="relative z-10 bg-charcoal-texture text-[var(--old-lace)] border-t border-[rgba(244,240,234,0.12)] px-6 pt-16 pb-12">
   <div class="relative z-10 mx-auto w-full max-w-screen-xl">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 font-sans text-[var(--dim-grey-light)]">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12 font-sans text-[var(--dim-grey-light)]">
       
       <!-- Logo i Info -->
-      <div class="space-y-3 max-w-md">
-        <div class="font-serif text-xl md:text-2xl text-[var(--old-lace)] font-semibold tracking-tight">
-          Jarek Sikorski art
-        </div>
-        <p class="text-sm text-[var(--dim-grey-light)] leading-relaxed text-left">
-          Oryginalne rysunki i autorskie portrety o muzealnej trwałości, tworzone w zaciszu domowego atelier.
+      <div class="space-y-3 md:col-span-5">
+        <a href="/" class="inline-block font-serif text-xl md:text-2xl text-[var(--old-lace)] font-semibold tracking-tight hover:text-[var(--sanguine)] transition-colors">
+          Jarek Sikorski Art
+        </a>
+        <p class="max-w-sm text-sm text-[var(--dim-grey-light)] leading-relaxed text-left">
+          Oryginalne rysunki 1/1 i autorskie portrety o muzealnej trwałości, tworzone w zaciszu domowego atelier w Otwocku.
         </p>
       </div>
 
-      <!-- Nawigacja -->
-      <nav class="flex flex-wrap gap-x-8 gap-y-4 uppercase tracking-[0.18em] font-medium text-xs text-[var(--dim-grey-light)]">
-        <a href="/catalog" class="hover:text-[var(--old-lace)] transition-colors">Archiwum Dzieł</a>
-        <a href="#commissions" class="hover:text-[var(--old-lace)] transition-colors">Portrety</a>
-        <a href="/about" class="hover:text-[var(--old-lace)] transition-colors">O procesie</a>
-        <a href="/cart" class="hover:text-[var(--old-lace)] transition-colors">Twoja Selekcja</a>
+      <!-- Nawigacja główna -->
+      <nav aria-label="Nawigacja w stopce" class="space-y-3 md:col-span-3">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[var(--old-lace)]/80 font-medium">Nawigacja</p>
+        <ul class="space-y-2 text-xs uppercase tracking-[0.16em]">
+          <li><a href="/kolekcja" class="link-credo hover:text-[var(--old-lace)] transition-colors">Kolekcja</a></li>
+          <li><a href="/portrety" class="link-credo hover:text-[var(--old-lace)] transition-colors">Portrety</a></li>
+          <li><a href="/o-procesie" class="link-credo hover:text-[var(--old-lace)] transition-colors">O procesie</a></li>
+          <li><a href="/kontakt" class="link-credo hover:text-[var(--old-lace)] transition-colors">Kontakt</a></li>
+          <li><a href="/cart" class="link-credo hover:text-[var(--old-lace)] transition-colors">Twoja Selekcja</a></li>
+        </ul>
+      </nav>
+
+      <!-- Informacje wspierające i prawne -->
+      <nav aria-label="Informacje i dokumenty" class="space-y-3 md:col-span-4">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[var(--old-lace)]/80 font-medium">Informacje</p>
+        <ul class="space-y-2 text-xs uppercase tracking-[0.16em]">
+          <li><a href="/standard-muzealny" class="link-credo hover:text-[var(--old-lace)] transition-colors">Standard Muzealny</a></li>
+          <li><a href="/faq" class="link-credo hover:text-[var(--old-lace)] transition-colors">FAQ</a></li>
+          <li><a href="/regulamin" class="link-credo hover:text-[var(--old-lace)] transition-colors">Regulamin</a></li>
+          <li><a href="/polityka-prywatnosci" class="link-credo hover:text-[var(--old-lace)] transition-colors">Polityka prywatności</a></li>
+        </ul>
       </nav>
     </div>
 
-    <div class="mt-14 flex flex-col sm:flex-row justify-between items-center gap-4 text-[13px] uppercase tracking-[0.18em] text-[var(--dim-grey-light)]/80 border-t border-[rgba(244,240,234,0.12)] pt-8">
-      <span>© {year} Jarek Sikorski art. Wszystkie prawa zastrzeżone.</span>
+    <div class="mt-14 flex flex-col sm:flex-row justify-between items-center gap-4 text-[12px] uppercase tracking-[0.18em] text-[var(--dim-grey-light)]/80 border-t border-[rgba(244,240,234,0.12)] pt-8">
+      <span>© {year} Jarek Sikorski Art. Wszystkie prawa zastrzeżone.</span>
       <div class="flex gap-8">
-        <a href="https://www.instagram.com/art_jarex/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--old-lace)] transition-colors">Instagram</a>
-        <a href="https://www.facebook.com/profile.php?id=100080381227839" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--old-lace)] transition-colors">Facebook</a>
+        <a href="https://www.instagram.com/art_jarex/" target="_blank" rel="noopener noreferrer" class="link-credo hover:text-[var(--old-lace)] transition-colors">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=100080381227839" target="_blank" rel="noopener noreferrer" class="link-credo hover:text-[var(--old-lace)] transition-colors">Facebook</a>
       </div>
     </div>
   </div>
@@ -338,6 +361,23 @@ const year = new Date().getFullYear();
           );
         }
       });
+
+      // Link do przewodnika Standard Muzealny pojawia się po ostatnim boxie (jak w Credo)
+      const guideLink = sectionEl.querySelector(".archival-guide-link");
+      if (guideLink) {
+        gsap.set(guideLink, { autoAlpha: 0, y: 20 });
+        tl.to(
+          guideLink,
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.9,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+          },
+          "+=0.05"
+        );
+      }
 
       // Postój pod koniec pinu przed odblokowaniem
       tl.to({}, { duration: 1.0 });

@@ -78,7 +78,7 @@
   --charcoal-deep: #1A1816; /* Głęboka, ciepła czerń węgla - Nagłówki, teksty główne */
   --charcoal-muted: #524E4A; /* Przygaszony grafit - Poboczne teksty, metryczki */
   --dim-grey-light: #9E9A95; /* Jasny grafit - Elementy wygaszone, teksty w ciemnych sekcjach */
-  --dim-grey: #696969; /* Elegancki, czytelny tekst Satoshi */
+  --dim-grey: #555555; /* Przyciemniony grafit WCAG AA (> 4.5:1 na jasnym tle papierowym) */
   
   --sanguine: #8E4A38; /* Ciepła sanguina - Akcenty, hover, zaznaczenia */
 
@@ -217,4 +217,42 @@
 
 .atelier-fade-in {
   animation: atelier-fade-in 700ms ease both;
+}
+
+/* Spójna animacja linków i adresów e-mail w stylu sekcji Credo */
+.link-credo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-bottom: 0.25rem;
+  text-decoration: none;
+}
+
+.link-credo::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--sanguine);
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform 300ms ease;
+}
+
+.link-credo:hover::after,
+.link-credo:focus-visible::after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+.link-credo .link-arrow {
+  display: inline-block;
+  transition: transform 300ms ease;
+}
+
+.link-credo:hover .link-arrow {
+  transform: translateX(0.25rem);
 }

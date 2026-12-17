@@ -1,0 +1,191 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Kontakt — Jarek Sikorski Art"
+  description="Skontaktuj się z domowym atelier Jarek Sikorski Art w Otwocku. Zapytania o oryginalne rysunki 1/1 oraz indywidualne portrety na zamówienie."
+>
+  <main id="main-content">
+    <section class="mx-auto max-w-screen-xl px-6 pb-24 pt-20 md:pb-32 md:pt-28">
+      <div class="grid gap-16 lg:grid-cols-12">
+        <!-- Lewa kolumna: dane kontaktowe -->
+        <div class="space-y-10 lg:col-span-5">
+          <div class="space-y-6">
+            <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+              <span class="inline-block h-px w-8 bg-ink/40"></span>
+              KONTAKT Z ATELIER
+            </p>
+            <h1 class="font-serif text-5xl leading-[1.08] tracking-tight md:text-6xl">
+              Porozmawiajmy o <span class="italic text-accent">dziele.</span>
+            </h1>
+            <p class="max-w-[44ch] leading-relaxed text-[var(--dim-grey)]">
+              W sprawach zakupu oryginałów z kolekcji, konsultacji zdjęć do portretu na zamówienie lub pytań technicznych napisz bezpośrednio na adres pracowni.
+            </p>
+          </div>
+
+          <div class="space-y-6 border-t border-line pt-8">
+            <div class="space-y-1.5">
+              <p class="text-[11px] uppercase tracking-[0.25em] text-[var(--dim-grey)]" data-no-reveal>
+                E-mail pracowni
+              </p>
+              <a
+                href="mailto:studio@jareksikorski.art"
+                class="link-credo font-serif text-2xl text-ink transition-colors hover:text-accent sm:text-3xl !pb-2"
+              >
+                studio@jareksikorski.art
+              </a>
+            </div>
+
+            <div class="space-y-1.5">
+              <p class="text-[11px] uppercase tracking-[0.25em] text-[var(--dim-grey)]" data-no-reveal>
+                Lokalizacja
+              </p>
+              <p class="text-sm text-ink" data-no-reveal>Otwock, Polska</p>
+              <p class="text-xs leading-relaxed text-[var(--dim-grey)]" data-no-reveal>
+                Pracownia ma charakter kameralny i nie prowadzi stacjonarnej galerii otwartej. Prace wysyłane są ubezpieczonym kurierem na terenie Polski i Europy.
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-[11px] uppercase tracking-[0.25em] text-[var(--dim-grey)]" data-no-reveal>
+                Społeczność
+              </p>
+              <div class="flex gap-6 text-xs uppercase tracking-[0.2em]">
+                <a
+                  href="https://www.instagram.com/art_jarex/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-credo text-ink transition-colors hover:text-accent"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/profile.php?id=100080381227839"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-credo text-ink transition-colors hover:text-accent"
+                >
+                  Facebook
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: czysty formularz kontaktowy -->
+        <div class="lg:col-span-6 lg:col-start-7">
+          <div class="rounded-none border border-line bg-paper p-8 md:p-10">
+            <h2 class="mb-2 font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+              Wiadomość
+            </h2>
+            <p class="mb-8 text-xs leading-relaxed text-[var(--dim-grey)]" data-no-reveal>
+              Wypełnij poniższe pola, aby przygotować wiadomość do pracowni. Odpowiadam zazwyczaj w ciągu 24–48 godzin.
+            </p>
+
+            <form class="space-y-6" data-contact-form>
+              <label class="block space-y-2">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]">
+                  Imię i nazwisko
+                </span>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  placeholder="Jan Kowalski"
+                  class="w-full rounded-none border-b border-line bg-transparent py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                />
+              </label>
+
+              <label class="block space-y-2">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]">
+                  Adres e-mail
+                </span>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="jan@domena.pl"
+                  class="w-full rounded-none border-b border-line bg-transparent py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                />
+              </label>
+
+              <label class="block space-y-2">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]">
+                  Temat rozmowy
+                </span>
+                <select
+                  name="topic"
+                  class="w-full rounded-none border-b border-line bg-transparent py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="Zapytanie o dzieło z kolekcji">Zapytanie o dzieło z kolekcji</option>
+                  <option value="Portret na zamówienie">Portret na zamówienie</option>
+                  <option value="Oprawa, wysyłka lub kwestie techniczne">Oprawa, wysyłka lub kwestie techniczne</option>
+                  <option value="Inna sprawa">Inna sprawa</option>
+                </select>
+              </label>
+
+              <label class="block space-y-2">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey)]">
+                  Treść wiadomości
+                </span>
+                <textarea
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Napisz, które dzieło Cię interesuje lub opisz krótko swój pomysł..."
+                  class="w-full rounded-none border border-line bg-base p-3.5 text-sm text-ink focus:border-ink focus:outline-none"
+                ></textarea>
+              </label>
+
+              <div class="pt-2">
+                <button
+                  type="submit"
+                  class="inline-flex w-full items-center justify-center gap-3 rounded-none bg-ink px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent cursor-pointer sm:w-auto"
+                >
+                  Wyślij wiadomość →
+                </button>
+              </div>
+
+              <div
+                class="hidden border border-ink/20 bg-base p-4 text-xs leading-relaxed text-ink"
+                role="status"
+                aria-live="polite"
+                data-contact-status
+              ></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script is:inline>
+      (() => {
+        const form = document.querySelector("[data-contact-form]");
+        const status = document.querySelector("[data-contact-status]");
+        if (!form || !status) return;
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const data = new FormData(form);
+          const name = String(data.get("name") || "").trim();
+          const email = String(data.get("email") || "").trim();
+          const topic = String(data.get("topic") || "Kontakt z pracownią");
+          const message = String(data.get("message") || "").trim();
+
+          const subject = encodeURIComponent(`${topic} — ${name}`);
+          const body = encodeURIComponent(
+            `Imię i nazwisko: ${name}\nE-mail: ${email}\nTemat: ${topic}\n\nWiadomość:\n${message}\n`
+          );
+
+          status.textContent =
+            "Otwieram program pocztowy z przygotowaną wiadomością. Jeśli nie otworzył się automatycznie, napisz bezpośrednio na studio@jareksikorski.art.";
+          status.classList.remove("hidden");
+          window.location.href = `mailto:studio@jareksikorski.art?subject=${subject}&body=${body}`;
+        });
+      })();
+    </script>
+  </main>
+</BaseLayout>

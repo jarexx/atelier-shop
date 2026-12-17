@@ -2,7 +2,14 @@
 import { Image } from "astro:assets";
 import ProductCard from "@/components/ProductCard.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { formatPrice, getProducts, getRelated } from "@/data/products.js";
+import {
+  SHOP_CURRENCY,
+  formatArtworkAlt,
+  formatPrice,
+  getProducts,
+  getRelated,
+  isPrivateCollection,
+} from "@/data/products.js";
 
 export async function getStaticPaths() {
   const products = await getProducts();
@@ -14,6 +21,8 @@ export async function getStaticPaths() {
 
 const { product, related } = Astro.props;
 const productUrl = new URL(`/products/${product.slug}`, Astro.site ?? Astro.url.origin).href;
+const isPrivate = isPrivateCollection(product);
+const canPurchase = !isPrivate && product.price > 0;
 
 function formatDimensions(dimStr: string) {
   if (!dimStr || dimStr.toLowerCase().includes("request") || dimStr.trim() === "") return null;
@@ -49,14 +58,14 @@ function formatDimensions(dimStr: string) {
 ---
 
 <BaseLayout
-  title={`${product.name} — Jarek Sikorski art`}
+  title={`${product.name} — Jarek Sikorski Art`}
   description={product.description.slice(0, 155)}
   image={product.images[0]}
 >
   <main id="main-content">
   <div class="mx-auto max-w-screen-xl px-6 pt-8">
-    <nav class="flex gap-2 text-xs uppercase tracking-widest text-faded" aria-label="Breadcrumb">
-      <a href="/catalog" class="hover:text-ink">Catalogue</a>
+    <nav class="flex items-center gap-2 text-xs uppercase tracking-widest text-[var(--dim-grey)]" aria-label="Ścieżka nawigacji">
+      <a href="/kolekcja" class="link-credo hover:text-ink transition-colors !pb-0.5">Kolekcja</a>
       <span aria-hidden="true">/</span>
       <span class="text-ink" aria-current="page">{product.name}</span>
     </nav>
@@ -83,7 +92,7 @@ function formatDimensions(dimStr: string) {
                   <div class="relative overflow-hidden shadow-[0_2px_6px_rgba(21,20,19,0.05)] border border-[var(--charcoal-muted)]/5">
                     <Image
                       src={image}
-                      alt={`${product.name} — view ${index + 1}`}
+                      alt={`${formatArtworkAlt(product)} — widok ${index + 1}`}
                       width={1440}
                       format="webp"
                       loading={index === 0 ? "eager" : "lazy"}
@@ -105,7 +114,7 @@ function formatDimensions(dimStr: string) {
                   index === 0 ? "border-[var(--ink)]" : "border-[var(--charcoal-muted)]/10 hover:border-[var(--ink)]/40",
                 ]}
                 data-gallery-thumb={index}
-                aria-label={`Show view ${index + 1}`}
+                aria-label={`Pokaż widok ${index + 1}`}
                 aria-pressed={index === 0 ? "true" : "false"}
               >
                 <Image src={image} alt="" width={160} height={160} format="webp" loading="lazy" class="h-full w-full object-cover" />
@@ -117,27 +126,29 @@ function formatDimensions(dimStr: string) {
 
       <div class="space-y-12 lg:sticky lg:top-24 lg:col-span-5">
         <div class="space-y-4">
-          <div class="text-xs uppercase tracking-widest text-faded">{product.collection}</div>
+          <div class="text-xs uppercase tracking-widest text-[var(--dim-grey)]">{product.collection}</div>
           <h1 class="text-balance font-serif text-4xl leading-tight md:text-5xl">{product.name}</h1>
-          {product.leadTime !== "Private Collection" && (
-            <p class="font-serif text-2xl">{formatPrice(product.price)}</p>
+          {!isPrivate && (
+            <p class="font-serif text-2xl tabular-nums">
+              {product.price > 0 ? formatPrice(product.price) : "Cena na zapytanie"}
+            </p>
           )}
         </div>
 
         <div class="space-y-6">
-          <p class="max-w-[44ch] text-pretty leading-relaxed text-faded">{product.description}</p>
+          <p class="max-w-[44ch] text-pretty leading-relaxed text-[var(--dim-grey)]">{product.description}</p>
           <div class="space-y-2 pt-4 text-sm border-t border-line">
-            <p><span class="text-faded">Medium:</span> {product.material}</p>
+            <p><span class="text-[var(--dim-grey)]">Medium:</span> {product.material}</p>
             {(() => {
               const formatted = formatDimensions(product.dimensions);
               if (!formatted) return null;
               return (
                 <p class="select-none">
-                  <span class="text-faded">Format:</span>{" "}
+                  <span class="text-[var(--dim-grey)]">Format:</span>{" "}
                   {formatted.inches ? (
                     <span data-dim-toggle class="cursor-pointer inline-flex items-center gap-1 group/dim">
                       <span data-dim-primary>{formatted.cm}</span>
-                      <span data-dim-secondary class="text-faded text-xs transition-colors group-hover/dim:text-ink/60">({formatted.inches})</span>
+                      <span data-dim-secondary class="text-[var(--dim-grey)] text-xs transition-colors group-hover/dim:text-ink">({formatted.inches})</span>
                     </span>
                   ) : (
                     <span>{formatted.cm}</span>
@@ -145,41 +156,64 @@ function formatDimensions(dimStr: string) {
                 </p>
               );
             })()}
-            <p><span class="text-faded">Status:</span> {product.leadTime === "Private Collection" ? "W kolekcji prywatnej" : "Dostępny"}</p>
+            <p>
+              <span class="text-[var(--dim-grey)]">Status:</span>{" "}
+              {isPrivate ? "W kolekcji prywatnej" : "Dostępny oryginał 1/1"}
+            </p>
           </div>
         </div>
 
-        {product.leadTime !== "Private Collection" && (
+        {canPurchase ? (
           <div class="space-y-3">
             <button
               type="button"
               data-add-to-cart={product.slug}
-              class="w-full rounded-full bg-ink py-4 text-sm font-medium text-[var(--color-base)] ring-1 ring-ink transition-all hover:bg-accent hover:ring-accent active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-paper disabled:text-faded disabled:ring-line disabled:hover:bg-paper disabled:hover:ring-line disabled:active:scale-100"
+              class="w-full rounded-none bg-ink py-4 text-sm font-medium text-[var(--color-base)] ring-1 ring-ink transition-all hover:bg-accent hover:ring-accent active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-paper disabled:text-[var(--dim-grey)] disabled:ring-line disabled:hover:bg-paper disabled:hover:ring-line disabled:active:scale-100"
             >
               Dodaj do własnej selekcji
             </button>
             <div class="hidden text-center" data-view-selection>
               <a
                 href="/cart"
-                class="inline-block text-xs uppercase tracking-[0.2em] text-accent underline underline-offset-4 transition-colors hover:text-ink"
+                class="link-credo text-xs uppercase tracking-[0.2em] text-accent transition-colors hover:text-ink"
               >
-                Przejdź do Twojej selekcji →
+                Przejdź do Twojej selekcji
+                <span aria-hidden="true" class="link-arrow">→</span>
               </a>
             </div>
           </div>
-        )}
+        ) : !isPrivate ? (
+          <div>
+            <a
+              href="/kontakt"
+              class="inline-flex w-full items-center justify-center gap-3 rounded-none bg-ink py-4 text-xs font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
+            >
+              Zapytaj o wycenę oryginału →
+            </a>
+          </div>
+        ) : null}
 
-        <p class="text-[11px] uppercase tracking-widest text-faded">
-          Bezpieczna spedycja w sztywnych tubusach lub luksusowych teczkach
-        </p>
+        <div class="space-y-3 border-t border-line pt-6">
+          <p class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]" data-no-reveal>
+            Bezpieczna spedycja w sztywnych tubusach lub teczkach z suchym tłoczeniem
+          </p>
+          <a
+            href="/standard-muzealny"
+            class="link-credo text-xs uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
+          >
+            O materiałach, trwałości i oprawie
+            <span aria-hidden="true" class="link-arrow">→</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section class="mt-40 space-y-12 border-t border-line pt-16">
       <div class="flex items-end justify-between gap-6">
-        <h2 class="font-serif text-3xl md:text-4xl">Pieces that sit well together</h2>
-        <a href="/catalog" class="text-xs uppercase tracking-widest underline underline-offset-4 hover:text-accent">
-          View all
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">Inne prace z kolekcji</h2>
+        <a href="/kolekcja" class="link-credo shrink-0 text-xs uppercase tracking-widest text-ink transition-colors hover:text-accent">
+          Zobacz wszystkie
+          <span aria-hidden="true" class="link-arrow">→</span>
         </a>
       </div>
       <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" data-stagger-grid>
@@ -213,7 +247,7 @@ function formatDimensions(dimStr: string) {
         id="lightbox-close"
         type="button"
         class="p-2 text-xs uppercase tracking-[0.2em] font-semibold text-[var(--old-lace)] hover:text-[var(--sanguine)] transition-colors cursor-pointer"
-        aria-label="Close gallery"
+        aria-label="Zamknij galerię"
       >
         Zamknij ✕
       </button>
@@ -226,7 +260,7 @@ function formatDimensions(dimStr: string) {
           id="lightbox-prev"
           type="button"
           class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 p-3.5 bg-[var(--charcoal-black)]/80 text-[var(--old-lace)] border border-white/10 hover:bg-[var(--sanguine)] hover:border-[var(--sanguine)] transition-all cursor-pointer"
-          aria-label="Previous image"
+          aria-label="Poprzednie zdjęcie"
         >
           ←
         </button>
@@ -241,7 +275,7 @@ function formatDimensions(dimStr: string) {
             >
               <Image
                 src={image}
-                alt={`${product.name} — view ${idx + 1}`}
+                alt={`${formatArtworkAlt(product)} — widok ${idx + 1}`}
                 width={2000}
                 format="webp"
                 loading="lazy"
@@ -257,7 +291,7 @@ function formatDimensions(dimStr: string) {
           id="lightbox-next"
           type="button"
           class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 p-3.5 bg-[var(--charcoal-black)]/80 text-[var(--old-lace)] border border-white/10 hover:bg-[var(--sanguine)] hover:border-[var(--sanguine)] transition-all cursor-pointer"
-          aria-label="Next image"
+          aria-label="Następne zdjęcie"
         >
           →
         </button>
@@ -266,7 +300,7 @@ function formatDimensions(dimStr: string) {
 
     <!-- Bottom caption -->
     <div class="text-center text-[10px] text-[var(--dim-grey-light)] uppercase tracking-[0.2em] z-10 w-full">
-      {product.name} · Jarek Sikorski art
+      {product.name} · Jarek Sikorski Art
     </div>
   </div>
 
@@ -275,18 +309,18 @@ function formatDimensions(dimStr: string) {
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: product.images.map((image) => new URL(image.src, Astro.url.origin).href),
+    image: product.images.map((image) => new URL(image.src, Astro.site ?? Astro.url.origin).href),
     brand: {
       "@type": "Brand",
-      name: "Jarek Sikorski art",
+      name: "Jarek Sikorski Art",
     },
     material: product.material,
     url: productUrl,
     offers: {
       "@type": "Offer",
-      priceCurrency: "USD",
+      priceCurrency: SHOP_CURRENCY,
       price: product.price,
-      availability: "https://schema.org/PreOrder",
+      availability: isPrivate ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
       url: productUrl,
     },
   })}></script>

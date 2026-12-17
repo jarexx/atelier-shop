@@ -4,4 +4,8 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: process.env.SITE ?? "https://atelier-ko-topaz.vercel.app",
   integrations: [sitemap()],
+  redirects: {
+    "/catalog": "/kolekcja",
+    "/about": "/o-procesie",
+  },
 });

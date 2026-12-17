@@ -1,40 +1,51 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { formatPrice, getProducts, productForJson } from "@/data/products.js";
+import {
+  SHOP_CURRENCY,
+  SHOP_LOCALE,
+  formatArtworkAlt,
+  formatPrice,
+  getProducts,
+  productForJson,
+} from "@/data/products.js";
 
 const products = await getProducts();
 const cartProducts = products.map(productForJson);
 ---
 
 <BaseLayout
-  title="Your archive — Jarek Sikorski art"
-  description="Review the pieces you've selected from the Jarek Sikorski art catalogue."
+  title="Twoja Selekcja — Jarek Sikorski Art"
+  description="Przejrzyj wybrane oryginały 1/1 z kolekcji Jarek Sikorski Art."
   noindex={true}
 >
   <main id="main-content" class="mx-auto max-w-screen-xl px-6 py-12">
     <header class="mb-12 flex items-end justify-between border-b border-line pb-8">
       <div class="space-y-3">
-        <p class="text-xs uppercase tracking-[0.25em] text-faded">Your archive</p>
-        <h1 class="font-serif text-5xl leading-none md:text-6xl" data-cart-title>Empty for now.</h1>
+        <p class="text-xs uppercase tracking-[0.25em] text-[var(--dim-grey)]" data-no-reveal>
+          Twoja Selekcja
+        </p>
+        <h1 class="font-serif text-4xl leading-none sm:text-5xl md:text-6xl" data-cart-title>
+          Na razie pusto.
+        </h1>
       </div>
       <div class="hidden gap-8 text-[11px] uppercase tracking-[0.2em] md:flex">
-        <span data-cart-step="cart" class="text-ink">01 · Selection</span>
-        <span data-cart-step="details" class="text-faded">02 · Details</span>
-        <span class="text-faded">03 · Confirmation</span>
+        <span data-cart-step="cart" class="text-ink">01 · Selekcja</span>
+        <span data-cart-step="details" class="text-[var(--dim-grey)]">02 · Dane</span>
+        <span class="text-[var(--dim-grey)]">03 · Potwierdzenie</span>
       </div>
     </header>
 
-    <div class="py-32 text-center" data-cart-empty>
+    <div class="py-28 text-center" data-cart-empty>
       <div class="space-y-6">
-        <p class="mx-auto max-w-md text-faded">
-          You haven't added any pieces yet. The catalogue is small, slow, and waiting.
+        <p class="mx-auto max-w-md text-[var(--dim-grey)]" data-no-reveal>
+          Nie dodałeś jeszcze żadnego oryginału 1/1. Kolekcja jest kameralna i czeka na spokojny wybór.
         </p>
         <a
-          href="/catalog"
-          class="inline-block rounded-full bg-ink px-6 py-3 text-xs uppercase tracking-widest text-[var(--color-base)] transition-colors hover:bg-accent"
+          href="/kolekcja"
+          class="inline-block rounded-none bg-ink px-7 py-4 text-xs uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
         >
-          Browse the catalogue
+          Przeglądaj kolekcję
         </a>
       </div>
     </div>
@@ -43,56 +54,72 @@ const cartProducts = products.map(productForJson);
       <section class="space-y-2 lg:col-span-7" aria-live="polite">
         <ul class="divide-y divide-line border-y border-line" data-cart-list></ul>
 
-        <form
-          id="checkout-form"
-          class="hidden space-y-10"
-          data-checkout-form
-        >
+        <form id="checkout-form" class="hidden space-y-10" data-checkout-form>
           <fieldset class="space-y-4">
-            <legend class="mb-2 text-xs uppercase tracking-[0.25em] text-faded">Contact</legend>
+            <legend class="mb-2 text-xs uppercase tracking-[0.25em] text-[var(--dim-grey)]">Kontakt</legend>
             <label class="block">
-              <span class="text-[11px] uppercase tracking-widest text-faded">Email</span>
+              <span class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]">Adres e-mail</span>
               <input
                 type="email"
                 required
-                placeholder="you@example.com"
-                class="mt-1 w-full border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
+                placeholder="imie@domena.pl"
+                class="mt-1 w-full rounded-none border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
               />
             </label>
           </fieldset>
 
           <fieldset class="space-y-4">
-            <legend class="mb-2 text-xs uppercase tracking-[0.25em] text-faded">Delivery</legend>
+            <legend class="mb-2 text-xs uppercase tracking-[0.25em] text-[var(--dim-grey)]">Dostawa</legend>
             <div class="grid grid-cols-2 gap-4">
               <label class="block">
-                <span class="text-[11px] uppercase tracking-widest text-faded">First name</span>
-                <input required placeholder="Astrid" class="mt-1 w-full border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none" />
+                <span class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]">Imię</span>
+                <input
+                  required
+                  placeholder="Jan"
+                  class="mt-1 w-full rounded-none border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
+                />
               </label>
               <label class="block">
-                <span class="text-[11px] uppercase tracking-widest text-faded">Last name</span>
-                <input required placeholder="Lindgren" class="mt-1 w-full border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none" />
+                <span class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]">Nazwisko</span>
+                <input
+                  required
+                  placeholder="Kowalski"
+                  class="mt-1 w-full rounded-none border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
+                />
               </label>
             </div>
             <label class="block">
-              <span class="text-[11px] uppercase tracking-widest text-faded">Address</span>
-              <input required placeholder="Storgatan 12" class="mt-1 w-full border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none" />
+              <span class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]">Ulica i numer</span>
+              <input
+                required
+                placeholder="ul. Przykładowa 12"
+                class="mt-1 w-full rounded-none border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
+              />
             </label>
             <div class="grid grid-cols-2 gap-4">
               <label class="block">
-                <span class="text-[11px] uppercase tracking-widest text-faded">City</span>
-                <input required placeholder="Växjö" class="mt-1 w-full border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none" />
+                <span class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]">Miasto</span>
+                <input
+                  required
+                  placeholder="Warszawa"
+                  class="mt-1 w-full rounded-none border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
+                />
               </label>
               <label class="block">
-                <span class="text-[11px] uppercase tracking-widest text-faded">Postcode</span>
-                <input required placeholder="352 31" class="mt-1 w-full border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none" />
+                <span class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]">Kod pocztowy</span>
+                <input
+                  required
+                  placeholder="00-001"
+                  class="mt-1 w-full rounded-none border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
+                />
               </label>
             </div>
           </fieldset>
 
           <fieldset class="space-y-4">
-            <legend class="mb-2 text-xs uppercase tracking-[0.25em] text-faded">Payment</legend>
+            <legend class="mb-2 text-xs uppercase tracking-[0.25em] text-[var(--dim-grey)]">Płatność (Stripe)</legend>
             <label class="block">
-              <span class="text-[11px] uppercase tracking-widest text-faded">Card number</span>
+              <span class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]">Numer karty</span>
               <input
                 required
                 inputmode="numeric"
@@ -100,12 +127,12 @@ const cartProducts = products.map(productForJson);
                 placeholder="4242 4242 4242 4242"
                 maxlength="19"
                 data-card-number
-                class="mt-1 w-full border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
+                class="mt-1 w-full rounded-none border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
               />
             </label>
             <div class="grid grid-cols-2 gap-4">
               <label class="block">
-                <span class="text-[11px] uppercase tracking-widest text-faded">Expiry</span>
+                <span class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]">Data ważności</span>
                 <input
                   required
                   inputmode="numeric"
@@ -113,11 +140,11 @@ const cartProducts = products.map(productForJson);
                   placeholder="08 / 28"
                   maxlength="7"
                   data-card-expiry
-                  class="mt-1 w-full border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
+                  class="mt-1 w-full rounded-none border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
                 />
               </label>
               <label class="block">
-                <span class="text-[11px] uppercase tracking-widest text-faded">CVC</span>
+                <span class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]">CVC</span>
                 <input
                   required
                   inputmode="numeric"
@@ -125,7 +152,7 @@ const cartProducts = products.map(productForJson);
                   placeholder="123"
                   maxlength="3"
                   data-card-cvc
-                  class="mt-1 w-full border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
+                  class="mt-1 w-full rounded-none border-b border-line bg-transparent py-2 text-sm transition-colors focus:border-ink focus:outline-none"
                 />
               </label>
             </div>
@@ -133,40 +160,40 @@ const cartProducts = products.map(productForJson);
         </form>
       </section>
 
-      <aside class="space-y-8 rounded-[min(1vw,12px)] bg-paper p-8 lg:sticky lg:top-24 lg:col-span-5">
-        <h2 class="text-xs uppercase tracking-[0.25em] text-faded">Order summary</h2>
+      <aside class="space-y-8 rounded-none border border-line bg-paper p-8 lg:sticky lg:top-24 lg:col-span-5">
+        <h2 class="text-xs uppercase tracking-[0.25em] text-[var(--dim-grey)]">Podsumowanie zamówienia</h2>
         <div class="space-y-3">
           <div class="flex justify-between text-sm">
-            <span class="text-faded">Subtotal</span>
-            <span class="tabular-nums" data-cart-subtotal>$0</span>
+            <span class="text-[var(--dim-grey)]">Wartość prac</span>
+            <span class="tabular-nums" data-cart-subtotal>{formatPrice(0)}</span>
           </div>
           <div class="flex justify-between text-sm">
-            <span class="text-faded">White-glove delivery</span>
-            <span class="tabular-nums" data-cart-shipping>$0</span>
+            <span class="text-[var(--dim-grey)]">Ubezpieczona przesyłka archiwalna</span>
+            <span class="tabular-nums" data-cart-shipping>{formatPrice(0)}</span>
           </div>
           <div class="flex items-baseline justify-between border-t border-line pt-3">
-            <span class="text-sm">Total</span>
-            <span class="font-serif text-3xl tabular-nums" data-cart-total>$0</span>
+            <span class="text-sm">Razem</span>
+            <span class="font-serif text-3xl tabular-nums" data-cart-total>{formatPrice(0)}</span>
           </div>
         </div>
         <div class="space-y-3">
           <button
             type="button"
-            class="w-full rounded-full bg-ink py-4 text-sm font-medium text-[var(--color-base)] transition-colors hover:bg-accent"
+            class="w-full rounded-none bg-ink py-4 text-xs font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
             data-cart-primary
           >
-            Continue to details
+            Przejdź do danych
           </button>
           <button
             type="button"
-            class="hidden w-full text-[11px] uppercase tracking-widest text-faded underline underline-offset-4 transition-colors hover:text-ink"
+            class="hidden w-full text-[11px] uppercase tracking-widest text-[var(--dim-grey)] underline underline-offset-4 transition-colors hover:text-ink"
             data-cart-back
           >
-            Back to selection
+            Wróć do selekcji
           </button>
         </div>
-        <p class="border-t border-line pt-6 text-[11px] leading-relaxed text-faded">
-          Each piece is signed and dated. Pieces are wrapped in unbleached cotton and shipped in reusable wooden crates. Returned crates earn a small credit toward your next order.
+        <p class="border-t border-line pt-6 text-xs leading-relaxed text-[var(--dim-grey)]" data-no-reveal>
+          Każde dzieło jest ręcznie sygnowane, utrwalone matową fiksatywą archiwalną i wysyłane w sztywnym tubusie lub płaskiej teczce z suchym tłoczeniem.
         </p>
       </aside>
     </div>
@@ -175,8 +202,16 @@ const cartProducts = products.map(productForJson);
       products.map((product) => (
         <template data-product-template={product.slug}>
           <li class="flex gap-6 py-8" data-cart-row={product.slug}>
-            <a href={`/products/${product.slug}`} class="block size-28 shrink-0 overflow-hidden rounded-[min(1vw,12px)] bg-paper md:size-32">
-              <Image src={product.images[0]} alt={product.name} width={320} height={320} format="webp" loading="eager" class="h-full w-full object-cover" />
+            <a href={`/products/${product.slug}`} class="block size-28 shrink-0 overflow-hidden rounded-none border border-line bg-paper md:size-32">
+              <Image
+                src={product.images[0]}
+                alt={formatArtworkAlt(product)}
+                width={320}
+                height={320}
+                format="webp"
+                loading="eager"
+                class="h-full w-full object-cover"
+              />
             </a>
             <div class="flex min-w-0 flex-1 flex-col justify-between">
               <div class="flex justify-between gap-4">
@@ -184,22 +219,28 @@ const cartProducts = products.map(productForJson);
                   <a href={`/products/${product.slug}`} class="block font-serif text-2xl transition-colors hover:text-accent">
                     {product.name}
                   </a>
-                  <p class="text-xs text-faded">{product.material} · {product.finish}</p>
-                  <p class="text-[11px] uppercase tracking-widest text-faded">Lead time {product.leadTime}</p>
+                  <p class="text-xs text-[var(--dim-grey)]" data-no-reveal>
+                    {product.material} · {product.collection}
+                  </p>
+                  <p class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)]" data-no-reveal>
+                    Dostępny oryginał 1/1
+                  </p>
                 </div>
-                <span class="whitespace-nowrap text-sm tabular-nums" data-row-line-price>{formatPrice(product.price)}</span>
+                <span class="whitespace-nowrap text-sm tabular-nums" data-row-line-price>
+                  {formatPrice(product.price)}
+                </span>
               </div>
               <div class="flex items-center justify-between pt-4">
-                <span class="text-xs uppercase tracking-[0.2em] text-faded">
+                <span class="text-xs uppercase tracking-[0.2em] text-[var(--dim-grey)]">
                   Oryginał 1/1 · 1 szt.
                 </span>
                 <button
                   type="button"
-                  class="text-[11px] uppercase tracking-widest text-faded underline underline-offset-4 hover:text-ink"
+                  class="text-[11px] uppercase tracking-widest text-[var(--dim-grey)] underline underline-offset-4 hover:text-ink"
                   data-cart-action="remove"
-                  aria-label={`Remove ${product.name} from cart`}
+                  aria-label={`Usuń ${product.name} z Twojej Selekcji`}
                 >
-                  Remove
+                  Usuń
                 </button>
               </div>
             </div>
@@ -211,13 +252,13 @@ const cartProducts = products.map(productForJson);
 
   <script is:inline type="application/json" id="cart-products" set:html={JSON.stringify(cartProducts)}></script>
 
-  <script is:inline>
+  <script is:inline define:vars={{ shopLocale: SHOP_LOCALE, shopCurrency: SHOP_CURRENCY }}>
     const productList = JSON.parse(document.getElementById("cart-products").textContent);
     const productsBySlug = new Map(productList.map((product) => [product.slug, product]));
     const formatPrice = (value) =>
-      new Intl.NumberFormat("en-US", {
+      new Intl.NumberFormat(shopLocale, {
         style: "currency",
-        currency: "USD",
+        currency: shopCurrency,
         maximumFractionDigits: 0,
       }).format(value);
 
@@ -261,20 +302,25 @@ const cartProducts = products.map(productForJson);
     function render() {
       const rows = knownRows();
       const subtotal = rows.reduce((total, row) => total + row.product.price, 0);
-      const shipping = rows.length > 0 ? 120 : 0;
+      const shipping = rows.length > 0 ? 45 : 0;
       const total = subtotal + shipping;
 
       if (rows.length === 0) step = "cart";
 
-      title.textContent = rows.length === 0 ? "Empty for now." : step === "cart" ? "Review your selection." : "A few details.";
+      title.textContent =
+        rows.length === 0
+          ? "Na razie pusto."
+          : step === "cart"
+            ? "Przejrzyj swoją selekcję."
+            : "Dane do wysyłki.";
       empty.classList.toggle("hidden", rows.length !== 0);
       filled.classList.toggle("hidden", rows.length === 0);
       list.classList.toggle("hidden", step !== "cart");
       form.classList.toggle("hidden", step !== "details");
-      primary.textContent = step === "cart" ? "Continue to details" : `Reserve · ${formatPrice(total)}`;
+      primary.textContent = step === "cart" ? "Przejdź do danych" : `Zarezerwuj · ${formatPrice(total)}`;
       back.classList.toggle("hidden", step !== "details");
-      stepCart.className = step === "cart" ? "text-ink" : "text-faded";
-      stepDetails.className = step === "details" ? "text-ink" : "text-faded";
+      stepCart.className = step === "cart" ? "text-ink" : "text-[var(--dim-grey)]";
+      stepDetails.className = step === "details" ? "text-ink" : "text-[var(--dim-grey)]";
 
       subtotalNode.textContent = formatPrice(subtotal);
       shippingNode.textContent = formatPrice(shipping);
@@ -285,7 +331,9 @@ const cartProducts = products.map(productForJson);
         const template = document.querySelector(`template[data-product-template="${item.slug}"]`);
         const row = template.content.firstElementChild.cloneNode(true);
         row.querySelector("[data-row-line-price]").textContent = formatPrice(product.price);
-        row.querySelector('[data-cart-action="remove"]').addEventListener("click", () => window.AtelierCart.remove(item.slug));
+        row.querySelector('[data-cart-action="remove"]').addEventListener("click", () =>
+          window.AtelierCart.remove(item.slug)
+        );
         list.appendChild(row);
       });
     }
@@ -306,7 +354,7 @@ const cartProducts = products.map(productForJson);
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      alert("Checkout is a design preview — payment is not connected.");
+      alert("Podgląd finalizacji zamówienia — bramka Stripe zostanie podpięta na etapie wdrożenia produkcyjnego.");
     });
 
     cardNumber.addEventListener("input", () => {

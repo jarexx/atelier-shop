@@ -2,18 +2,35 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Page not found — Jarek Sikorski art" description="The page you're looking for doesn't exist or has been moved." noindex={true} includeHeader={false} includeFooter={false}>
-  <main id="main-content" class="flex min-h-screen items-center justify-center bg-base px-4">
-    <div class="max-w-md text-center">
-      <h1 class="font-serif text-7xl">404</h1>
-      <h2 class="mt-4 font-serif text-2xl">Page not found</h2>
-      <p class="mt-2 text-sm text-faded">The page you're looking for doesn't exist or has been moved.</p>
-      <div class="mt-6">
+<BaseLayout
+  title="Nie znaleziono strony — Jarek Sikorski Art"
+  description="Strona, której szukasz, nie istnieje lub została przeniesiona."
+  noindex={true}
+  includeHeader={false}
+  includeFooter={false}
+>
+  <main id="main-content" class="flex min-h-screen items-center justify-center bg-base px-6">
+    <div class="max-w-md space-y-5 text-center">
+      <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]" data-no-reveal>
+        Jarek Sikorski Art
+      </p>
+      <h1 class="font-serif text-7xl leading-none">404</h1>
+      <h2 class="font-serif text-3xl leading-tight tracking-tight">Nie znaleziono strony</h2>
+      <p class="text-sm leading-relaxed text-[var(--dim-grey)]" data-no-reveal>
+        Adres, którego szukasz, nie istnieje lub został przeniesiony.
+      </p>
+      <div class="flex flex-col justify-center gap-3 pt-4 sm:flex-row">
         <a
-          href="/catalog"
-          class="inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 text-xs uppercase tracking-widest text-[var(--color-base)] transition-colors hover:bg-accent"
+          href="/kolekcja"
+          class="inline-flex items-center justify-center rounded-none bg-ink px-6 py-3.5 text-xs uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
         >
-          Back to the catalogue
+          Wróć do kolekcji
+        </a>
+        <a
+          href="/"
+          class="inline-flex items-center justify-center rounded-none border border-line px-6 py-3.5 text-xs uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink hover:bg-paper"
+        >
+          Strona główna
         </a>
       </div>
     </div>

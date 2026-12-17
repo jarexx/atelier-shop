@@ -1,0 +1,258 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import mooredShipsImg from "@/assets/images/products/moored-sailing-ships.webp";
+import quietDressImg from "@/assets/images/products/quiet-in-a-white-dress.webp";
+import pencilImg from "@/assets/images/pexels/pencil_3777881.jpg";
+
+const techniques = [
+  {
+    code: "01 / GRAFIT",
+    title: "Ołówek (grafit studyjny)",
+    summary:
+      "Najwyższa precyzja detalu i pełna kontrola nad subtelnymi przejściami tonalnymi.",
+    detail:
+      "Gradacja twardości od twardych rysików budujących konstrukcję po miękkie, głębokie grafity pozwala oddać strukturę spojrzenia, tkaniny oraz mikroskopijne załamania światła. Idealne medium dla studiów wymagających dyscypliny i czystości linii.",
+  },
+  {
+    code: "02 / WĘGIEL",
+    title: "Węgiel drzewny",
+    summary:
+      "Głęboka, aksamitna czerń, organiczna ekspresja i mocny kontrast światłocienia.",
+    detail:
+      "Naturalny węgiel drzewny tworzy matową, nasyconą czerń nieosiągalną dla innych mediów rysunkowych. Na papierze kremowym lub szarym łączę go z subtelnymi rozjaśnieniami bielą kredową, dzięki czemu bryła nabiera fizycznego ciężaru i rzeźbiarskiej plastyki.",
+  },
+  {
+    code: "03 / SEPIA I SANGWINA",
+    title: "Sepia i sangwina na papierze tonowanym",
+    summary:
+      "Szlachetne, ciepłe odcienie ziemiste, które z czernią i bielą zyskują malarską głębię.",
+    detail:
+      "Technika trzech kredek (trois crayons) zakorzeniona w rysunku dawnych mistrzów. Zestawienie mineralnej sepii i ciepłej sangwiny z akcentami czerni oraz światła białej kredy na tonowanym arkuszu (piaskowym, szarym lub kremowym) buduje wyjątkową intymność i ciepło portretu.",
+  },
+];
+
+const papers = [
+  {
+    name: "Clairefontaine PaintON",
+    spec: "250–300 g/m² · Ulubione podłoże atelier",
+    desc: "Masywny, bezkwasowy papier wielotechniczny o wyważonym ziarnie, dostępny m.in. w szlachetnych tonacjach naturalnych, szarych i kremowych. Doskonale przyjmuje warstwy węgla, sepii oraz rozjaśnienia bielą bez utraty struktury włókien.",
+  },
+  {
+    name: "Canson & Strathmore",
+    spec: "Bezkwasowe · OBA-free · Norma ISO 9706",
+    desc: "Wyselekcjonowane papiery bawełniane i archiwalne wolne od wybielaczy optycznych (OBA-free). Zgodność z międzynarodową normą trwałości ISO 9706 gwarantuje odporność na żółknięcie i kruchość przez stulecia.",
+  },
+];
+
+const framingTips = [
+  {
+    title: "Bezkwasowe passe-partout (jakość muzealna)",
+    desc: "Passe-partout o neutralnym pH nie tylko elegancko oddycha wokół kompozycji, ale pełni funkcję dystansu — zapobiega bezpośredniemu stykowi pyłu węglowego lub pasteli z taflą szkła.",
+  },
+  {
+    title: "Szkło muzealne z filtrem UV",
+    desc: "Rekomenduję szkło antyrefleksyjne z wysokim filtrem UV (np. klasy Museum Glass). Eliminuje odblaski światła dziennego i chroni naturalny ton papieru przed wieloletnią ekspozycją.",
+  },
+  {
+    title: "Ekspozycja we wnętrzu",
+    desc: "Najlepszym miejscem dla oryginalnego rysunku jest ściana z rozproszonym światłem, z dala od bezpośredniego, ostrego nasłonecznienia oraz źródeł wysokiej wilgotności.",
+  },
+];
+---
+
+<BaseLayout
+  title="Standard Muzealny — Materiały, Techniki i Oprawa | Jarek Sikorski Art"
+  description="Przewodnik po materiałach archiwalnych, technikach rysunkowych (grafit, węgiel drzewny, sepia i sangwina na papierze tonowanym) oraz zasadach oprawy dzieł Jarek Sikorski Art."
+  image={mooredShipsImg}
+>
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="mx-auto max-w-screen-xl px-6 pb-16 pt-20 md:pb-24 md:pt-28">
+      <p class="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+        <span class="inline-block h-px w-8 bg-ink/40"></span>
+        FIZYCZNOŚĆ DZIEŁA · PRZEWODNIK
+      </p>
+      <h1 class="max-w-[18ch] text-balance font-serif text-5xl leading-[1.08] tracking-tight md:text-7xl">
+        Standard <span class="italic text-accent">Muzealny.</span>
+      </h1>
+      <p class="mt-8 max-w-[58ch] text-lg leading-relaxed text-[var(--dim-grey)]">
+        Trwałość rysunku na papierze nie jest dziełem przypadku. Wynika ze świadomego doboru bezkwasowych podłoży, czystych pigmentów mineralnych, matowego utrwalenia oraz właściwej oprawy. Poniżej przedstawiam pełny standard fizyczny prac powstających w moim atelier.
+      </p>
+    </section>
+
+    <!-- Sekcja 1: Podłoża archiwalne -->
+    <section class="border-y border-line bg-paper py-20 md:py-28">
+      <div class="mx-auto max-w-screen-xl px-6">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div class="space-y-4 lg:col-span-5">
+            <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+              01 / PODŁOŻA ARCHIWALNE
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+              Papier na pokolenia
+            </h2>
+            <p class="text-sm leading-relaxed text-[var(--dim-grey)]">
+              Kwaśna celuloza i wybielacze optyczne sprawiają, że zwykłe papiery żółkną już po kilku latach. W pracowni stosuję wyłącznie arkusze o potwierdzonej trwałości archiwalnej (ISO 9706), bezkwasowe i wolne od wybielaczy optycznych (OBA-free).
+            </p>
+          </div>
+          <div class="grid gap-6 lg:col-span-7" data-stagger-grid>
+            {
+              papers.map((paper) => (
+                <div class="space-y-3 rounded-none border border-line bg-base p-8">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent" data-no-reveal>
+                    {paper.spec}
+                  </p>
+                  <h3 class="font-serif text-2xl text-ink">{paper.name}</h3>
+                  <p class="text-sm leading-relaxed text-[var(--dim-grey)]">{paper.desc}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja 2: Techniki rysunkowe -->
+    <section class="mx-auto max-w-screen-xl px-6 py-24 md:py-32">
+      <div class="mb-14 grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="space-y-4 lg:col-span-7">
+          <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+            02 / MEDIUM I PAPIER TONOWANY
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+            Techniki rysunkowe
+          </h2>
+          <p class="max-w-[56ch] text-sm leading-relaxed text-[var(--dim-grey)]">
+            Naturalne pigmenty mineralne i węgiel drzewny są w pełni światłoodporne — nie blakną pod wpływem promieniowania UV. Szczególne miejsce w mojej pracy zajmują arkusze tonowane, na których ciemny walor spotyka się z rozjaśnieniami bielą.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-none border border-line bg-paper p-3">
+            <Image
+              src={quietDressImg}
+              alt="Quiet in a white dress — przykład pracy sepią i białą kredą na papierze tonowanym, Jarek Sikorski Art"
+              width={720}
+              format="webp"
+              loading="lazy"
+              class="aspect-[4/3] w-full object-cover object-top"
+            />
+          </div>
+          <p class="mt-2.5 text-[10px] uppercase tracking-[0.22em] text-[var(--dim-grey)]" data-no-reveal>
+            Przykład: sepia i biała kreda na papierze tonowanym
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3" data-stagger-grid>
+        {
+          techniques.map((tech) => (
+            <article class="flex flex-col justify-between space-y-5 rounded-none border border-line bg-base p-8">
+              <div class="space-y-3">
+                <p class="font-mono text-[10px] uppercase tracking-[0.24em] text-accent" data-no-reveal>
+                  {tech.code}
+                </p>
+                <h3 class="font-serif text-2xl leading-snug text-ink">{tech.title}</h3>
+                <p class="text-sm font-medium leading-relaxed text-ink">{tech.summary}</p>
+                <p class="text-sm leading-relaxed text-[var(--dim-grey)]">{tech.detail}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Sekcja 3: Ochrona, oprawa i transport -->
+    <section class="bg-charcoal-texture py-24 text-[var(--old-lace)] md:py-32">
+      <div class="relative z-10 mx-auto max-w-screen-xl px-6">
+        <div class="grid gap-14 lg:grid-cols-12 lg:items-center">
+          <div class="space-y-6 lg:col-span-6">
+            <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey-light)]">
+              03 / OCHRONA I TRANSPORT
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-[var(--old-lace)]">
+              Fiksatywa archiwalna i spedycja
+            </h2>
+            <div class="space-y-4 text-sm leading-relaxed text-[var(--dim-grey-light)]">
+              <p>
+                Każdy ukończony rysunek zostaje wielowarstwowo zabezpieczony <strong class="font-medium text-[var(--old-lace)]">matową, bezżółknącą fiksatywą archiwalną</strong>. Wiąże ona cząsteczki węgla, grafitu i sepii z włóknami papieru, chroniąc aksamitną powierzchnię przed mikrouszkodzeniami bez tworzenia sztucznego połysku.
+              </p>
+              <p>
+                Prace wysyłane są bez ramy — bezpiecznie przełożone bezkwasową bibułą i umieszczone w <strong class="font-medium text-[var(--old-lace)]">sztywnych tubusach archiwalnych</strong> lub <strong class="font-medium text-[var(--old-lace)]">płaskich teczkach z suchym tłoczeniem</strong>. Dzięki temu oryginał 1/1 dociera w nienaruszonym stanie, gotowy do indywidualnej oprawy u wybranego ramiarza.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 lg:col-span-6">
+            <div class="overflow-hidden rounded-none border border-[rgba(244,240,234,0.16)] bg-[rgba(244,240,234,0.04)] p-3">
+              <Image
+                src={mooredShipsImg}
+                alt="Moored sailing ships — oryginalny rysunek w oprawie passe-partout, Jarek Sikorski Art"
+                width={700}
+                format="webp"
+                loading="lazy"
+                class="aspect-[4/5] w-full object-cover"
+              />
+            </div>
+            <div class="overflow-hidden rounded-none border border-[rgba(244,240,234,0.16)] bg-[rgba(244,240,234,0.04)] p-3">
+              <Image
+                src={pencilImg}
+                alt="Ołówki grafitowe w pracowni Jarek Sikorski Art"
+                width={700}
+                format="webp"
+                loading="lazy"
+                class="aspect-[4/5] w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wskazówki oprawy u ramiarza -->
+    <section class="mx-auto max-w-screen-xl px-6 py-24 md:py-32">
+      <div class="mb-14 max-w-2xl space-y-4">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey)]">
+          ZALECENIA DLA KOLEKCJONERÓW
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+          Jak oprawić oryginał u ramiarza
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 border-t border-line pt-10 md:grid-cols-3" data-stagger-grid>
+        {
+          framingTips.map((tip, idx) => (
+            <div class="space-y-3">
+              <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
+                0{idx + 1}
+              </span>
+              <h3 class="font-serif text-2xl leading-snug text-ink">{tip.title}</h3>
+              <p class="text-sm leading-relaxed text-[var(--dim-grey)]">{tip.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-20 flex flex-col items-start justify-between gap-6 border-t border-line pt-12 sm:flex-row sm:items-center">
+        <p class="text-sm text-[var(--dim-grey)]" data-no-reveal>
+          Masz pytania dotyczące konkretnej techniki lub oprawy wybranej pracy?
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a
+            href="/kolekcja"
+            class="inline-flex items-center justify-center rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
+          >
+            Zobacz kolekcję →
+          </a>
+          <a
+            href="/faq"
+            class="inline-flex items-center justify-center rounded-none border border-line px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink hover:bg-paper"
+          >
+            Przejdź do FAQ
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
