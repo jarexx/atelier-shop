@@ -241,14 +241,19 @@ const framingTips = [
         <div class="flex flex-wrap gap-4">
           <a
             href="/kolekcja"
-            class="inline-flex items-center justify-center rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
+            class="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
           >
-            Zobacz kolekcję →
+            Zobacz kolekcję
+            <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </a>
           <a
             href="/faq"
-            class="inline-flex items-center justify-center rounded-none border border-line px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink hover:bg-paper"
+            class="btn-draw-border inline-flex items-center justify-center whitespace-nowrap rounded-none border border-line px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--charcoal-muted)] transition-colors duration-300 hover:bg-paper hover:text-[var(--charcoal-black)]"
           >
+            <span aria-hidden="true" class="draw-edge draw-edge-top"></span>
+            <span aria-hidden="true" class="draw-edge draw-edge-right"></span>
+            <span aria-hidden="true" class="draw-edge draw-edge-bottom"></span>
+            <span aria-hidden="true" class="draw-edge draw-edge-left"></span>
             Przejdź do FAQ
           </a>
         </div>

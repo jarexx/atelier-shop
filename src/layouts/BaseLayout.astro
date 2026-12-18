@@ -238,6 +238,150 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
     });
   }
 
+  // Setup sequential cascading reveal for card grids (viewport-aware batch per row, stately gallery pacing)
+  function initSequentialCards() {
+    const grids = document.querySelectorAll("[data-sequential-cards]");
+
+    grids.forEach((grid) => {
+      const htmlGrid = grid as HTMLElement;
+      if (htmlGrid.dataset.seqInitialized === "true") return;
+      htmlGrid.dataset.seqInitialized = "true";
+
+      const cards = Array.from(htmlGrid.querySelectorAll("[data-seq-card]")) as HTMLElement[];
+      if (!cards.length) return;
+
+      const cardData = new Map<
+        Element,
+        {
+          headerTargets: Element[];
+          descLines: Element[];
+          foot: Element | null;
+        }
+      >();
+
+      cards.forEach((card) => {
+        const badge = card.querySelector("[data-seq-badge]");
+        const title = card.querySelector("[data-seq-title]");
+        const meta = card.querySelector("[data-seq-meta]");
+        const desc = card.querySelector("[data-seq-desc]") as HTMLElement | null;
+        const foot = card.querySelector("[data-seq-foot]");
+
+        const headerTargets = [badge, title, meta].filter((el): el is Element => Boolean(el));
+        let descLines: Element[] = [];
+
+        if (desc) {
+          const splitDesc = new SplitText(desc, {
+            type: "lines",
+            linesClass: "line-inner block origin-top-left",
+          });
+          descLines = splitDesc.lines;
+        }
+
+        // Stan początkowy przed wejściem rzędu do viewportu
+        gsap.set(card, { y: 40, autoAlpha: 0 });
+        if (headerTargets.length) {
+          gsap.set(headerTargets, {
+            y: 18,
+            rotation: 2.5,
+            autoAlpha: 0,
+            transformOrigin: "0% 0%",
+          });
+        }
+        if (descLines.length) {
+          gsap.set(descLines, {
+            y: 20,
+            rotation: 3.5,
+            autoAlpha: 0,
+            transformOrigin: "0% 0%",
+          });
+        }
+        if (foot) {
+          gsap.set(foot, { y: 12, autoAlpha: 0 });
+        }
+
+        cardData.set(card, { headerTargets, descLines, foot });
+      });
+
+      // ScrollTrigger.batch animuje wyłącznie boxy, które faktycznie weszły w viewport (rząd po rzędzie)
+      ScrollTrigger.batch(cards, {
+        start: "top 86%",
+        once: true,
+        onEnter: (batch) => {
+          const tl = gsap.timeline();
+
+          batch.forEach((card, idx) => {
+            const parts = cardData.get(card);
+            if (!parts) return;
+
+            const cardStart = idx * 0.65;
+
+            // 1. Dostojne wejście boxa
+            tl.to(
+              card,
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 1.05,
+                ease: "power3.out",
+                clearProps: "transform",
+              },
+              cardStart
+            );
+
+            // 2. Nagłówek i etykieta
+            if (parts.headerTargets.length) {
+              tl.to(
+                parts.headerTargets,
+                {
+                  y: 0,
+                  rotation: 0,
+                  autoAlpha: 1,
+                  duration: 0.95,
+                  stagger: 0.12,
+                  ease: "back.out(0.85)",
+                  clearProps: "transform",
+                },
+                cardStart + 0.35
+              );
+            }
+
+            // 3. Opis linia po linii (SplitText)
+            if (parts.descLines.length) {
+              tl.to(
+                parts.descLines,
+                {
+                  y: 0,
+                  rotation: 0,
+                  autoAlpha: 1,
+                  duration: 1.15,
+                  stagger: 0.13,
+                  ease: "back.out(0.85)",
+                  clearProps: "transform",
+                },
+                cardStart + 0.6
+              );
+            }
+
+            // 4. Stopka karty (jeśli istnieje)
+            if (parts.foot) {
+              tl.to(
+                parts.foot,
+                {
+                  y: 0,
+                  autoAlpha: 1,
+                  duration: 0.75,
+                  ease: "power2.out",
+                  clearProps: "transform",
+                },
+                cardStart + 1.05
+              );
+            }
+          });
+        },
+      });
+    });
+  }
+
   // Execute after fonts are ready so SplitText calculates accurate line breaks
   const initPageAnimations = async () => {
     if (document.fonts) {
@@ -246,6 +390,7 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
     initSmoother();
     initTextReveals();
     initStaggerGrids();
+    initSequentialCards();
     ScrollTrigger.refresh();
   };
 

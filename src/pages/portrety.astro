@@ -89,16 +89,21 @@ const formats = [
           <div class="flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center">
             <a
               href="#zapytanie"
-              class="inline-flex items-center gap-3 rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
+              class="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
             >
-              Wyślij zapytanie o portret →
+              Wyślij zapytanie o portret
+              <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
             <a
               href="/faq"
-              class="link-credo text-[11px] uppercase tracking-[0.2em] text-[var(--dim-grey)] transition-colors hover:text-ink"
+              class="btn-draw-border group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-none border border-line px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--charcoal-muted)] transition-colors duration-300 hover:bg-paper hover:text-[var(--charcoal-black)]"
             >
+              <span aria-hidden="true" class="draw-edge draw-edge-top"></span>
+              <span aria-hidden="true" class="draw-edge draw-edge-right"></span>
+              <span aria-hidden="true" class="draw-edge draw-edge-bottom"></span>
+              <span aria-hidden="true" class="draw-edge draw-edge-left"></span>
               Pytania i odpowiedzi (FAQ)
-              <span aria-hidden="true" class="link-arrow">→</span>
+              <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
           </div>
         </div>
@@ -135,10 +140,11 @@ const formats = [
           </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-3" data-stagger-grid>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3" data-sequential-cards>
           {
             formats.map((f, idx) => (
               <div
+                data-seq-card
                 class:list={[
                   "flex flex-col justify-between space-y-6 rounded-none border p-8",
                   idx === 1
@@ -147,11 +153,11 @@ const formats = [
                 ]}
               >
                 <div class="space-y-3">
-                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
+                  <span data-seq-badge class="inline-block font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
                     {f.badge}
                   </span>
-                  <h3 class="font-serif text-3xl leading-snug text-ink">{f.title}</h3>
-                  <p class="select-none text-sm" data-no-reveal>
+                  <h3 data-seq-title class="font-serif text-3xl leading-snug text-ink">{f.title}</h3>
+                  <p data-seq-meta class="select-none text-sm" data-no-reveal>
                     <span class="text-[var(--dim-grey)]">Format:</span>{" "}
                     <span
                       data-dim-toggle
@@ -171,9 +177,9 @@ const formats = [
                       </span>
                     </span>
                   </p>
-                  <p class="pt-1 text-sm leading-relaxed text-[var(--dim-grey)]">{f.desc}</p>
+                  <p data-seq-desc data-no-reveal class="pt-1 text-sm leading-relaxed text-[var(--dim-grey)]">{f.desc}</p>
                 </div>
-                <p class="border-t border-line pt-4 text-[11px] uppercase tracking-[0.2em] text-[var(--dim-grey)]" data-no-reveal>
+                <p data-seq-foot class="border-t border-line pt-4 text-[11px] uppercase tracking-[0.2em] text-[var(--dim-grey)]" data-no-reveal>
                   Clairefontaine PaintON / Canson · 250–300 g/m²
                 </p>
               </div>
@@ -205,18 +211,18 @@ const formats = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-8 border-t border-line pt-12 md:grid-cols-2" data-stagger-grid>
+      <div class="grid grid-cols-1 gap-8 border-t border-line pt-12 md:grid-cols-2" data-sequential-cards>
         {
           steps.map((step) => (
-            <div class="space-y-4 border border-line bg-base p-8">
-              <div class="flex items-center justify-between border-b border-line pb-4">
+            <div data-seq-card class="space-y-4 border border-line bg-base p-8">
+              <div data-seq-badge class="flex items-center justify-between border-b border-line pb-4">
                 <span class="font-mono text-xs uppercase tracking-[0.28em] text-accent">{step.n}</span>
                 <span class="text-[10px] uppercase tracking-[0.25em] text-[var(--dim-grey)]">
                   Etap {Number(step.n)} z 4
                 </span>
               </div>
-              <h3 class="font-serif text-2xl leading-snug text-ink">{step.title}</h3>
-              <p class="text-sm leading-relaxed text-[var(--dim-grey)]">{step.desc}</p>
+              <h3 data-seq-title class="font-serif text-2xl leading-snug text-ink">{step.title}</h3>
+              <p data-seq-desc data-no-reveal class="text-sm leading-relaxed text-[var(--dim-grey)]">{step.desc}</p>
             </div>
           ))
         }
@@ -303,7 +309,7 @@ const formats = [
               href="/faq"
               class="link-credo text-xs uppercase tracking-[0.2em] text-ink transition-colors hover:text-accent"
             >
-              Sprawdź, jak przygotować zdjęcie do portretu (FAQ)
+              Jak przygotować zdjęcie (FAQ)
               <span aria-hidden="true" class="link-arrow">→</span>
             </a>
           </div>
@@ -402,9 +408,10 @@ const formats = [
             <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="submit"
-                class="inline-flex items-center justify-center gap-3 rounded-none bg-ink px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent cursor-pointer"
+                class="group inline-flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent cursor-pointer"
               >
-                Przygotuj wiadomość e-mail →
+                Wyślij zapytanie
+                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </button>
               <p class="text-[11px] text-[var(--dim-grey)]" data-no-reveal>
                 Zdjęcia załączysz bezpośrednio w wiadomości.

@@ -256,3 +256,85 @@
 .link-credo:hover .link-arrow {
   transform: translateX(0.25rem);
 }
+
+[data-seq-desc],
+[data-seq-desc] .line-inner {
+  overflow: visible !important;
+}
+
+/* Rysowany obrys przycisku na hover (2 linie ze stałą prędkością startujące z lewego górnego narożnika) */
+.btn-draw-border {
+  position: relative;
+}
+
+.btn-draw-border .draw-edge {
+  position: absolute;
+  background-color: var(--draw-edge-color, var(--ink));
+  pointer-events: none;
+}
+
+/* Linia 1: góra (lewo -> prawo, 245ms) -> prawo (góra -> dół, 55ms) = 300ms */
+.btn-draw-border .draw-edge-top {
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 1px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 245ms linear 55ms;
+}
+
+.btn-draw-border .draw-edge-right {
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  width: 1px;
+  transform-origin: center top;
+  transform: scaleY(0);
+  transition: transform 55ms linear 0ms;
+}
+
+/* Linia 2: lewo (góra -> dół, 55ms) -> dół (lewo -> prawo, 245ms) = 300ms */
+.btn-draw-border .draw-edge-left {
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: 1px;
+  transform-origin: center top;
+  transform: scaleY(0);
+  transition: transform 55ms linear 245ms;
+}
+
+.btn-draw-border .draw-edge-bottom {
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  height: 1px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 245ms linear 0ms;
+}
+
+.btn-draw-border:hover .draw-edge-top,
+.btn-draw-border:focus-visible .draw-edge-top {
+  transform: scaleX(1);
+  transition-delay: 0ms;
+}
+
+.btn-draw-border:hover .draw-edge-right,
+.btn-draw-border:focus-visible .draw-edge-right {
+  transform: scaleY(1);
+  transition-delay: 245ms;
+}
+
+.btn-draw-border:hover .draw-edge-left,
+.btn-draw-border:focus-visible .draw-edge-left {
+  transform: scaleY(1);
+  transition-delay: 0ms;
+}
+
+.btn-draw-border:hover .draw-edge-bottom,
+.btn-draw-border:focus-visible .draw-edge-bottom {
+  transform: scaleX(1);
+  transition-delay: 55ms;
+}

@@ -22,14 +22,18 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       <div class="flex flex-col justify-center gap-3 pt-4 sm:flex-row">
         <a
           href="/kolekcja"
-          class="inline-flex items-center justify-center rounded-none bg-ink px-6 py-3.5 text-xs uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
+          class="inline-flex items-center justify-center whitespace-nowrap rounded-none bg-ink px-6 py-3.5 text-xs uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
         >
           Wróć do kolekcji
         </a>
         <a
           href="/"
-          class="inline-flex items-center justify-center rounded-none border border-line px-6 py-3.5 text-xs uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink hover:bg-paper"
+          class="btn-draw-border inline-flex items-center justify-center whitespace-nowrap rounded-none border border-line px-6 py-3.5 text-xs uppercase tracking-[0.2em] text-[var(--charcoal-muted)] transition-colors duration-300 hover:bg-paper hover:text-[var(--charcoal-black)]"
         >
+          <span aria-hidden="true" class="draw-edge draw-edge-top"></span>
+          <span aria-hidden="true" class="draw-edge draw-edge-right"></span>
+          <span aria-hidden="true" class="draw-edge draw-edge-bottom"></span>
+          <span aria-hidden="true" class="draw-edge draw-edge-left"></span>
           Strona główna
         </a>
       </div>

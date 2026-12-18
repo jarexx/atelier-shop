@@ -42,12 +42,20 @@ const { materials: allMaterials } = getProductFilters(products);
 
             <!-- Filtr: Kolekcje -->
             <div class="flex flex-wrap items-center gap-2" data-filter-group="collection" role="group" aria-label="Filtruj według kolekcji">
-              <button class="catalog-chip is-active rounded-none" type="button" data-filter-value="all" aria-pressed="true">
+              <button class="catalog-chip btn-draw-border is-active rounded-none" type="button" data-filter-value="all" aria-pressed="true">
+                <span aria-hidden="true" class="draw-edge draw-edge-top"></span>
+                <span aria-hidden="true" class="draw-edge draw-edge-right"></span>
+                <span aria-hidden="true" class="draw-edge draw-edge-bottom"></span>
+                <span aria-hidden="true" class="draw-edge draw-edge-left"></span>
                 Wszystkie kolekcje
               </button>
               {
                 allCollections.map((collection) => (
-                  <button class="catalog-chip rounded-none" type="button" data-filter-value={collection} aria-pressed="false">
+                  <button class="catalog-chip btn-draw-border rounded-none" type="button" data-filter-value={collection} aria-pressed="false">
+                    <span aria-hidden="true" class="draw-edge draw-edge-top"></span>
+                    <span aria-hidden="true" class="draw-edge draw-edge-right"></span>
+                    <span aria-hidden="true" class="draw-edge draw-edge-bottom"></span>
+                    <span aria-hidden="true" class="draw-edge draw-edge-left"></span>
                     {collection}
                   </button>
                 ))
@@ -56,12 +64,20 @@ const { materials: allMaterials } = getProductFilters(products);
 
             <!-- Filtr: Media -->
             <div class="flex flex-wrap items-center gap-2" data-filter-group="material" role="group" aria-label="Filtruj według medium">
-              <button class="catalog-chip is-active rounded-none" type="button" data-filter-value="all" aria-pressed="true">
+              <button class="catalog-chip btn-draw-border is-active rounded-none" type="button" data-filter-value="all" aria-pressed="true">
+                <span aria-hidden="true" class="draw-edge draw-edge-top"></span>
+                <span aria-hidden="true" class="draw-edge draw-edge-right"></span>
+                <span aria-hidden="true" class="draw-edge draw-edge-bottom"></span>
+                <span aria-hidden="true" class="draw-edge draw-edge-left"></span>
                 Wszystkie media
               </button>
               {
                 allMaterials.map((material) => (
-                  <button class="catalog-chip rounded-none" type="button" data-filter-value={material} aria-pressed="false">
+                  <button class="catalog-chip btn-draw-border rounded-none" type="button" data-filter-value={material} aria-pressed="false">
+                    <span aria-hidden="true" class="draw-edge draw-edge-top"></span>
+                    <span aria-hidden="true" class="draw-edge draw-edge-right"></span>
+                    <span aria-hidden="true" class="draw-edge draw-edge-bottom"></span>
+                    <span aria-hidden="true" class="draw-edge draw-edge-left"></span>
                     {material}
                   </button>
                 ))
@@ -132,14 +148,19 @@ const { materials: allMaterials } = getProductFilters(products);
           <div class="flex flex-col gap-4 sm:flex-row md:col-span-5 md:justify-end">
             <a
               href="/portrety"
-              class="inline-flex items-center justify-center gap-3 rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
+              class="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-none bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
             >
-              Poznaj proces zamówienia →
+              Poznaj proces zamówienia
+              <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
             <a
               href="/standard-muzealny"
-              class="inline-flex items-center justify-center gap-3 rounded-none border border-line px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink hover:bg-paper"
+              class="btn-draw-border inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-none border border-line px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--charcoal-muted)] transition-colors duration-300 hover:bg-paper hover:text-[var(--charcoal-black)]"
             >
+              <span aria-hidden="true" class="draw-edge draw-edge-top"></span>
+              <span aria-hidden="true" class="draw-edge draw-edge-right"></span>
+              <span aria-hidden="true" class="draw-edge draw-edge-bottom"></span>
+              <span aria-hidden="true" class="draw-edge draw-edge-left"></span>
               Standard Muzealny
             </a>
           </div>
@@ -154,25 +175,35 @@ const { materials: allMaterials } = getProductFilters(products);
         font-size: 0.75rem;
         font-weight: 500;
         line-height: 1rem;
-        color: var(--color-ink);
+        color: var(--charcoal-muted);
         border: 1px solid var(--color-line);
         background-color: transparent;
         cursor: pointer;
         transition:
-          background-color 180ms ease,
-          color 180ms ease,
-          border-color 180ms ease;
+          background-color 300ms ease,
+          color 300ms ease;
       }
 
       .catalog-chip:hover {
         background-color: var(--color-paper);
-        border-color: var(--color-ink);
+        color: var(--charcoal-black);
+        border-color: var(--color-line);
       }
 
       .catalog-chip.is-active {
         background-color: var(--color-ink);
         color: var(--color-base);
         border-color: var(--color-ink);
+      }
+
+      .catalog-chip.is-active:hover {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--color-base);
+      }
+
+      .catalog-chip.is-active .draw-edge {
+        display: none;
       }
     </style>
 
