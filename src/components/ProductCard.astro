@@ -2,17 +2,23 @@
 import { Image } from "astro:assets";
 import { formatArtworkAlt, formatPrice, isPrivateCollection } from "@/data/products.js";
 
-const { product, eager = false } = Astro.props;
+const { product, eager = false, bento = false } = Astro.props;
 const isPrivate = isPrivateCollection(product);
 ---
 
-<a href={`/products/${product.slug}`} class="group block space-y-4" data-product-card>
-  <div class="aspect-[4/5] overflow-hidden rounded-none border border-line bg-paper">
+<a href={`/products/${product.slug}`} class="group flex h-full flex-col space-y-4" data-product-card>
+  <div
+    data-card-frame
+    class:list={[
+      "product-card-frame overflow-hidden rounded-none border border-line bg-paper",
+      bento ? "aspect-[4/3] md:aspect-[16/10] lg:aspect-[5/3]" : "aspect-[4/5]",
+    ]}
+  >
     <Image
       src={product.images[0]}
       alt={formatArtworkAlt(product)}
-      width={1024}
-      height={1280}
+      width={bento ? 1440 : 1024}
+      height={bento ? 864 : 1280}
       loading={eager ? "eager" : "lazy"}
       decoding={eager ? "sync" : "async"}
       format="webp"

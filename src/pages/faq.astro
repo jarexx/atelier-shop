@@ -69,10 +69,10 @@ const faqJsonLd = {
     </section>
 
     <section class="mx-auto max-w-screen-xl px-6 pb-24">
-      <div class="divide-y divide-line border-y border-line">
+      <div class="divide-y divide-line border-y border-line" data-faq-accordion>
         {
           faqItems.map((item, idx) => (
-            <details class="faq-item group py-6 md:py-8" open={idx === 0}>
+            <details class="faq-item group py-6 md:py-8" open={idx === 0} data-faq-item>
               <summary class="flex cursor-pointer list-none items-start justify-between gap-6 text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-ink">
                 <span class="flex items-baseline gap-4">
                   <span class="font-mono text-[11px] text-accent tabular-nums">
@@ -84,15 +84,22 @@ const faqJsonLd = {
                 </span>
                 <span
                   aria-hidden="true"
-                  class="mt-1 shrink-0 font-mono text-xl leading-none text-[var(--dim-grey)] transition-transform duration-300 group-open:rotate-45 group-open:text-accent"
+                  data-faq-plus
+                  class="mt-1 inline-block shrink-0 origin-center font-mono text-xl leading-none text-[var(--dim-grey)] will-change-transform"
                 >
                   +
                 </span>
               </summary>
-              <div class="pl-8 pr-6 pt-5 md:pl-10">
-                <p class="max-w-[68ch] text-sm leading-relaxed text-[var(--dim-grey)]" data-no-reveal>
-                  {item.a}
-                </p>
+              <div class="faq-panel overflow-hidden" data-faq-panel>
+                <div class="pl-8 pr-6 pt-5 pb-1 md:pl-10">
+                  <p
+                    class="max-w-[68ch] text-sm leading-relaxed text-[var(--dim-grey)]"
+                    data-faq-answer
+                    data-no-reveal
+                  >
+                    {item.a}
+                  </p>
+                </div>
               </div>
             </details>
           ))
@@ -134,7 +141,215 @@ const faqJsonLd = {
       .faq-item summary::-webkit-details-marker {
         display: none;
       }
+
+      [data-faq-answer] :global(.faq-line) {
+        display: block;
+        will-change: transform, opacity;
+      }
     </style>
+
+    <script>
+      import { gsap } from "gsap";
+      import { SplitText } from "gsap/SplitText";
+
+      gsap.registerPlugin(SplitText);
+
+      async function initFaqAccordion() {
+        if (document.fonts) {
+          await document.fonts.ready;
+        }
+
+        const root = document.querySelector("[data-faq-accordion]") as HTMLElement | null;
+        if (!root || root.dataset.faqReady === "true") return;
+        root.dataset.faqReady = "true";
+
+        const items = Array.from(root.querySelectorAll("[data-faq-item]")) as HTMLDetailsElement[];
+        const activeTimelines = new WeakMap<HTMLDetailsElement, gsap.core.Timeline>();
+        const splitMap = new WeakMap<HTMLDetailsElement, SplitText>();
+
+        const getLines = (item: HTMLDetailsElement) => {
+          const answer = item.querySelector("[data-faq-answer]") as HTMLElement | null;
+          if (!answer) return [];
+          let split = splitMap.get(item);
+          if (!split) {
+            split = new SplitText(answer, {
+              type: "lines",
+              linesClass: "faq-line origin-top-left",
+            });
+            splitMap.set(item, split);
+          }
+          return split.lines;
+        };
+
+        // Stan początkowy (otwarty tylko pierwszy punkt)
+        items.forEach((item) => {
+          const panel = item.querySelector("[data-faq-panel]") as HTMLElement | null;
+          const plus = item.querySelector("[data-faq-plus]") as HTMLElement | null;
+          if (!panel || !plus) return;
+
+          if (item.open) {
+            gsap.set(panel, { height: "auto" });
+            gsap.set(plus, { rotation: 45, color: "var(--sanguine)" });
+          } else {
+            gsap.set(panel, { height: 0 });
+            gsap.set(plus, { rotation: 0, color: "var(--dim-grey)" });
+          }
+        });
+
+        const closeItem = (item: HTMLDetailsElement) => {
+          const panel = item.querySelector("[data-faq-panel]") as HTMLElement | null;
+          const plus = item.querySelector("[data-faq-plus]") as HTMLElement | null;
+          if (!panel || !plus || !item.open) return;
+
+          activeTimelines.get(item)?.kill();
+
+          const currentHeight = panel.offsetHeight;
+          const lines = getLines(item);
+
+          const tl = gsap.timeline({
+            onComplete: () => {
+              item.open = false;
+              gsap.set(panel, { height: 0 });
+            },
+          });
+
+          if (lines.length) {
+            tl.to(
+              lines,
+              {
+                y: -6,
+                opacity: 0,
+                duration: 0.28,
+                stagger: 0.02,
+                ease: "power2.inOut",
+              },
+              0
+            );
+          }
+
+          tl.fromTo(
+            panel,
+            { height: currentHeight },
+            {
+              height: 0,
+              duration: 0.82,
+              ease: "power2.inOut",
+            },
+            0.04
+          );
+
+          tl.to(
+            plus,
+            {
+              rotation: 0,
+              color: "var(--dim-grey)",
+              duration: 0.9,
+              ease: "elastic.out(1, 0.48)",
+            },
+            0
+          );
+
+          activeTimelines.set(item, tl);
+        };
+
+        const openItem = (item: HTMLDetailsElement) => {
+          const panel = item.querySelector("[data-faq-panel]") as HTMLElement | null;
+          const plus = item.querySelector("[data-faq-plus]") as HTMLElement | null;
+          if (!panel || !plus) return;
+
+          // Akordeon ekskluzywny: zamknij pozostałe otwarte punkty
+          items.forEach((other) => {
+            if (other !== item && other.open) {
+              closeItem(other);
+            }
+          });
+
+          activeTimelines.get(item)?.kill();
+
+          item.open = true;
+          gsap.set(panel, { height: "auto" });
+          const targetHeight = panel.offsetHeight;
+          const lines = getLines(item);
+
+          gsap.set(panel, { height: 0 });
+          if (lines.length) {
+            gsap.set(lines, { y: 16, rotation: 1.8, opacity: 0 });
+          }
+
+          const tl = gsap.timeline({
+            onComplete: () => {
+              gsap.set(panel, { height: "auto" });
+              if (lines.length) gsap.set(lines, { clearProps: "transform" });
+            },
+          });
+
+          // Miękki start bez szarpnięcia (power2.inOut) + subtelne, sprężyste osadzenie jak w easing back
+          tl.to(
+            panel,
+            {
+              height: targetHeight + 7,
+              duration: 0.64,
+              ease: "power2.inOut",
+            },
+            0
+          ).to(panel, {
+            height: targetHeight,
+            duration: 0.34,
+            ease: "power2.out",
+          });
+
+          if (lines.length) {
+            tl.to(
+              lines,
+              {
+                y: 0,
+                rotation: 0,
+                opacity: 1,
+                duration: 0.82,
+                stagger: 0.065,
+                ease: "back.out(1.25)",
+              },
+              0.2
+            );
+          }
+
+          tl.to(
+            plus,
+            {
+              rotation: 45,
+              color: "var(--sanguine)",
+              duration: 1.0,
+              ease: "elastic.out(1, 0.45)",
+            },
+            0
+          );
+
+          activeTimelines.set(item, tl);
+        };
+
+        items.forEach((item) => {
+          const summary = item.querySelector("summary");
+          if (!summary) return;
+
+          summary.addEventListener("click", (event) => {
+            event.preventDefault();
+            if (item.open) {
+              closeItem(item);
+            } else {
+              openItem(item);
+            }
+          });
+        });
+      }
+
+      if (document.readyState === "complete") {
+        initFaqAccordion();
+      } else {
+        window.addEventListener("load", initFaqAccordion, { once: true });
+      }
+
+      document.addEventListener("astro:page-load", initFaqAccordion);
+    </script>
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
   </main>

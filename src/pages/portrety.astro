@@ -1,22 +1,215 @@
 ---
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { formatArtworkAlt, getProducts, isPrivateCollection } from "@/data/products.js";
+import { formatArtworkAlt, getProducts } from "@/data/products.js";
 import heroPortraitImg from "@/assets/images/portraits/para2_1.avif";
+import maszaImg from "@/assets/images/portraits/masza-hatched.webp";
+import bridgetImg from "@/assets/images/portraits/bridget.webp";
+import dashaImg from "@/assets/images/portraits/dasha.webp";
+import annaHatchedImg from "@/assets/images/portraits/anna-hatched.webp";
+import babciaSepiaImg from "@/assets/images/portraits/babcia-sepia.webp";
+import martynaSepiaImg from "@/assets/images/portraits/martyna-sepia.webp";
+import rudowlosaSepiaImg from "@/assets/images/portraits/rudowlosa-sepia.webp";
+import transparentDressImg from "@/assets/images/portraits/transparent-dress-sepia.webp";
 
 const allProducts = await getProducts();
-const featuredPortraitSlugs = [
-  "babcia-karczew",
-  "dla_grzegorza",
-  "woman-in-glasses",
-  "elderly-woman-with-beads",
-  "smiling-elderly-man",
-  "couple-with-toddler",
-];
+const productBySlug = (slug: string) => allProducts.find((p) => p.slug === slug);
 
-const portraitGallery = featuredPortraitSlugs
-  .map((slug) => allProducts.find((p) => p.slug === slug))
-  .filter((p): p is NonNullable<typeof p> => p !== undefined && isPrivateCollection(p));
+interface TechniqueExample {
+  title: string;
+  subtitle: string;
+  image: ImageMetadata;
+  alt: string;
+  href?: string;
+}
+
+interface TechniqueSection {
+  id: string;
+  number: string;
+  heading: string;
+  formValue: string;
+  description: string;
+  substrate: string;
+  bestFor: string;
+  lead: TechniqueExample;
+  gallery: TechniqueExample[];
+}
+
+const grzegorz = productBySlug("dla_grzegorza");
+const beads = productBySlug("elderly-woman-with-beads");
+const elderlyMan = productBySlug("smiling-elderly-man");
+const womanInGlasses = productBySlug("woman-in-glasses");
+const smilingBrunette = productBySlug("smiling-brunette");
+const babciaKarczew = productBySlug("babcia-karczew");
+const abigail = productBySlug("abigail-harrington");
+
+const techniques: TechniqueSection[] = [
+  {
+    id: "wegiel",
+    number: "01",
+    heading: "Węgiel drzewny",
+    formValue: "Węgiel drzewny i grafit",
+    description:
+      "Portrety węglem mają najwyższą ekspresję i aksamitną głębię czerni. Wykonywane na kremowym lub tonowanym papierze z subtelnymi rozjaśnieniami bielą budują dramatyczny światłocień i wyjątkową obecność dzieła we wnętrzu.",
+    substrate: "Papier kremowy lub tonowany (250–300 g/m²) + rozjaśnienia bielą",
+    bestFor: "Mocny kontrast, ekspresyjny światłocień, formaty A3 i A2",
+    lead: grzegorz
+      ? {
+          title: "Portret kobiety",
+          subtitle: "Węgiel na papierze tonowanym",
+          image: grzegorz.images[0],
+          alt: formatArtworkAlt(grzegorz),
+          href: `/products/${grzegorz.slug}`,
+        }
+      : {
+          title: "Portret węglem",
+          subtitle: "Węgiel na papierze tonowanym",
+          image: heroPortraitImg,
+          alt: "Portret wykonany węglem na papierze tonowanym",
+        },
+    gallery: [
+      ...(beads
+        ? [
+            {
+              title: "Portret starszej pani z koralami",
+              subtitle: "Węgiel na kremowym papierze",
+              image: beads.images[0],
+              alt: formatArtworkAlt(beads),
+              href: `/products/${beads.slug}`,
+            },
+          ]
+        : []),
+      ...(elderlyMan
+        ? [
+            {
+              title: "Uśmiechnięty senior",
+              subtitle: "Węgiel na papierze tonowanym",
+              image: elderlyMan.images[0],
+              alt: formatArtworkAlt(elderlyMan),
+              href: `/products/${elderlyMan.slug}`,
+            },
+          ]
+        : []),
+      ...(womanInGlasses
+        ? [
+            {
+              title: "Portret kobiety w okularach",
+              subtitle: "Węgiel drzewny",
+              image: womanInGlasses.images[0],
+              alt: formatArtworkAlt(womanInGlasses),
+              href: `/products/${womanInGlasses.slug}`,
+            },
+          ]
+        : []),
+      ...(smilingBrunette
+        ? [
+            {
+              title: "Uśmiechnięta brunetka",
+              subtitle: "Węgiel na papierze tonowanym",
+              image: smilingBrunette.images[0],
+              alt: formatArtworkAlt(smilingBrunette),
+              href: `/products/${smilingBrunette.slug}`,
+            },
+          ]
+        : []),
+    ],
+  },
+  {
+    id: "olowek",
+    number: "02",
+    heading: "Ołówek — grafit studyjny",
+    formValue: "Ołówek (grafit studyjny)",
+    description:
+      "Królowa precyzji i subtelnych przejść tonalnych. Jako najbardziej szczegółowa technika świetnie sprawdza się przy portretach kilku osób, całych sylwetkach oraz mniejszych formatach (od A4) — od klasycznego realizmu po ekspresyjny styl kreskowy.",
+    substrate: "Bezkwasowy papier bawełniany Clairefontaine / Canson",
+    bestFor: "Maksymalny detal, kadry wieloosobowe, formaty od A4 wzwyż",
+    lead: {
+      title: "Studium kreskowe",
+      subtitle: "Ołówek · technika kreskowa",
+      image: maszaImg,
+      alt: "Portret kobiety z kręconymi włosami wykonany ołówkiem w stylu kreskowym — Jarek Sikorski Art",
+    },
+    gallery: [
+      {
+        title: "Klasyczny portret studyjny",
+        subtitle: "Ołówek grafitowy",
+        image: bridgetImg,
+        alt: "Klasyczny portret modelki wykonany ołówkiem grafitowym — Jarek Sikorski Art",
+      },
+      {
+        title: "Portret brunetki",
+        subtitle: "Ołówek na papierze",
+        image: dashaImg,
+        alt: "Rysunek ciemnowłosej dziewczyny wykonany ołówkiem — Jarek Sikorski Art",
+      },
+      {
+        title: "Szkic kreskowy",
+        subtitle: "Ołówek · styl kreskowy",
+        image: annaHatchedImg,
+        alt: "Szkic blondynki wykonany ołówkiem w technice kreskowanej — Jarek Sikorski Art",
+      },
+      ...(babciaKarczew
+        ? [
+            {
+              title: "Portret babci",
+              subtitle: "Grafit studyjny · kolekcja prywatna",
+              image: babciaKarczew.images[0],
+              alt: formatArtworkAlt(babciaKarczew),
+              href: `/products/${babciaKarczew.slug}`,
+            },
+          ]
+        : []),
+    ],
+  },
+  {
+    id: "sepia",
+    number: "03",
+    heading: "Sepia i sangwina",
+    formValue: "Sepia i sangwina na papierze tonowanym",
+    description:
+      "Szlachetne, ciepłe tony dawnych mistrzów, które wnoszą przytulność do wnętrza. Mineralna sepia, sangwina i cieliste odcienie na szarym lub kremowym papierze — uzupełnione akcentami czerni i bieli — nadają portretowi miękki, ponadczasowy wymiar.",
+    substrate: "Papier tonowany szary lub kremowy + akcenty bieli i czerni",
+    bestFor: "Ciepłe, intymne portrety rodzinne i klasyczne wnętrza",
+    lead: {
+      title: "Portret babci",
+      subtitle: "Sepia i kredka na papierze tonowanym",
+      image: babciaSepiaImg,
+      alt: "Portret babci wykonany sepią i kredkami na papierze tonowanym — Jarek Sikorski Art",
+    },
+    gallery: [
+      {
+        title: "Portret brunetki",
+        subtitle: "Sepia i sangwina na papierze tonowanym",
+        image: martynaSepiaImg,
+        alt: "Portret brunetki wykonany w sepii i sangwinie na papierze tonowanym — Jarek Sikorski Art",
+      },
+      {
+        title: "Studium w ciepłych tonach",
+        subtitle: "Sepia na kremowym papierze",
+        image: rudowlosaSepiaImg,
+        alt: "Portret rudowłosej kobiety wykonany sepią na kremowym papierze — Jarek Sikorski Art",
+      },
+      {
+        title: "Subtelne studium sepią",
+        subtitle: "Sepia na papierze",
+        image: transparentDressImg,
+        alt: "Rysunek dziewczyny w subtelnej sukience wykonany sepią — Jarek Sikorski Art",
+      },
+      ...(abigail
+        ? [
+            {
+              title: "Abigail",
+              subtitle: "Sepia · kolekcja prywatna",
+              image: abigail.images[0],
+              alt: formatArtworkAlt(abigail),
+              href: `/products/${abigail.slug}`,
+            },
+          ]
+        : []),
+    ],
+  },
+];
 
 const steps = [
   {
@@ -229,56 +422,218 @@ const formats = [
       </div>
     </section>
 
-    <!-- Galeria realizacji -->
-    <section class="bg-charcoal-texture py-24 text-[var(--old-lace)] md:py-32">
+    <!-- Techniki rysowania i realizacje (układ z minigalerią — bez przewijania do góry) -->
+    <section id="techniki" class="bg-charcoal-texture py-28 text-[var(--old-lace)] md:py-36">
       <div class="relative z-10 mx-auto max-w-screen-xl px-6">
-        <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div class="space-y-4">
+        <div class="mb-20 flex flex-col justify-between gap-8 border-b border-[rgba(244,240,234,0.14)] pb-14 md:mb-24 md:flex-row md:items-end">
+          <div class="max-w-2xl space-y-4">
             <p class="text-[11px] uppercase tracking-[0.3em] text-[var(--dim-grey-light)]">
-              WYBRANE REALIZACJE
+              TECHNIKI RYSOWANIA I REALIZACJE
             </p>
             <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-[var(--old-lace)]">
-              Portrety w kolekcjach prywatnych
+              Portrety w różnych technikach
             </h2>
+            <p class="text-sm leading-relaxed text-[var(--dim-grey-light)]" data-no-reveal>
+              Rysuję węglem, ołówkiem oraz w sepii i sangwinie — często na kremowym lub szarym papierze z rozjaśnieniami bielą. Kliknij dowolny portret lub miniaturę, aby obejrzeć detale z bliska.
+            </p>
           </div>
           <a
             href="/kolekcja"
-            class="link-credo text-xs uppercase tracking-[0.2em] text-[var(--dim-grey-light)] transition-colors hover:text-[var(--old-lace)]"
+            class="link-credo shrink-0 text-xs uppercase tracking-[0.2em] text-[var(--dim-grey-light)] transition-colors hover:text-[var(--old-lace)]"
           >
             Zobacz całą kolekcję
             <span aria-hidden="true" class="link-arrow">→</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-stagger-grid>
+        <!-- 3 bloki technik jeden pod drugim: duże zdjęcie + czysty opis + minigaleria z równą dolną krawędzią -->
+        <div class="divide-y divide-[rgba(244,240,234,0.12)]">
           {
-            portraitGallery.map((item) => (
-              <a href={`/products/${item.slug}`} class="group block space-y-4">
-                <div class="aspect-[4/5] overflow-hidden rounded-none border border-[rgba(244,240,234,0.14)] bg-[rgba(244,240,234,0.03)]">
-                  <Image
-                    src={item.images[0]}
-                    alt={formatArtworkAlt(item)}
-                    width={900}
-                    height={1125}
-                    format="webp"
-                    loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div class="flex items-baseline justify-between gap-4">
-                  <h3 class="font-serif text-xl text-[var(--old-lace)] transition-colors group-hover:text-[var(--sanguine)]">
-                    {item.name}
-                  </h3>
-                  <span class="shrink-0 text-[10px] uppercase tracking-[0.2em] text-[var(--dim-grey-light)]">
-                    W kolekcji prywatnej
-                  </span>
-                </div>
-              </a>
-            ))
+            techniques.map((tech, idx) => {
+              const isReversed = idx % 2 === 1;
+              return (
+                <article
+                  class:list={[
+                    "space-y-6",
+                    idx === 0
+                      ? "pb-24 md:pb-32"
+                      : idx === techniques.length - 1
+                        ? "pt-24 md:pt-32"
+                        : "py-24 md:py-32",
+                  ]}
+                  data-technique-group={tech.id}
+                >
+                  <!-- Wiersz główny: dolna krawędź dużego portretu = dolna krawędź minigalerii -->
+                  <div class="grid items-stretch gap-12 lg:grid-cols-12 lg:gap-20">
+                    <!-- Duży portret główny -->
+                    <div class:list={["flex flex-col justify-end lg:col-span-5", isReversed && "lg:order-2"]}>
+                      <button
+                        type="button"
+                        class="group block w-full cursor-zoom-in text-left"
+                        data-lb-group={tech.id}
+                        data-lb-index="0"
+                        data-lb-src={tech.lead.image.src}
+                        data-lb-title={tech.heading}
+                        data-lb-subtitle={tech.lead.subtitle}
+                        data-lb-alt={tech.lead.alt}
+                        data-lb-href={tech.lead.href || ""}
+                        aria-label={`Powiększ przykład techniki ${tech.heading}`}
+                      >
+                        <div class="aspect-[4/5] overflow-hidden rounded-none border border-[rgba(244,240,234,0.16)] bg-[rgba(244,240,234,0.03)] transition-colors duration-300 group-hover:border-[var(--sanguine)]">
+                          <Image
+                            src={tech.lead.image}
+                            alt={tech.lead.alt}
+                            width={900}
+                            height={1125}
+                            format="webp"
+                            loading={idx === 0 ? "eager" : "lazy"}
+                            class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                          />
+                        </div>
+                      </button>
+                    </div>
+
+                    <!-- Tytuł + opis u góry, minigaleria zakotwiczona równo przy dolnej krawędzi -->
+                    <div class:list={["flex flex-col justify-between gap-12 lg:col-span-7", isReversed && "lg:order-1"]}>
+                      <div class="space-y-5 pt-2">
+                        <h3 class="font-serif text-3xl text-[var(--old-lace)] sm:text-4xl lg:text-5xl">
+                          {tech.heading}
+                        </h3>
+                        <p class="max-w-[52ch] text-sm leading-relaxed text-[var(--dim-grey-light)] md:text-base" data-no-reveal>
+                          {tech.description}
+                        </p>
+                      </div>
+
+                      <!-- Minigaleria przykładów -->
+                      <div class="mt-auto grid grid-cols-2 gap-4 sm:grid-cols-4" data-stagger-grid>
+                        {
+                          tech.gallery.map((item, gIdx) => (
+                            <button
+                              type="button"
+                              class="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-none border border-[rgba(244,240,234,0.14)] bg-[rgba(244,240,234,0.03)] transition-colors duration-300 hover:border-[var(--sanguine)]"
+                              data-lb-group={tech.id}
+                              data-lb-index={String(gIdx + 1)}
+                              data-lb-src={item.image.src}
+                              data-lb-title={tech.heading}
+                              data-lb-subtitle={item.subtitle}
+                              data-lb-alt={item.alt}
+                              data-lb-href={item.href || ""}
+                              aria-label={`Powiększ przykład ${gIdx + 2} — ${tech.heading}`}
+                            >
+                              <Image
+                                src={item.image}
+                                alt={item.alt}
+                                width={420}
+                                height={525}
+                                format="webp"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                              />
+                            </button>
+                          ))
+                        }
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Link bezpośrednio pod minigalerią (bez zaburzania linii dolnej zdjęć) -->
+                  <div class="grid lg:grid-cols-12 lg:gap-20">
+                    <div
+                      class:list={[
+                        "flex lg:col-span-7",
+                        isReversed ? "justify-start lg:col-start-1" : "justify-end lg:col-start-6",
+                      ]}
+                    >
+                      <a
+                        href="#zapytanie"
+                        data-choose-technique={tech.formValue}
+                        class="link-credo text-[11px] uppercase tracking-[0.2em] text-[var(--dim-grey-light)] transition-colors hover:text-[var(--old-lace)]"
+                      >
+                        Wybierz tę technikę w formularzu
+                        <span aria-hidden="true" class="link-arrow">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
           }
         </div>
       </div>
     </section>
+
+    <!-- Lightbox grupowy dla przykładów technik (z nawigacją ← / →) -->
+    <dialog
+      id="portrait-preview-dialog"
+      class="portrait-preview-dialog m-auto max-h-[94vh] max-w-[94vw] bg-transparent p-0 text-[var(--old-lace)]"
+      aria-label="Powiększony podgląd portretu"
+    >
+      <div class="flex flex-col items-center gap-4 p-2 sm:p-4">
+        <div class="flex w-full items-center justify-between gap-6">
+          <div class="space-y-0.5">
+            <p class="font-serif text-xl text-[var(--old-lace)]" data-preview-title data-no-reveal></p>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[var(--dim-grey-light)]" data-preview-subtitle data-no-reveal></p>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs tracking-widest text-[var(--dim-grey-light)]" data-preview-counter></span>
+            <button
+              type="button"
+              data-preview-close
+              class="cursor-pointer p-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--old-lace)] transition-colors hover:text-[var(--sanguine)]"
+            >
+              Zamknij ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="relative flex items-center justify-center gap-3 sm:gap-5">
+          <button
+            type="button"
+            data-preview-prev
+            aria-label="Poprzedni portret"
+            class="cursor-pointer border border-white/15 bg-[var(--charcoal-black)]/85 px-3.5 py-3 text-sm text-[var(--old-lace)] transition-colors hover:border-[var(--sanguine)] hover:bg-[var(--sanguine)]"
+          >
+            ←
+          </button>
+
+          <div class="border border-[var(--charcoal-muted)]/20 bg-[var(--paper)] p-3 shadow-2xl sm:p-4">
+            <div class="bg-[#faf8f5] p-4 sm:p-8">
+              <img
+                src=""
+                alt=""
+                data-preview-img
+                class="max-h-[70vh] max-w-[70vw] w-auto h-auto object-contain select-none sm:max-w-[76vw]"
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-preview-next
+            aria-label="Następny portret"
+            class="cursor-pointer border border-white/15 bg-[var(--charcoal-black)]/85 px-3.5 py-3 text-sm text-[var(--old-lace)] transition-colors hover:border-[var(--sanguine)] hover:bg-[var(--sanguine)]"
+          >
+            →
+          </button>
+        </div>
+
+        <a
+          href=""
+          data-preview-link
+          class="link-credo hidden text-[11px] uppercase tracking-[0.2em] text-[var(--dim-grey-light)] transition-colors hover:text-[var(--old-lace)]"
+        >
+          Zobacz kartę pracy w kolekcji
+          <span aria-hidden="true" class="link-arrow">→</span>
+        </a>
+      </div>
+    </dialog>
+
+    <style>
+      .portrait-preview-dialog::backdrop {
+        background: rgba(21, 20, 19, 0.92);
+        backdrop-filter: blur(8px);
+      }
+    </style>
 
     <!-- Zapytanie / CTA -->
     <section id="zapytanie" class="mx-auto max-w-screen-xl px-6 py-24 md:py-32">
@@ -430,6 +785,98 @@ const formats = [
     </section>
 
     <script is:inline>
+      // Integracja z wyborem techniki w formularzu + grupowy Lightbox minigalerii (← / → / Escape)
+      (() => {
+        const mediumSelect = document.querySelector('select[name="medium"]');
+        document.querySelectorAll("[data-choose-technique]").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (!mediumSelect) return;
+            const targetValue = link.dataset.chooseTechnique;
+            if (targetValue) {
+              mediumSelect.value = targetValue;
+            }
+          });
+        });
+
+        const dialog = document.getElementById("portrait-preview-dialog");
+        const previewImg = dialog?.querySelector("[data-preview-img]");
+        const previewTitle = dialog?.querySelector("[data-preview-title]");
+        const previewSubtitle = dialog?.querySelector("[data-preview-subtitle]");
+        const previewCounter = dialog?.querySelector("[data-preview-counter]");
+        const previewLink = dialog?.querySelector("[data-preview-link]");
+        const previewClose = dialog?.querySelector("[data-preview-close]");
+        const previewPrev = dialog?.querySelector("[data-preview-prev]");
+        const previewNext = dialog?.querySelector("[data-preview-next]");
+
+        if (!dialog || !previewImg || !previewTitle || !previewSubtitle) return;
+
+        const triggers = Array.from(document.querySelectorAll("[data-lb-group]"));
+        const groups = new Map();
+        triggers.forEach((btn) => {
+          const g = btn.dataset.lbGroup;
+          if (!groups.has(g)) groups.set(g, []);
+          groups.get(g).push({
+            index: Number(btn.dataset.lbIndex || 0),
+            src: btn.dataset.lbSrc || "",
+            title: btn.dataset.lbTitle || "",
+            subtitle: btn.dataset.lbSubtitle || "",
+            alt: btn.dataset.lbAlt || "",
+            href: btn.dataset.lbHref || "",
+          });
+        });
+        groups.forEach((items) => items.sort((a, b) => a.index - b.index));
+
+        let activeItems = [];
+        let activeIdx = 0;
+
+        const renderSlide = (idx) => {
+          if (!activeItems.length) return;
+          activeIdx = (idx + activeItems.length) % activeItems.length;
+          const item = activeItems[activeIdx];
+          previewImg.src = item.src;
+          previewImg.alt = item.alt;
+          previewTitle.textContent = item.title;
+          previewSubtitle.textContent = item.subtitle;
+          if (previewCounter) {
+            previewCounter.textContent = `${activeIdx + 1} / ${activeItems.length}`;
+          }
+          if (previewLink) {
+            if (item.href) {
+              previewLink.href = item.href;
+              previewLink.classList.remove("hidden");
+            } else {
+              previewLink.classList.add("hidden");
+            }
+          }
+        };
+
+        triggers.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeItems = groups.get(btn.dataset.lbGroup) || [];
+            renderSlide(Number(btn.dataset.lbIndex || 0));
+            dialog.showModal();
+          });
+        });
+
+        previewPrev?.addEventListener("click", () => renderSlide(activeIdx - 1));
+        previewNext?.addEventListener("click", () => renderSlide(activeIdx + 1));
+        previewClose?.addEventListener("click", () => dialog.close());
+
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+
+        dialog.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            renderSlide(activeIdx - 1);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            renderSlide(activeIdx + 1);
+          }
+        });
+      })();
+
       (() => {
         const form = document.querySelector("[data-portrait-form]");
         const status = document.querySelector("[data-portrait-status]");
